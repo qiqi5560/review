@@ -1,0 +1,10 @@
+node_modules/
+.npm-cache/
+docs/.vuepress/.temp/
+docs/.vuepress/dist/
+extracted/
+scripts/
+draft_database_content.md
+npm-debug.log*
+.DS_Store
+Thumbs.db

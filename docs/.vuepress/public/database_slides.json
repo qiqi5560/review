@@ -1,0 +1,623 @@
+[
+  {
+    "file": "数据库原理与应用-第三章复习.pptx",
+    "slides": [
+      {
+        "slide": 1,
+        "text": "数据库原理及应用 第三章 - 复习题"
+      },
+      {
+        "slide": 2,
+        "text": "1. 存储函数的创建  存储函 数 CREATE FUNCTION  函数名([参数名 参数数据类型[,…]]) RETURN S   函数返回值的数据类型 BEGIN   函数体;    RETURN   语句; END 3. 2.2  存储函 数 2.调用存储函数  SELECT   函数名([参数值[,…]]) ;"
+      },
+      {
+        "slide": 3,
+        "text": "存储函 数 3. 2.2  存储函 数 【 例3- 27 】 创建存储函数name_fn，根据所给的部门编号deptno值，函数返回该部门的部门名称dname。 DELIMITER  @@ CREATE FUNCTION  name_fn(dno  DECIMAL(2))   RETURNS   VARCHAR(14)   BEGIN        RETURN ( SELECT  dname  FROM   dept    WHERE   deptno=dno);     END @@ 报错的原因：MySQL开启了bin-log日志，所以创建函数或者存储过程时，必须声明其为确定性的，或者声明为不修改数据。 解决方法：设置 log_bin_trust_routine_creators 全局变量为1，信任存储程序的创建者。"
+      },
+      {
+        "slide": 4,
+        "text": "存储函 数 3. 2.2  存储函数 【 例3- 27 】 创建存储函数name_fn，根据所给的部门编号deptno值，函数返回该部门的部门名称dname。 SET  GLOBAL log_bin_trust_function_creators = 1 ; DELIMITER  @@ CREATE FUNCTION  name_fn(dno  DECIMAL(2))   RETURNS   VARCHAR(14)   BEGIN        RETURN ( SELECT  dname  FROM   dept    WHERE   deptno=dno);     END @@ DELIMITER  ; SELECT  name_fn(20);"
+      },
+      {
+        "slide": 5,
+        "text": "3. 删除存储函数  存储函 数           DROP FUNCTION  函数名; 函数名后面不要加括号。 3. 2.2  存储函 数 【 例3- 28 】 删除例3-27创建的name_fn存储函数。 DROP FUNCTION  name_fn;"
+      },
+      {
+        "slide": 6,
+        "text": "条件判断语句 3.2.3  条件判断语句   1．程序中变量的使用 声明变量         DECLARE   局部变量名[,……]  数据类型  [DEFAULT  默认值]; DECLARE声明的局部变量， 变量名前不能加@ 。 DEFUALT子句提供了一个默认值，如果没有给默认值，局部变量初始值默认为NULL。 为变量赋值         SET   局部变量名=表达式1[,局部变量名=表达式2,……];"
+      },
+      {
+        "slide": 7,
+        "text": "3. 2.2  存储函数 【 例3- 29 】 创建求任意两个数和的存储函数sum_fn()。 DELIMITER  @@                   CREATE FUNCTION  sum_fn(a DECIMAL(5,2),b DECIMAL(5,2)) RETURNS  DECIMAL   BEGIN    DECLARE   x,y DECIMAL(5,2);      SET  x=a,y=b;                  RETURN  x+y;  END @@ DELIMITER  ; SELECT   sum_fn(7,3); 条件判断语句"
+      },
+      {
+        "slide": 8,
+        "text": "条件判断语句 3.2.3  条件判断语句   2．IF语句  1 ） 形式一  IF    条件   THEN    SQL 语句块 1;\r [  ELSE \r   SQL 语句块 2;\r ]\r  END  IF ; 【 例 3-30 】创建函数，返回两个数的最大值 DELIMITER  @@ CREATE FUNCTION  max_fn(a int,b int)  RETURNS   INT  BEGIN    IF  a>b  THEN      RETURN  a;    ELSE     RETURN  b;    END IF;  END @@"
+      },
+      {
+        "slide": 9,
+        "text": "条件判断语句 3.2.3  条件判断语句   2 ） 形式二  IF    条件   THEN    SQL 语句块 1;  EL SEIF   条件2  THEN    SQL语句 块 2;    ……  ELSE \r   SQL 语句 n ;  END  IF ; 【 练习 】 创建函数 dj1_fn ，根据输入的成绩给出等级。  成绩 <60       不及格；  60<= 成绩 <90   及格；  成绩 >=90      优秀"
+      },
+      {
+        "slide": 10,
+        "text": "条件判断语句 3.2.3  条件判断语句   3．CASE语句  1 ） 形式一 CASE    表达式     WHEN    表达式值1   THEN    SQL语句 块 1;     WHEN    表达式值2   THEN    SQL语句 块 2;    ……     WHEN    表达式值n   THEN    SQL语句 块 n;   [  ELSE    SQL语句 块 n+1;  ] END ;"
+      },
+      {
+        "slide": 11,
+        "text": "条件判断语句 3.2.3  条件判断语句   【 例 3-22 】 判断显示emp表中前3条记录的姓名和职务。 SELECT   ename 姓名,    CASE  job      WHEN  'SALESMAN'  THEN  '销售员'      WHEN  'CLERK'           THEN  '管理员'      ELSE  '经理'    END  AS  职务 FROM  EMP   LIMIT  3;"
+      },
+      {
+        "slide": 12,
+        "text": "条件判断语句 3.1.3  条件判断语句   2．CASE语句  2 ） 形式二 CASE         WHEN     条件 1    THEN    SQL语句 块 1;     WHEN     条件 2   THEN     SQL语句 块 2;    ……     WHEN     条件 n   THEN     SQL语句 块 n;   [  ELSE     SQL语句 块 n+1;  ] END ;"
+      },
+      {
+        "slide": 13,
+        "text": "条件判断语句 3.2.3  条件判断语句   【 例 3-33 】 判断显示emp表前3条记录的姓名ename、基本工资sal和工资等级。 SELECT  ename,sal, CASE      WHEN   sal BETWEEN 700 AND 1200 THEN '一级'      WHEN   sal BETWEEN 1201 AND 1400 THEN '二级'      WHEN   sal BETWEEN 1401 AND 2000 THEN '三级'      WHEN   sal BETWEEN 2001 AND 3000 THEN '四级'      ELSE   '五级'    END  工资等级  FROM   emp    LIMIT   3;"
+      },
+      {
+        "slide": 14,
+        "text": "循环语句 3.2. 4  循环语句   1．LOOP循环  标签： LOOP      SQL语句块;      IF  <条件表达式>  THEN      LEAVE  标签 ;    END IF ; END LOOP ; 【 例 3-34 】 创建sum_fn()存储函数，返回1~n的和。"
+      },
+      {
+        "slide": 15,
+        "text": "循环语句 3.1. 4  循环语句   2．WHILE循环  WHILE   条件     DO     SQL语句 块 ; END  WHILE ; 【 例 3-35 】 求1～ n 的和。"
+      },
+      {
+        "slide": 16,
+        "text": "循环语句 3.1. 4  循环语句   3． REPEAT 循环  REPEAT      SQL 语句块 ;       UNTIL   条件 END REPEAT ; 【 例 3-36 】 求1～ n 的和。"
+      },
+      {
+        "slide": 17,
+        "text": "循环语句 下面函数能正确执行吗？ SELECT    f1(); DELIMITER  @@ CREATE FUNCTION  f1() RETURNS  CHAR(10) BEGIN   return (SELECT  学号,家庭住址  FROM student_info            WHERE  姓名='张青平'); END @@"
+      },
+      {
+        "slide": 18,
+        "text": "创建存储过程 3. 3 .1 创建存储过程 是 用于执行特定操作的 SQL 语句的集合 。 创建一次， 可重 复 调用 任意 多次。   执行 速度快 。       存储过程 在创建时被编译 ，在 第一次执行之后 ，就 驻留 在 内存 中， 之后 每次 执行 该存储过程均 不需要再 重新 编译。 什么是存储过程 ？ 优点   减少网络通信流量 。       调用执行仅 用 一条语句 ，所以只有少量的SQL语句在网络线上传输"
+      },
+      {
+        "slide": 19,
+        "text": "创建存储过程 3. 3 .1 创建存储过程 CREATE  PROCEDURE  存储过程名 () BEGIN    过程体 ; END"
+      },
+      {
+        "slide": 20,
+        "text": "创建存储过程 3. 3 .1 创建存储过程 【 例 3-37 】创建存储过程emp_p，在emp表中查询职工编号为7369员工的姓名和工作。 SET GLOBAL log_bin_trust_function_creators = 1; DELIMITER @@ CREATE PROCEDURE  emp_p() BEGIN  SELECT   ename,job  FROM   emp         WHERE   empno=7369; END @@"
+      },
+      {
+        "slide": 21,
+        "text": "【 练习 】 创建存储过程 name_proc ，查询 student_info 表中 ' 张青平 ' 的学号和家庭住址。再执行该存储过程。 字段名 类型 学号 int 姓名 varchar2(5) 性别  char(2)   家庭住址 varchar2(30) student_info 如何查询指定的任意一个人？   调用存储过程 3. 4.2  调用 存储过程"
+      },
+      {
+        "slide": 22,
+        "text": "CREATE PROCEDURE  存储过程名 (     [   IN   |   OUT   |   INOUT ]   参数 1   数据类型 ,    [  IN  |  OUT  |  INOUT ]   参数 2   数据类型 ,    …… ) BEGIN    过程体； END 存储过程的参数   ※※ ※   3. 3 .3 存储过程的参数"
+      },
+      {
+        "slide": 23,
+        "text": "存储过程的参数   ※※ ※   3. 3 .3 存储过程的参数 1 、 IN参数 ---输入参数，该参数值由调用者传入 【 例 3-39 】创建一个向DEPT表中插入新记录的存储过程dept_p 1 。   DELIMITER @@  CREATE  PROCEDURE  dept_p1(   IN p_deptno  DECIMAL(2,0),   IN p_dname   VARCHAR(14),   IN p_loc     VARCHAR(13)  )    BEGIN   INSERT INTO  dept      VALUES (p_deptno,p_dname,p_loc);  END @@ DELIMITER ; CALL dept_p(50,'HR','CHINA'); SELECT * FROM dept      WHERE  deptno=50;"
+      },
+      {
+        "slide": 24,
+        "text": "【 练习 】 1 ）创建存储过程 name_proc ，查询 student_info 表中指定姓名的学生的学号和家庭住址。 2 ）执行该存储过程查看 ' 张青平 ' 的相关信息。 字段名 类型 学号 int 姓名 varchar(5) 性别  char(2)   家庭住址 varchar(30) student_info 存储过程的参数   ※※ ※   3. 3 .3 存储过程的参数"
+      },
+      {
+        "slide": 25,
+        "text": "存储过程的参数   ※※ ※   2 、 OUT 参数 --输出参数，向调用者返回一个或多个数据 【 例 3-40 】创建存储过程dept_p 2 ，该过程根据提供的部门编号，返回部门的名称和地址。 DELIMITER @@ CREATE PROCEDURE  dept_p2(   IN  i_no   DECIMAL(2,0),   OUT o_name VARCHAR(14),   OUT o_loc  VARCHAR(13)  )   BEGIN   SELECT dname,loc  INTO o_name,o_loc FROM dept           WHERE deptno=i_no;  END @@ DELIMITER ; CALL  dept_p2(10, @v_dname , @v_loc ); SELECT  @v_dname,@v_loc;"
+      },
+      {
+        "slide": 26,
+        "text": "存储过程的参数   ※※ ※   3. 4.3 存储过程的参数 【 例 3-24 】调用存储过程 dept_p ，输出指定部门编号的部门名称和地址。 VARIABLE  v_dname varchar2(20); VARIABLE  v_loc   varchar2(10); EXEC  dept_p(10, : v_dname, : v_loc); PRINT  v_dname; PRINT  v_loc;"
+      },
+      {
+        "slide": 27,
+        "text": "【 练习 】 1) 创建带输入和输出参数的 存储过程 name_proc ，根据 所提供的 姓名，返回该同学的学号和家庭住址。 2) 执行该存储过程 , 查看 ' 张青平 ' 的信息。 字段名 类型 学号 int 姓名 varchar(5) 性别  char(2)   家庭住址 varchar(30) student_info 存储过程的参数   ※※ ※   3. 4.3 存储过程的参数"
+      },
+      {
+        "slide": 28,
+        "text": "存储过程的参数   ※※ ※   3.3 .3 存储过程的参数 3 、 IN OUT 参数 -- 输入 输出参数 【 例 3-41 】使用IN OUT参数的实现两个数的交换。"
+      },
+      {
+        "slide": 29,
+        "text": "通过 SELECT 语句查询时，返回的结果是一个由 多行记录 组成的 集合 。  如何 一次只能处理查询结果中的 一行 ？ 游标定义和使用 3. 4 .1  游标定义和使用"
+      },
+      {
+        "slide": 30,
+        "text": "1、声明游标 声明游标的作用是得到一个SELECT查询 结果集 。 2、打开游标 游标定义和使用 3. 4 .1  游标定义和使用          DECLARE    游标名    CURSOR    FOR     SELECT语句;        OPEN    游标名;"
+      },
+      {
+        "slide": 31,
+        "text": "3、提取数据            FETCH   游标名   INTO    变量名1[ , 变量名2 , ……]; 成功打开游标后，游标指针指向结果集的第一行之前 。 FETCH 语句将使游标指针 指向下一行 。 4、关闭游标            CLOSE   游标名; 游标定义和使用 3. 4 .1  游标定义和使用"
+      },
+      {
+        "slide": 32,
+        "text": "【例 3-43 】 创建存储过程emp_p，提取emp表中7788雇员的姓名和职务。 游标定义和使用 DELIMITER @@ CREATE PROCEDURE  emp_p()   BEGIN   DECLARE v_ename VARCHAR(14);        DECLARE v_job   VARCHAR(13);        DECLARE emp_cursor CURSOR            FOR  SELECT  ename,job  FROM emp  WHERE  empno=7788;   OPEN emp_cursor;                    FETCH emp_cursor INTO v_ename,v_job;      CLOSE emp_cursor;                     SELECT v_ename,v_job;   END @@ DELIMITER ; CALL  emp_p();"
+      },
+      {
+        "slide": 33,
+        "text": "异常 处理 3. 4.2  异常处理   例： 创建存储过程 e_p1 ，使用 游标提取 emp 表 中 所有 记录信息 。 分析：     需要使用循环逐行读取。 要解决的问题：     循环的结束条件是什么？ 解决方法：     借助于 异常处理 来实现。"
+      },
+      {
+        "slide": 34,
+        "text": "异常 处理 3. 4.2  异常处理   DECLARE    错误 处理 类型   HANDLER    FOR   错误 条件    错误处理程序 ; 异常处理 语句必须放在所有 变量及游标定义之后 ，所有 MySQL 表达式之前 ； 错误处理 类型， 只有 CONTINUE 和 EXIT 两种 。       CONTINUE 表示错误发生后， MySQL 立即执行自定义错误处理程序，然后忽略该错误 继续执行其它 MySQL 语句 。        EXIT 表示错误发生后， MySQL 立即执行自定义错误处理程序，然后立刻 停止其它 MySQL 语句的执行 。"
+      },
+      {
+        "slide": 35,
+        "text": "异常 处理 3. 4.2  异常处理   DECLARE    错误 处理 类型   HANDLER    FOR   错误 条件    错误处理程序 ; 错误 条件 ， 定义了自定义错误处理程序运行的时机。 ①  SQLSTATE   'ANSI 标准错误代码 ' ：包含5个字符的字符串值   DECLARE EXIT HANDLER FOR  SQLSTATE  '42S02'   SET @info='NO_SUCH_TABLE'; ②  MySQL错误代码 ：匹配数值类型的错误代码            DECLARE EXIT HANDLER FOR   1146    SET  @info='NO_SUCH_TABLE';   ③   SQLWARNING ：匹配所有以01开头的SQLSTATE错误代码       DECLARE EXIT HANDLER FOR  SQLWARNING   SET @info='ERROR';"
+      },
+      {
+        "slide": 36,
+        "text": "异常 处理 3. 4.2  异常处理   DECLARE    错误 处理 类型   HANDLER    FOR   错误 条件    错误处理程序 ; ④  NOT FOUND ：匹配所有以02开头的SQLSTATE错误代码               DECLARE EXIT HANDLER FOR  NOT FOUND   SET @info='NO_SUCH_TABLE'; ⑤   SQLEXCEPION ：匹配所有没有被SQLWARNING或NOT FOUND捕获的SQLSTATE错误代码               DECLARE EXIT HANDLER FOR  SQLEXCEPTION   SET @info='ERROR';"
+      },
+      {
+        "slide": 37,
+        "text": "异常 处理 3. 4.2  异常处理   DECLARE    错误 处理 类型   HANDLER    FOR   错误 条件    错误处理程序 ; 错误处理程序 ， 错误 发生后， MySQL 会立即执行自定义错误处理程序中的 MySQL 语句。 DECLARE EXIT HANDLER FOR NOT FOUND     SET @info='NO_SUCH_TABLE';"
+      },
+      {
+        "slide": 38,
+        "text": "【例 3-45 】 创建存储函数emp_ins_fun，向emp表插入一条记录,empno和ename字段的值为7396, 'MARY'，已知7369雇员编号已存在于emp表中，违背了主键约束。 DELIMITER @@ CREATE FUNCTION  emp_ins_fun(no DECIMAL(4,0),name VARCHAR(14))    RETURNS  VARCHAR(20)    BEGIN     INSERT INTO  emp(empno,ename)   VALUES (no,name);     RETURN  '插入成功';    END @@ DELIMITER ; SELECT  emp_ins_fun(7369,'MARY'); 异常 处理"
+      },
+      {
+        "slide": 39,
+        "text": "下面存储函数的创建，加入了错误处理机制，数据库开发人员控制程序的运行流程， 解决了MySQL自动终止存储程序执行的问题 。 DELIMITER @@ CREATE FUNCTION emp_ins_fun(no DECIMAL(4,0),name VARCHAR(14))   RETURNS VARCHAR(20)   BEGIN    DECLARE EXIT HANDLER FOR  SQLSTATE '23000'          RETURN '违反主键约束！';    INSERT INTO emp(empno,ename)      VALUES(no,name);    RETURN '插入成功';   END@@ DELIMITER ; SELECT  emp_ins_fun(7369,'MARY'); 异常 处理"
+      },
+      {
+        "slide": 40,
+        "text": "习题"
+      },
+      {
+        "slide": 41,
+        "text": "答案"
+      },
+      {
+        "slide": 42,
+        "text": ""
+      },
+      {
+        "slide": 43,
+        "text": "习题 题目 3 ：存储过程与游标"
+      },
+      {
+        "slide": 44,
+        "text": "答案 题目 3 参考答案：存储过程与游标"
+      }
+    ]
+  },
+  {
+    "file": "数据库原理与应用-第九章复习.pptx",
+    "slides": [
+      {
+        "slide": 1,
+        "text": "数据库原理及应用 第九章复习题"
+      },
+      {
+        "slide": 2,
+        "text": "1.  函数依赖的 推理规则 A1 （自反性）：如果 Y⊆X⊆U ，则 X→Y 。 A2 （增广性）：如果 X→Y 且 Z⊆U ，则 XZ→YZ 。 A3 （传递性）：如果 X→Y 且 Y→Z ，则 X→Z 。 B1 （合并性）：如果 X→Y 且 X→Z ，则 X→YZ 。 B2 （分解性）：如果 X→YZ ，则 X→Y 、 X→Z 。 B3 （结合性）：如果 X→Y 且 W→Z ，则 XW→YZ 。 B4 （伪传递性）：如果 X→Y 且 WY→Z ，则 XW→Z 。 Amstrong 公理 Amstrong 公理推论 最小函数依赖集 9.2.3 最小函数依赖集"
+      },
+      {
+        "slide": 3,
+        "text": "【例 9 - 3 】设有关系模式R，属性集U=｛A，B，X，Y，Z｝，                  函数依赖集F=｛Z→A，B→X，AX→Y，ZB→Y｝，                  试给出ZB→Y是冗余的函数依赖的过程。 解答： （1）因为Z→A，B→X，由B3可知，ZB→AX； （2）因为ZB→AX ，AX→Y ，由A3可知，ZB→Y。 即ZB→Y可以由F中其它函数依赖导出，所以ZB→Y是冗余的函数依赖。 最小函数依赖集 9.2.3 最小函数依赖集"
+      },
+      {
+        "slide": 4,
+        "text": "2. 求 最小函数依赖集 如果函数依赖集 F 满足下列条件，则称 F 为一个最小函数依赖集。 每个函数依赖的 右边 都是 单属性 （可以通过 B2 分解性实现：如果 X→YZ ，则 X→Y 、 X→Z 。） ； 函数依赖集 F 中 没有冗余 的 函数依赖 ； F 中每个函数依赖的 左边没有多余 的 属性 。 注意： 每个函数依赖集至少存在一个最小依赖集，但并 不 一定 唯一 。 最小函数依赖集 9.2.3 最小函数依赖集"
+      },
+      {
+        "slide": 5,
+        "text": "【 例9-4 】 设 F 是关系模式 R （ A ， B ， C ）的 FD 集，       F= ｛  A→BC ， B→C ， A→B ， AB→C  ｝，试求最小函数依赖集。 解： （ 1 ）先把 F 中的函数依赖写成 右 边是 单 属性形式：              F={ A→B ， A→C ， B→C ， A→B ， AB→C ｝            删去一个 A→B ，得：             F={A→B ， A→C ， B→C ， AB→C ｝ 最小函数依赖集 9.2.3 最小函数依赖集 （ 2 ） 删 去 冗余 的函数 依赖 。               F={A→B ， B→C ， AB→C ｝ （ 3 ） 消除 函数依赖 左 边 冗余 的 属性 。          最小函数依赖集为： F={A→B ， B→C ｝"
+      },
+      {
+        "slide": 6,
+        "text": "定义 9 .2     设关系模式 R(U )，k ⊆ U 。 如果 k 满足 下列条件，则 称 k 是 R 的一个候选键。   k → U ; 不 存在 k 的真子集 z ，使得 z → U 。 例如： 关系模式 students(sid,sname,dname,ddirector,cid,cname,csore) ∵    (sid,cid) → (sid,sname,dname,ddirector,cid,cname,csore) ∴   候选键： (sid,cid)       sid   ↛   (cid,cname,score)       cid   ↛   (sid,sname,dname,ddirector,cscore) 如何确定属性 集 k → U ？ 求属性 集 k 的 闭包 如果 k + = U, 则 k 为 候选键 候选键定义 9.3.1 候选键定义"
+      },
+      {
+        "slide": 7,
+        "text": "定义 9 .3    设 F 是属性集 U 上的函数依赖集， X 是 U 的子集，那么属性集 X 的闭包用 X + 表示，它是一个从 F 集使用函数依赖推理规则推出的 所有 满足 X→A 的属性 A 的 集合 ：              X + = ｛属性 A ｜ X→A 能由 F 推导出来｝ 定理 9 .1    X→Y 能由 F 根据函数依赖推理规则推出的充分必要条件是 Y⊆X + 。 属性集的闭包 9.3.2 属性集的闭包"
+      },
+      {
+        "slide": 8,
+        "text": "算法 9 .1    求属性集 X ( X⊆U ) 关于 U 上的函数依赖集 F 的闭包 X + 。   输入： 函数依赖集 F ；属性集 U   输出：  X +   步骤：       （ 1 ）令 X (i) = X ， i=0 ；       （ 2 ）求 b ，这里                 b= ｛ A ｜ (     V )(     W )( V→W∈F∧V⊆X (i)  ∧A∈W ) ｝；       （ 3 ） X (i+1)  =b∪X (i)   ；       （ 4 ）判断 X (i+1)  =X (i) 是否成立；       （ 5 ）如果等式成立或 X (i+1)  =U ，则 X (i+1)   就是 X + ，算法终止；       （ 6 ）如果等式不成立，则 i=i+1 ，返回步骤（ 2 ）继续。 属性集的闭包 9.3.2 属性集的闭包"
+      },
+      {
+        "slide": 9,
+        "text": "【例 9 -8】  设有关系模式 R (  A ， B ， C ， D ， E ， G  ) ，函数依赖集           F= {  AB→ E ， AC→ G ， AD→ B ， B→ C ， C→ D   } ，           求出 R 的所有候选键。 步骤一 ：查看函数依赖集 F 中的每个形如 Xi→Yi （ i=1 ， … ， n ）的函数依赖关系。看哪些属性在所有 Yi （ i=1 ， … ， n ）中一次也没有出现过，设没有出现过的属性集为 P （ P=U-Y1-Y2-…Yn ）。 P= { A } 步骤二 ： P≠  时， 根据候选键的定义，候选键中应必 包含 P （因为没有其它属性能决定 P ，但自己能决定自己）。考察 P ，如果 P 满足候选键定义，则 P 为候选键，并且候选键只有 P 一个，结束。 (A) + = A A 不是候选键 求候选键 9.3.3 求候选键"
+      },
+      {
+        "slide": 10,
+        "text": "设有关系模式 R ( A ， B ， C ， D ， E ， G ) ， 函数依赖集 F= { AB→ E ， AC→ G ， AD→ B ， B→ C ， C→ D } ， 求出 R 的所有候选键。 步骤三 ： 如果 P 不满足候选键定义，则 P 可以分别 与｛ U-P ｝ 中的每一个 属性合并 ，形成 P1 、 P2 、 … 、 Pm 。再分别判断 Pj （ j=1 ， … ， m ）是否满足候选键定义，能成立则找到了一个候选键，没有则放弃。合并一个属性如果不能找到或不能找全候选键，可进一步考虑 P 与｛ U-P ｝中的 2 个（或 3 个， 4 个， … ）属性的所有组合分别进行合并，继续判断分别合并后的各属性组是否满足候选键的定义，如此下去，直到找出 R 的所有候选键为止。结束。 注意： 如果属性组 K 已有 K →U ，则不需要再去考察含 K 的其它属性组合，显然它们都不可能再是候选键了。     P 中 A 分别与｛ U-P ｝中的（ B ， C ， D ， E ， G ）合并，形成 AB 、 AC 、 AD 、 AE 、 AG 。下面分别求 (AB)  + 、 (AC)  + 、 (AD)  + 、 (AE)  + 、 (AG)  + 。 (AB) + =ABCDEG ，          (AC) + =ABCDEG ，             (AD) +  =ABCDEG ， (AE) + =AE ，                     (AG) + =AG                  候选键为 AB 、 AC 、 AD"
+      },
+      {
+        "slide": 11,
+        "text": "设有关系模式 R ( A ， B ， C ， D ， E ， G ) ， 函数依赖集 F= { AB→ E ， AC→ G ， AD→ B ， B→ C ， C→ D } ， 求出 R 的所有候选键。 步骤三 ： 如果 P 不满足候选键定义，则 P 可以分别 与｛ U-P ｝ 中的每一个 属性合并 ，形成 P1 、 P2 、 … 、 Pm 。再分别判断 Pj （ j=1 ， … ， m ）是否满足候选键定义，能成立则找到了一个候选键，没有则放弃。合并一个属性如果不能找到或不能找全候选键，可进一步考虑 P 与｛ U-P ｝中的 2 个（或 3 个， 4 个， … ）属性的所有组合分别进行合并，继续判断分别合并后的各属性组是否满足候选键的定义，如此下去，直到找出 R 的所有候选键为止。结束。     P 中 A 分别与｛ U-P ｝中的（ B ， C ， D ， E ， G ） 2 个属性 合并，形成 AE G 。下面分别求 (A EG )  + 。 ( AEG ) + = AEG P 中 A 分别与｛ U-P ｝中的（ B ， C ， D ， E ， G ） 3 个属性 合并，没有要求的集合了 候选键为 AB 、 AC 、 AD"
+      },
+      {
+        "slide": 12,
+        "text": "范式（ Normal Form ， NF ）是指关系模式的规范形式。 各范式间的联系为：        1NF 2NF 3NF BCNF 范式级别与异常问题的关系是： 级别越低， 出现 异常 的现象 越高 级别 ：高                                                低 范式及规范化 9.4.1 范式及规范化 1.  范式"
+      },
+      {
+        "slide": 13,
+        "text": "2.  规范化 ①  将 一个给定的 关系模式 转化 为 某种范式 的过程，称为关系模式的规范化过程，简称为规范化。 ② 规范化一般采用 分解 的办法，将 低 级别范式向 高 级别范式 转化 ，使关系的语义单纯化。  ③ 规范化程度， 不 一定 越高 越 好 ，在关系模式设计时，一般要求关系模式达到 3NF 或 BCNF 即可。   范式及规范化 9.4.1 范式及规范化"
+      },
+      {
+        "slide": 14,
+        "text": "定义 9 .4    设 R 是一个具有属性集合 U 的关系模式， X 和 Y 是 U 的子集。      如果 X→Y ，并且对于 X 的任何一个真子集 Z ， Z→Y 都不成立，则称 Y 完全函数依赖于 X ，记作                             X→Y ；       如果 X→Y ，并且对于 X 的任何一个真子集 Z ， Z→Y 都成立，则称 Y 部分函数依赖于 X ，记作                             X→Y 。  f p 1.  完全函数依赖和部分函数依赖 完全函数依赖、部分函数依赖和传递函数依赖 9.4.2 完全函数依赖、部分函数依赖和传递函数依赖"
+      },
+      {
+        "slide": 15,
+        "text": "①（ Sid ， Cid ）→ Cscore       ② （ Sid ， Cid ）→ Dname f p 【 例 9 -10 】对于关系模式students(sid，sname，dname，ddirector，cid，cname，cscore)，判断下面所给的两个函数依赖是完全函数依赖还是部分函数依赖，为什么？            ①（sid，cid）→cscore            ②（sid，cid）→dname 。 【 说明 】只有当决定因素（函数依赖左侧）是组合属性时，讨论部分函数依赖才有意义，当决定因素是单属性时，都是完全函数依赖。 完全函数依赖、部分函数依赖和传递函数依赖 9.4.2 完全函数依赖、部分函数依赖和传递函数依赖"
+      },
+      {
+        "slide": 16,
+        "text": "定义 9 .5     设 R 是一个具有属性集合 U 的关系模式， X 、 Y 、 Z 是 U 的子集，且 X 、 Y 、 Z 是不同的属性集。 如果 X→Y ， Y→X 不成立 ， Y→Z ，则称 Z 传递函数依赖于 X ，记作 X→ Z 。 t 2.  传递函数依赖 完全函数依赖、部分函数依赖和传递函数依赖 9.4.2 完全函数依赖、部分函数依赖和传递函数依赖"
+      },
+      {
+        "slide": 17,
+        "text": "【 例 9 -11 】对于关系模式students( sid，sname，dname，                                                       ddirector，cid，cname，cscore ) ① 存在 Sid→Dname ， Dname↛Sid 不成立，而 Dname→Ddirector ，                Sid→Ddirector 。 t 【说明】 （ 1 ）如果 X→Y ，且 Y→X ，则称 X 与 Y 等价，记作 X↔Y 。 （ 2 ）如果定义中 X ↔ Y ，称 Z 对 X 直接 函数依赖，而不是传递函数。 ②  在学生不存在重名的情况下， Sid↔Sname ，而 Sname→Dname ，             S id → Dname 是 直接 函数依赖，不是传递函数依赖。 完全函数依赖、部分函数依赖和传递函数依赖 9.4.2 完全函数依赖、部分函数依赖和传递函数依赖"
+      },
+      {
+        "slide": 18,
+        "text": "1.  第一范式（ 1NF ） 定义 9 .6    设 R 是一个关系模式。如果 R 中每个 属性 的值域，都是不可分的 原子值 ，则称 R 是第一范式，记作 1NF 。 1NF 是关系模式具备的 最起码 的 条件 。 以函数依赖为基础的范式 9.4.3 以函数依赖为基础的范式"
+      },
+      {
+        "slide": 19,
+        "text": "存在： 数据冗余 、 插入异常 、 删除异常 、 更新异常 。 Sid Sname Dname Ddirector Cid Cname Cscore 1001 李红 计算机 罗刚 1 数据库原理 86 1001 李红 计算机 罗刚 3 数据结构 90 2001 张小伟 信息管理 李少强 1 数据库原理 92 2001 张小伟 信息管理 李少强 2 电子商务 75 示例 Students Students 关系模式满足 1NF ？ 是 1NF S tudents 存在异常？ 以函数依赖为基础的范式 9.4.3 以函数依赖为基础的范式"
+      },
+      {
+        "slide": 20,
+        "text": "2.  第二范式（ 2NF ） 主   属 性 —— 候选键中所有的属性均称为主属性； 非主 属性 —— 不包含在任何候选键中的属性。 示例 Sid Sname Dname Ddirector Cid Cname Cscore 1001 李红 计算机 罗刚 1 数据库原理 86 1001 李红 计算机 罗刚 3 数据结构 90 Students 假设 S tudents 不允许重名， 候选键？ (sid,cid)(sname,cid) S tudents 主属性 ？ sid  sname  cid S tudents 非 主属性 ？ D name  Ddirectior Cname Cscore 以函数依赖为基础的范式 9.4.3 以函数依赖为基础的范式"
+      },
+      {
+        "slide": 21,
+        "text": "定义 9 .7    如果关系模式 R 是 1NF ，而且 R 中所有 非主 属性都 完全函数依赖 于任意一个 候选键 ，则称 R 是第二范式，记作 2NF 。 2NF 的实质是 不存在 非主属性 “ 部分 函数 依赖 ”于 候选键 的情况。 以函数依赖为基础的范式 9.4.3 以函数依赖为基础的范式"
+      },
+      {
+        "slide": 22,
+        "text": "Sid Sname Dname Ddirector Cid Cname Cscore 1001 李红 计算机 罗刚 1 数据库原理 86 1001 李红 计算机 罗刚 3 数据结构 90 示例 Students 为 1NF ，但存在数据冗余、插入异常、删除异常和更新异常。 S tudents 满足 2NF ？ Students Students 上的函数依赖有： ｛  Sid→Sname ，             Sid→Dname ， Dname ↔ Ddirector ， Cid→Cname ，      ( Sid ， Cid ) → Cscore ，     ( Sid ， Cid ) → Sname ， ( Sid ， Cid ) → Dname ，     ( Sid ， Cid ) → D director ， ( Sid ， Cid ) → Cname ｝ f p p p p 存在 部分 函数依赖， 不满足 2NF 以函数依赖为基础的范式 9.4.3 以函数依赖为基础的范式"
+      },
+      {
+        "slide": 23,
+        "text": "1NF 关系向 2NF 的 转换原则        设关系模式 R 属性集合为 U ，主键是 W ， R 上还存在函数依赖 X→Z ，且 X 是 W 的子集， Z 是非主属性，那么 W→Z 就是一个部分函数依赖。此时应把 R 分解成两个关系模式：       R1 ( XZ ) ，主键是 X ；       R2 ( Y ) ，  其中 Y=U-Z ，主键仍是 W ，外键是 X (sid,cid) sid->sname sid->dname sid->ddirector cid->cname 将导致部分函数依赖的属性放入 R1 ｛  Sid→Sname ，             Sid→Dname ， Dname ↔ Ddirector ， Cid→Cname ，      ( Sid ， Cid ) → Cscore ，     ( Sid ， Cid ) → Sname ， ( Sid ， Cid ) → Dname ，     ( Sid ， Cid ) → D director ， ( Sid ， Cid ) → Cname ｝ f p p p p 示例 R11 (Sid,Sname,Dname,Ddirector)    PK 为 Sid { Sid→Sname ,  Sid→Dname ， Dname ↔ Ddirector } R12 (Cid,Cname)    PK 为 Cid    {Cid → Cname} R2 ( Sid,Cid,Cscore )    {( Sid,Cid ) → Cscore }    PK 为 ( Sid,Cid ) f 以函数依赖为基础的范式"
+      },
+      {
+        "slide": 24,
+        "text": "R11 (Sid,Sname,Dname,Ddirector)    PK 为 Sid { Sid→Sname ,  Sid→Dname ， Dname ↔ Ddirector } R12 (Cid,Cname)    PK 为 Cid    {Cid → Cname} R2 (Sid,Cid)   {Cid → Cname}       PK 为 (Sid,Cid) f 分解后的 3 个关系模式好坏？ Sid Sname Dname Ddirector 1001 李红 计算机 罗刚 1003 孙海英 计算机 罗刚 Cid Cname 1 数据库原理 3 数据结构 Sid Cid Cscore 1001 1 86 1001 3 90 满足 2NF ，存在数据冗余、删除异常、插入异常、更新异常 满足 2NF ，不存在问题 满足 2NF ， 不存在问题 Sid → Ddirector t 以函数依赖为基础的范式"
+      },
+      {
+        "slide": 25,
+        "text": "3. 第三范式（ 3NF ） 定义 9 .8     如果关系模式 R 是 2NF ，而且 R 中所有 非主属性 对 任何 候选键 都 不存在 传递 函数 依赖 ，则称 R 是第三范式，记作 3NF 。  3NF 是从 1NF 消除非主属性对候选键的部分函数依赖，和从 2NF 消除 传递函数依赖 而得到的关系模式。 以函数依赖为基础的范式 9.4.3 以函数依赖为基础的范式"
+      },
+      {
+        "slide": 26,
+        "text": "2 NF 关系向 3 NF 的 转换原则         设关系模式 R 属性集合为 U ，主键是 W ， R 上还存在函数依赖 X→Z ，并且 Z 是非主属性， Z 不包含于 X ， X 不是候选键，这样 W→Z 就是一个传递依赖。此时应把 R 分解成两个关系模式：       R1 （ XZ ），主键是 X ；       R2 （ Y ）  ，其中 Y=U-Z ，主键仍是 W ，外键是 X 。 (sid) dname->ddirector 将导致传递函数依赖的属性放入 R1 R(Sid,Sname,Dname,Ddirector)    PK 为 Sid { Sid→Sname ,  Sid→Dname ， Dname ↔ Ddirector ， Sid→Ddirector } t 示例 R1 (Dname,Ddirector)    PK 为 Dname     { Dname ↔ Ddirector } R2 (S id, Sname,  Dname)    PK 为 Sid   FK 为 Dname    { Sid→Sname ,  Sid→Dname } 以函数依赖为基础的范式"
+      },
+      {
+        "slide": 27,
+        "text": "Sid Cid Grade Tname 11001 1 90 Mary 11001 3 87 Rose 21001 1 85 Jone 11002 1 92 Mary 11002 3 87 Rose 示例 STC 属于 3NF ？   STC 3NF 。因为非主属性 grade 对候选键完全函数依赖。 sid 与 cid  关系为 m ： n cid 与 tname  关系为  1 ： n 函数依赖集： {( Sid , Cid ) → Grade ,( Sid , Tname ) → Grade , Tname→Cid } 候选键： （ Sid , Cid ）和（ Sid , Tname ） 但依然存在： 数据冗余 、 插入异常 、 删除异常 、 更新异常 。 以函数依赖为基础的范式 9.4.3 以函数依赖为基础的范式"
+      },
+      {
+        "slide": 28,
+        "text": "4.Boycc-Codd范式（BCNF） 定义 9 .9     如果关系模式 R 是 1NF ，且对于 R 中每个函数依赖 X→Y ， X 必为候选键，则称 R 是 BCNF 范式。    由 BCNF 的定义可以知，每个 BCNF 范式应具有以下 3 个性质：  （ 1 ）所有非主属性都完全函数依赖于每个候选键；  （ 2 ）所有主属性都完全函数依赖于每个不包含它的候选键；  （ 3 ）没有任何属性完全函数依赖于非键的任何一组属性。 3NF 关系 向 BCNF 转换的原则是 消除 主属性 对候选键的 部分 和 传递 函数 依赖 ，将 3NF 关系分解成多个 BCNF 关系模式。 以函数依赖为基础的范式 9.4.3 以函数依赖为基础的范式"
+      },
+      {
+        "slide": 29,
+        "text": "Sid Cid Grade Tname 11001 1 90 Mary 11001 3 87 Rose 21001 1 85 Jone 11002 1 92 Mary 11002 3 87 Rose 示例   STC 函数依赖集： {( Sid , Cid ) → Grade ,( Sid , Tname ) → Grade , Tname→Cid } 候选键： （ Sid , Cid ）和（ Sid , Tname ） ( Sid , Tname ) → Cid p 分解：     R1 (Tname, Cid)   {Tname →Cid }  PK 为 Tname   FK 为 Cid    R2 (Sid, Cid  ， Grade)  {(Sid,Cid) → Grade}  PK 为 (Sid,Cid) 以函数依赖为基础的范式 9.4.3 以函数依赖为基础的范式"
+      },
+      {
+        "slide": 30,
+        "text": "练习题 8.3.2 全局E-R模型设计 已知关系模式   R ( U , F )，其中属性集  U ={ A , B , C , D , E , F , G }， FD 集   F ={ A → B ,   A → C ,   BD → E ,   CD → F ,  AD → G ,   E → G }。 请找出关系模式  R 的所有候选键，并详细说明求解步骤。 步骤一 ：根据函数依赖集 F={A→B,   A→C,   BD→E,   CD→F,  AD →G,   E→G} ，得出右侧没有出现过的属性集，设为 P ， P={AD} 步骤二 ： P≠  时， 根据候选键的定义，候选键中应必 包含 P ， 因此求 ( P ) + 。                         步骤三 ：求 ( AD ) +"
+      },
+      {
+        "slide": 31,
+        "text": "练习题 8.3.2 全局E-R模型设计 已知关系模式   R ( U , F )，其中属性集  U ={ A , B , C , D , E , F , G }， FD 集   F ={ A → B ,   A → C ,   BD → E ,   CD → F ,  AD → G ,   E → G }。 请找出关系模式  R 的所有候选键，并详细说明求解步骤。 步骤三 ：求 ( AD ) +                         （ 1 ） 令 X (0) =X （ 2 ）求 b 。逐一扫描 F 集中各个函数依赖，找左部为 A 、 D 或 A D 的函数依赖， b= 函数依赖右端属性集合。 （ 3 ） X (1) = b∪X (0)   X (1) = AD ∪ BCG = ABCD G （ 4 ）因为 X (1)  ≠ X (0) ，所以再找左部为 ABCD 子集的函数依赖 X (2) =  b ∪X (1)  = EF ∪ABCD G = ABCDE FG b = E F （ 5 ）因为 X (2) =U ，所以 (A D )  + = ABCDE FG 。"
+      },
+      {
+        "slide": 32,
+        "text": "练习题 8.3.2 全局E-R模型设计 已知关系模式   R ( U , F )，其中属性集  U ={ A , B , C , D , E , F , G }， FD 集   F ={ A → B ,   A → C ,   BD → E ,   CD → F ,  AD → G ,   E → G }。 请找出关系模式  R 的所有候选键，并详细说明求解步骤。 步骤四 ：因为 (A D )  + = ABCDE FG=U ，满足候选键的定义 所以关系 R 的候选键是 {AD}"
+      },
+      {
+        "slide": 33,
+        "text": "练习题 8.3.2 全局E-R模型设计 关系模式   R( 学号 , 课程号 , 成绩 , 课程名称 , 授课教师 , 教师职称 ) ，表示学生选课的相关信息。 已知约束条件： 每个学生选一门课程对应唯一成绩； 每门课程有唯一的课程名称和授课教师； 每位授课教师有唯一的职称。 请完成以下问题： (1)  写出模式  R 的基本函数依赖和候选码； (2)  判断  R 是否为  2NF ，若不是，将其分解为  2NF ； (3)  进一步将分解后的关系模式优化为  3NF 。"
+      },
+      {
+        "slide": 34,
+        "text": "练习题 8.3.2 全局E-R模型设计 (1) ：梳理函数依赖（ FD ） 根据题目约束： 每个学生选一门课程对应唯一成绩   ：  ( 学号，课程号 )  →   成绩（联合决定成绩） 每门课程有唯一的课程名称和授课教师   ： 课程号   →   课程名称、课程号   →   授课教师 每位授课教师有唯一的职称   ：授课教师   →   教师职称 完整的基本函数依赖集为： FD={( 学号，课程号 )  →   成绩 ,  课程号   →   课程名称 ,  课程号   →   授课教师 ,  授课教师   →   教师职称 } 确定候选码 P=U-Y={ 学号 , 课程号 , 成绩 , 课程名称 , 授课教师 , 教师职称 }-{ 成绩 , 课程名称 , 授课教师 , 教师职称 } ={ 学号 , 课程号 } P + ={ 学号 , 课程号 } +"
+      },
+      {
+        "slide": 35,
+        "text": "练习题 8.3.2 全局E-R模型设计 P + ={ 学号 , 课程号 } + 解答 :  （ 1 ） 令 X (0) =X = { 学号 , 课程号 } （ 2 ）求 b 。逐一扫描 F 集中各个函数依赖， 找左部为 学号 、 课程号 或 { 学号 , 课程号 } 的函数依赖 ， b= 函数依赖 右端 属性集合。 b= { 成绩 , 课程名称 , 授课教师 , 教师职称 } （ 3 ） X (1) = b∪X (0)   X (1) = { 成绩 , 课程名称 , 授课教师 , 教师职称 } ∪ { 学号 , 课程号 } = U （ 4 ）因为 X ( 1 ) =U ，所以 ( 学号 , 课程号 )  + = U 。 因此，关系 R 的候选码为 { 学号 , 课程号 }"
+      },
+      {
+        "slide": 36,
+        "text": "练习题 8.3.2 全局E-R模型设计 (2) ：判断是否为  2NF  及分解（ 2NF  要求：消除非主属性对主属性的部分函数依赖） 部分函数依赖： ( 学号，课程号 )  部分 →   课程名称 （通过课程号   →   课程名称） ( 学号，课程号 )  部分 →   授课教师 （通过课程号   →   授课教师） ( 学号，课程号 )  部分 →   教师职称 （通过课程号   →   授课教师   →   教师职称） 存在 非主属性对主属性的部分函数依赖，所以不死 2NF 分解 消除部分函数依赖，按  “ 完全依赖的属性组 ”  拆分： R1={ 学号 , 课程号 , 成绩 } ，候选键为 { 学号，课程号 } R2={ 课程号 , 课程名称 , 授课教师 , 教师职称 } ， 候选键为课程号"
+      },
+      {
+        "slide": 37,
+        "text": "练习题 8.3.2 全局E-R模型设计 (3) ：进一步分解为  3NF （ 3NF  要求：消除非主属性对主属性的传递函数依赖） 第一步：检查  2NF  分解后的关系是否满足  3NF R1={ 学号 , 课程号 , 成绩 } ， 非主属性  “ 成绩 ”  直接依赖于候选键，无传递依赖   →   满足  3NF 。 R2={ 课程号 , 课程名称 , 授课教师 , 教师职称 } ， 候选键为课程号，非主属性  “ 教师职称 ”  通过  “ 授课教师 ”  传递依赖于候选键 （课程号   →   授课教师   →   教师职称） →   存在传递函数依赖，不满足  3NF 。 第二步：分解为  3NF 消除传递函数依赖，将  R2 拆分为： R21={ 课程号 , 课程名称 , 授课教师 } ，候选键为课程号 R22={ 授课教师 , 教师职称 } ，候选键为授课教师 最终  3NF  分解结果： R1={ 学号 , 课程号 , 成绩 } ， R21={ 课程号 , 课程名称 , 授课教师 } ， R22={ 授课教师 , 教师职称 }"
+      }
+    ]
+  },
+  {
+    "file": "数据库原理与应用-第二章复习.pptx",
+    "slides": [
+      {
+        "slide": 1,
+        "text": "数据库原理与应用 第二章 - 复习大纲"
+      },
+      {
+        "slide": 2,
+        "text": "SQL-CREATE"
+      },
+      {
+        "slide": 3,
+        "text": ""
+      },
+      {
+        "slide": 4,
+        "text": "SQL-SELECT"
+      },
+      {
+        "slide": 5,
+        "text": "GROUP BY  分组查询"
+      },
+      {
+        "slide": 6,
+        "text": "如何统计个数？ 1 、聚合 函数 名称  函  数 说  明 统计个数 COUNT ( * ) COUNT( 列名 ) 计算记录的个数 对一列中的值计算个数 求和 SUM ( 列名 ) 求某一列值的总和 求平均值 AVG ( 列名 ) 求某一列值的平均值 求最大值 MAX ( 列名 ) 求一列值的最大值 求最小值 MIN ( 列名 ) 求一列值的最小值 注意： 除了 COUNT(*) 之外，其他聚合函数（包括 COUNT( 列名 ) ）都忽略对列值为 NULL 值 的统计。 分组查询   2.3.2   分组 查询"
+      },
+      {
+        "slide": 7,
+        "text": "HAVING- 对分组统计后的结果进行条件限制"
+      },
+      {
+        "slide": 8,
+        "text": "是把两个表中， 指定列 的值相等 的行 横向 连接起来。 【例2- 27 】 查询工资大于等于3000的员工的员工编号、姓名、工资、所在部门编号及部门所在地址，结果按部门编号进行排序。 emp 表 dept 表 1.  相等 连接 多表 连接查询   2.3.2   多表连接 查询"
+      },
+      {
+        "slide": 9,
+        "text": "也 可使用 SQL99 标准中的 ON 子句实现内连接。格式为 ：     FROM    表名 1   INNER  JOIN   表名 2   ON    表名 1. 列 = 表名 2. 列  SELECT empno,ename,sal, e. deptno,loc   FROM emp  e ,dept  d   WHERE  e. deptno= d. deptno  AND  sal>=3000    ORDER BY e.deptno; SELECT empno,ename,sal,e.deptno,loc     FROM   emp  e   INNER  JOIN   dept  d  ON   e.deptno=d.deptno    WHERE sal>=3000     ORDER BY e.deptno; 多表 连接查询   2.3.2   多表连接 查询"
+      },
+      {
+        "slide": 10,
+        "text": "FROM   表 1   LEFT    OUTER  JOIN   表 2   ON    表 1. 列 = 表 2. 列 左 外连接的结果是 ：显示 表 1 中所有记录和表 2 中与表 1. 列相同的 记录，如果表 2 中没有与表 1 相同的记录，则相应列的值为 NULL 。 【例2-3 0 】 显示10和40的部门及员工的相关信息，包括没有员工的部门。 4 ．左外连接 SELECT loc,dept.deptno,emp.deptno,ename,empno    FROM   dept    LEFT  OUTER JOIN   emp   ON  dept.deptno=emp.deptno   WHERE dept.deptno=10 OR dept.deptno=40; 多表 连接查询   2.3.2   多表连接 查询"
+      },
+      {
+        "slide": 11,
+        "text": "FROM  表 1   RIGHT    OUTER  JOIN   表 2   ON    表 1. 列 = 表 2. 列 右外 连接的结果是 ：显示表 2 中 所有记录和 表 1 中 与 表 2. 列相同的 记录，如果表 1 中没有与表 2 相同的记录，则相应列的值为 NULL 。 5 ．右外连接 【例 2-31 】 用右外连接实现例2-37 。 SELECT empno,ename,emp.deptno,dept.deptno,loc   FROM   emp    RIGHT  OUTER JOIN    dept   ON   emp.deptno=dept.deptno    WHERE dept.deptno=10 OR dept.deptno=40; 多表 连接查询   2.3.2   多表连接 查询"
+      },
+      {
+        "slide": 12,
+        "text": "一个表由表结构和记录组成， 如何向表中插入数据呢 ？ 插入数据     2.4.1   插入数据"
+      },
+      {
+        "slide": 13,
+        "text": "插入数据       INSERT  INTO   表名[ (列名1[,列名2……]) ]      VALUES ( 值1[,值2……] )                    [ , (值1[，值2……]),…… , (值1[，值2……])]; 2.4.1   插入数据     插入数据时，列的个数、数据类型、顺序必须要和提供的数据的个数、数据类型、顺序保持一致或匹配。   如果省略了表名后列的列名表，即表示要为所有列插入数据。 1 ） INSERT 语句"
+      },
+      {
+        "slide": 14,
+        "text": "插入数据      INSERT  INTO  表名 [ (列名1[,列名2……]) ]       SELECT 语句 ;  2.4.1   插入数据   2 ） 利用子查询向表中插入数据 【 例2- 43 】 先将dept_c表中的记录全部删除，再使用INSERT命令将dept表中的记录插入到dept_c表中。 TRUNCATE  TABLE   dept_c; INSERT  INTO   dept_c    SELECT   *  FROM  dept      WHERE  deptno=10  OR  deptno=20 OR deptno=40;"
+      },
+      {
+        "slide": 15,
+        "text": "2. 4 .2  更新数据      UPDATE    表名            SET     列名 = 值 [, 列名 = 值 ,……]           [ WHERE   条件  ] 【 注意 】 如果不用WHERE子句限定要更新的数据行，则会更新表中所有记录行对应的列值。 更新 数据     1 ） UPDATE 语句"
+      },
+      {
+        "slide": 16,
+        "text": "更 新数据     2 ） 利用子查询 修改 记录 【 例2- 45 】 根据dept表更新dept_c表中部门40的部门名称。 UPDATE  dept_c    SET   dname= ( SELECT dname FROM dept WHERE deptno=40 )    WHERE  deptno=40;    SELECT * FROM dept_c; 2. 4 .2  更新数据"
+      },
+      {
+        "slide": 17,
+        "text": "DELETE    FROM   表名       [ WHERE  条件  ]; 删除 数据     2. 4 . 3   删除 数据 【 注意 】 DELETE是按行删除数据，不是删除行中某些列的数据。 如果不用WHERE子句限定要删除的数据行，则会删除整个表的数据行。 删除表中所有数据行，也可用截断表的语句实现，其格式为：                  TRUNCATE TABLE  表名; TRUNCATE TABLE语句删除所有记录的速度要快一些。 1 ） DELETE 语句"
+      },
+      {
+        "slide": 18,
+        "text": "删除数据     2 ） 利用子查询 删除 行 【 例2- 48 】 根据emp表创建其副本emp_c，删除emp_c表中工作在RESEARCH部门的员工的数据行。 CREATE  TABLE   emp_c     SELECT  *   FROM   emp; DELETE FROM  emp_c    WHERE   deptno= ( SELECT  deptno     FROM  dept  WHERE  dname='RESEARCH' ) ; 2. 4 . 3   删除 数据"
+      },
+      {
+        "slide": 19,
+        "text": "CREATE    [ OR  REPLACE]     VIEW      视图名[(别名[,别名]…)]         AS            SELECT 语句     [ WITH  CHECK   OPTION ]; OR  REPLACE ：如果所创建的视图已经存在， Oracle 重建这个视图 2 ．创建视图 别名：为视图所产生的列定义的列名。 WITH CHECK OPTION ：所插入或修改的数据行必须满足视图所定义的 WHERE 条件。 2. 5.2  视图 视图 注意在子查询语句中不能包含ORDER  BY子句。"
+      },
+      {
+        "slide": 20,
+        "text": "【练习】 有表  xs( 学号、姓名、性别、专业、出生日期、总学分）          cj( 学号、课程号、成绩）   创建视图 aa ，显示各专业每门课程成绩的最高分、最低分和平均分。 2. 5.2  视图 视图"
+      },
+      {
+        "slide": 21,
+        "text": "CREATE   VIEW   aa      AS      SELECT   专业 , 课程号 ,max( 成绩 )  最高分 ,min( 成绩 )  最低分 ,         avg( 成绩 )  平均分   FROM xs,cj       WHERE xs. 学号 =cj. 学号        GROUP BY  专业 , 课程号 ; 2. 5.2  视图 视图"
+      },
+      {
+        "slide": 22,
+        "text": "习题 1 请根据以下两个表格的定义，完成题目要求。 请用  SQL  语句创建这两个数据表，并确保建立了正确的主键和外键约束 表  1:  商品分类表  (category) 表  2:  商品信息表  (product)"
+      },
+      {
+        "slide": 23,
+        "text": "习题 1 （答案） -- 1.  创建父表：商品分类表  (category) --  必须先创建被引用的表，否则外键无法建立 CREATE TABLE category (     cat_id      INT PRIMARY KEY,          --  设置主键     cat_name    VARCHAR(20) NOT NULL,     --  设置非空约束     desc_txt    VARCHAR(50) DEFAULT NULL  --  设置默认值 ); -- 2.  创建子表：商品信息表  (product) CREATE TABLE product (     prod_id     INT PRIMARY KEY,          --  设置主键     prod_name   VARCHAR(50) NOT NULL,     price       DECIMAL(10,2) DEFAULT 0.00,     stock       INT DEFAULT 0,     create_time DATE DEFAULT NULL,     cat_id      INT,                      --  外键列的数据类型必须与父表主键一致          --  设置外键约束：关联到  category  表的  cat_id     CONSTRAINT fk_category          FOREIGN KEY (cat_id)          REFERENCES category(cat_id) );"
+      },
+      {
+        "slide": 24,
+        "text": "习题 2"
+      },
+      {
+        "slide": 25,
+        "text": "习题 2 答案 SELECT      c.cat_id,      c.cat_name,      MIN(p.price) AS min_price,      MAX(p.price) AS max_price FROM      category c LEFT JOIN      product p ON c.cat_id = p.cat_id WHERE      c.cat_id <= 3            -- 1.  聚合前筛选  (WHERE) GROUP BY      c.cat_id, c.cat_name     -- 2.  分组 HAVING      MIN(p.price) > 100;      -- 3.  聚合后筛选  (HAVING)"
+      },
+      {
+        "slide": 26,
+        "text": "习题 3"
+      },
+      {
+        "slide": 27,
+        "text": "习题 3 答案 CREATE VIEW v_cat_avg  AS SELECT      c.cat_id,      c.cat_name,      AVG(p.price) AS avg_price FROM      category c LEFT JOIN      product p ON c.cat_id = p.cat_id GROUP BY      c.cat_id, c.cat_name;"
+      }
+    ]
+  },
+  {
+    "file": "数据库原理与应用-第八、十章复习.pptx",
+    "slides": [
+      {
+        "slide": 1,
+        "text": "数据库原理及应用 第八、十章复习题"
+      },
+      {
+        "slide": 2,
+        "text": "数据 库概念设计 过程 设计各 局部 E-R 模型 初 步全局 E-R 模型 最终全局 E-R 模型 合 并 优化"
+      },
+      {
+        "slide": 3,
+        "text": "概念结构设计的第一步是对需求分析阶段收集到的数据进行分类、组织， 确定 实体 、 属性 、实体之间的 联系 类型，形成 E-R 图。 一个概念是用 实体 还是 属性 表示？ 一个概念是做 实体的属性 还是 联系的属性 ？ 考虑： 局部E-R模型设计 8.3.1 局部E-R模型设计"
+      },
+      {
+        "slide": 4,
+        "text": "1.  实体和属性的数据抽象方法 ※※※ （ 1 ） 分类 （ 2 ） 聚集 定义某一类概念作为现实世界中一组对象的类型，将一组具有某些共同特性和行为的对象抽象为一个 实体 。      例如 ：学生对象具有共同的特性和行为，所以“学生”是一个实体 定义某个类型的组成成分。将对象的组成成分抽象为实体的 属性 。       例如 ，学号、姓名、性别等可以抽象为学生实体的属性。 局部E-R模型设计 8.3.1 局部E-R模型设计"
+      },
+      {
+        "slide": 5,
+        "text": "指导原则 ：为了简化 E-R 图的处置，现实世界的事物能作为属性对待的 尽量 作 为属性 对待。 2.  实体与属性的划分 划分准则 ： 属性 不可再分， 不 能 包含其它属性 属性 不能 与其它实体具有 联系 。联系只发生在实体之间。 局部E-R模型设计 8.3.1 局部E-R模型设计"
+      },
+      {
+        "slide": 6,
+        "text": "3. 属性分配原则 多个实体用到同一个属性     属性在实体与联系间分配     一般把属性分配给 使用频率最高 的实体，或分配给实体值少的实体。 有些属性不宜归属于任一个实体，只说明实体间联系的特性。 局部E-R模型设计"
+      },
+      {
+        "slide": 7,
+        "text": "4．局部E-R模型设计过程 （1）确定局部结构范围 一种是依据系统的当前 用户 进行自然划分 另一种是按用户要求数据库提供的 服务 归纳成几类 局部E-R模型设计 8.3.1 局部E-R模型设计"
+      },
+      {
+        "slide": 8,
+        "text": "（2）实体定义 确定每一个实体的属性和键 注意防止出现冗余的联系（即可从其它联系导出的联系） （3）联系定义 （4）属性分配 确定实体与联系的属性 局部E-R模型设计 8.3.1 局部E-R模型设计"
+      },
+      {
+        "slide": 9,
+        "text": "3. 消除冲突 ※※※ （ 1 ） 属性 冲突 属性 域 冲突：即属性值的类型、取值范围和取值集合不同。 属性 取值单位 冲突 学号属性， 局部 应用 A 中定义为整数，应用 B 中定义为字符型 成绩属性， 局部 应用 A 中取 0-100 分数， 局部 应用 B 中取 A-E 等级 身高属性， 局部 应用 A 中单位定义为米， 局部 应用 B 中定义为厘米 解决 各部门 讨论协商 。 全局E-R模型设计 8.3.2 全局E-R模型设计"
+      },
+      {
+        "slide": 10,
+        "text": "（ 2 ） 命名 冲突 同名异义 异名同义 例如：局部应用 A 将 教室 称为房间，局部应用 B 中将 宿舍 称为房间 对于科研项目，财务科称为项目，科研处称为课题，生产管理处称为工程 解决 各部门 讨论协商 。 全局E-R模型设计 8.3.2 全局E-R模型设计"
+      },
+      {
+        "slide": 11,
+        "text": "（ 3)  结构 冲突 同一对象 在不同应用中具有 不同抽象 同一 实体 在不同局部 E-R 图中所包含的 属性个数 和属性 排列次序不 完全相 同 职工在某一局部应用中为实体，在另一局部应用中为属性 解决： 属性变实体，或实体变换为属性，具有相同抽象。 解决： 实体的属性取各局部E-R图的属性并集，适当调整属性次序 实体间的 联系 在不同局部 E-R 图中为 不同类型 解决： 根据应用的语义对实体联系类型进行综合或调整 实体 E1 、 E2 在局部应用 A 中联系为 1:1 ，在局部应用 B 中为 1:n 全局E-R模型设计 8.3.2 全局E-R模型设计"
+      },
+      {
+        "slide": 12,
+        "text": "4. 初步 全局E-R模型的优化 一般在权衡利弊后，可以把1：1联系的两个实体合并。 一个属性值可从其他属性的值导出来 【注】 不是 所有的冗余数据与冗余联系都 必须 加以 消除 ，有时为了 提高效率 ，不得不以冗余信息作为代价。 （1）实体的合并 （2） 冗余属性 的消除 （3） 冗余联系 的消除 可由其它联系导出的联系。 全局E-R模型设计 8.3.2 全局E-R模型设计"
+      },
+      {
+        "slide": 13,
+        "text": "1．实体转换成关系模式 学生    学号    姓名 性别 班级 学生 (  学号  ，姓名，性别，班级 ) 示例 每个实体分别转换为一个 关系 模式，关系的属性就是实体的属性，关系的码就是实体的码。 E-R图向关系模型的转换 10.4.1 E-R图向关系模型的转换"
+      },
+      {
+        "slide": 14,
+        "text": "弱实体的转换 E-R图向关系模型的转换 10.4.1 E-R图向关系模型的转换     弱实体在转换成关系模式时，弱实体所对应的关系模式中必须包含 强实体 的 主键 。 销售价格（   零件编号  ， 销售性质  ，售货价格）"
+      },
+      {
+        "slide": 15,
+        "text": "1 ）二元 联系 的转换  ① 转换为 一个独立的关系模式 ，则与该联系相连接的各实体的键及联系本身的属性均转换为该关系模式的属性，每个实体的键均是该关系模式的候选键。 示例 1 ： 1 联系 可以转换为一个关系模式，或与任意一端的关系模式合并。 学生 床位 学号 姓名 性别 班级 楼号 寝室号 床号 入住 入住时间    学生 （  学号  ，姓名，性别，班级）   床位 （  楼号 ， 寝室号 ，床号  ）    入住 （  学号  ，  楼号 ，寝室号 ，床号   ，入住时间） 1 1 E-R图向关系模型的转换 10.4.1 E-R图向关系模型的转换"
+      },
+      {
+        "slide": 16,
+        "text": "② 与某一端实体对应的关系模式合并，则需要在该关系模式的属性中加入另一个关系模式的键（作为外键）和联系本身的属性。 示例 学生 床位 学号 姓名 性别 班级 楼号 寝室号 床号 入住 入住时间    学生 （  学号  ，姓名，性别，班级，   楼号 ，寝室号 ，床号   ，入住时间）    床位 （  楼号 ，寝室号 ， 床号 ） 方案一 方案二    学生 （  学号  ，姓名，性别，班级）    床位 （  楼号 ，寝室号 ，床号  ， 学号    ，入住时间） 1 1 E-R图向关系模型的转换 10.4.1 E-R图向关系模型的转换"
+      },
+      {
+        "slide": 17,
+        "text": "示例 1 ： n 联系的转换     在 n 端实体转换的关系模式中加入 1 端实体的键（作为外键）和联系的属性。 管理经理 公寓 员工号 姓名 性别 楼号 名称 主管 1 n  管理经理 （  员工号  ，姓名，性别） 公寓 （  楼号  ，名称，  员工号  ） E-R图向关系模型的转换 10.4.1 E-R图向关系模型的转换"
+      },
+      {
+        "slide": 18,
+        "text": "示例  m ： n 联系的转换       将联系转换为一个独立的关系模式，其属性为两端实体的键（作为外键）加上联系的属性，两端实体的键组成该关系模式的键或键的一部分。 m n 学生 图书 借书证号 姓名 系 图书编号 书名 价格 借阅 借阅日期   学生 （  借书证号  ，姓名，系）   图书 （  图书编号  ，书名，价格）   借阅 （  借书证号，图书编号 ，借阅日期 ） E-R图向关系模型的转换 10.4.1 E-R图向关系模型的转换"
+      },
+      {
+        "slide": 19,
+        "text": "2 ） 一元 联系 的转换     和二元联系的转换类似。 示例 职工 领导 工号 姓名 年龄 性别 1 n 职工 （  工号  ，姓名，年龄，性别， 经理工号  ） 职工 （  工号  ，姓名，年龄，性别， 经理工号  ） E-R图向关系模型的转换 10.4.1 E-R图向关系模型的转换"
+      },
+      {
+        "slide": 20,
+        "text": "3 ） 三元 联系 的转换 1 ： 1 ： 1 联系转换        如果实体间的联系是 1 ： 1 ： 1 ，可以在 3 个实体转换成的 3 个关系模式中，任意一个关系模式的属性中加入另两个关系模式的键（作为外键）和联系的属性。 1 ： 1 ： n 联系转换        如果实体间的联系是 1 ： 1 ： n ，则在 n 端实休转换成的关系模式中加入两个 1 端实体的键（作为外键）和联系的属性。 1 ： m ： n 联系转换 如果实体间的联系是 1 ： m ： n ，则将联系也转换成关系模式，其属性为 m 端和 n 端实体的键（作为外键）加上联系的属性， 两端实体的键作为该关系模式的键或键的一部分。 1 端的键可以根据应用的实际情况，加入到 m 端或者 n 端或者联系中作为外键。 E-R图向关系模型的转换"
+      },
+      {
+        "slide": 21,
+        "text": "m ： n ： p 联系转换        如果实体间的联系是 m ： n ： p ，则将联系也转换成关系模式，其属性为 3 端实体的键（作为外键）加上联系的属性，各实体的键组成该关系模式的键或键的一部分。 商店 商品 仓库 进货 商店号 商店名 仓库号 仓库名 地址 商品号 商品名 数量 日期 n p m 示例 仓库 （  仓库号  ，仓库名，地址） 商店 （  商店号 ，商店名）   商品 （  商品号 ，商品名） 进货 （  仓库号 ， 商店号 ，商品号 ，日期 ，数量） E-R图向关系模型的转换 10.4.1 E-R图向关系模型的转换"
+      },
+      {
+        "slide": 22,
+        "text": ""
+      },
+      {
+        "slide": 23,
+        "text": "答案"
+      },
+      {
+        "slide": 24,
+        "text": ""
+      }
+    ]
+  },
+  {
+    "file": "数据库原理与应用-第四章复习.pptx",
+    "slides": [
+      {
+        "slide": 1,
+        "text": "数据库原理及应用 第四章 - 复习题"
+      },
+      {
+        "slide": 2,
+        "text": "【例4-13】 有如下3个关系 ， 用关系代数表达式实现下列每个查询语句及对应的SQL查询语句。 S# SNAME AGE SEX 1 钱衡 23 男 2 刘丽 22 女 3 张友 22 男 C C# CNAME T# c1 C 语言 王华 c2 数据库原理 李红 c3 编译原理 李红 SC S# C# SCORE 1 c1 83 2 c2 85 3 c3 92 2 c3 89 S C SC （1）检索学习课程号为C2课程的学生学号与成绩。 ∏ S#，SCORE （ ð C#=’C2’ （SC）） SELECT   s#,score    FROM   SC   WHERE   c#=’C2’; 关系代数操作实例   4.3.3 关系代数操作实例"
+      },
+      {
+        "slide": 3,
+        "text": "S# SNAME AGE SEX 1 钱衡 23 男 2 刘丽 22 女 3 张友 22 男 C C# CNAME T# c1 C 语言 王华 c2 数据库原理 李红 c3 编译原理 李红 SC S# C# SCORE 1 c1 83 2 c2 85 3 c3 92 2 c3 89 S C SC （2）检索学习课程号为C2课程的学生学号与姓名。 ∏ S#，SNAME （ ð C#=’C2’ （S  ∞  SC）） SELECT   s.s#,sname    FROM    S,SC       WHERE   s.s#=sc.s#  AND  c#=’C2’; 关系代数操作实例   4.3.3 关系代数操作实例"
+      },
+      {
+        "slide": 4,
+        "text": "S# SNAME AGE SEX 1 钱衡 23 男 2 刘丽 22 女 3 张友 22 男 C C# CNAME T# c1 C 语言 王华 c2 数据库原理 李红 c3 编译原理 李红 SC S# C# SCORE 1 c1 83 2 c2 85 3 c3 92 2 c3 89 S C SC （3）检索选修课程名为数据 库原理 的的学生的学号与姓名。 ∏ S#，SNAME （ ð CNAME=’数据 库原理 ’ （S  ∞  SC  ∞  C）） SELECT   s.s#,sname   FROM   S,SC,C    WHERE   s.s#=sc.s#   AND   sc.c#=c.c#   AND  cname=’数据 库原理 ’; 关系代数操作实例   4.3.3 关系代数操作实例"
+      },
+      {
+        "slide": 5,
+        "text": "S# SNAME AGE SEX 1 钱衡 23 男 2 刘丽 22 女 3 张友 22 男 C C# CNAME T# c1 C 语言 王华 c2 数据库原理 李红 c3 编译原理 李红 SC S# C# SCORE 1 c1 83 2 c2 85 3 c3 92 2 c3 89 S C SC （4）检索选修课程号为C2或C 3 的学生学号。 ∏ S# （ ð C#=’C2’ ∨  C#=’C 3 ’ （SC））; SELECT   s#    FROM    sc         WHERE   c#=’C2’   OR    c#=’C 3 ’; 关系代数操作实例   4.3.3 关系代数操作实例"
+      },
+      {
+        "slide": 6,
+        "text": "S# SNAME AGE SEX 1 钱衡 23 男 2 刘丽 22 女 3 张友 22 男 C C# CNAME T# c1 C 语言 王华 c2 数据库原理 李红 c3 编译原理 李红 SC S# C# SCORE 1 c1 83 2 c2 85 3 c3 92 2 c3 89 S C SC （5）检索至少选修课程号为C2和C 3 的学生学号。 ∏ 1 （ ð 1=4 ∧ 2=’C2’ ∧ 5=’C 3 ’ （SC × SC）） SELECT   s1.s#   FROM   SC  S1,SC  S2       WHERE   s1.s#=s2.s#   AND   s1.c#='C2'   AND   s2.c#='C 3 '; S# C# SCORE S# C# SCORE 1 c1 83 1 c1 83 1 c1 83 2 c2 85 1 c1 83 3 c3 92 1 c1 83 2 c3 89 2 c2 85 2 c3 89 关系代数操作实例"
+      },
+      {
+        "slide": 7,
+        "text": "S# SNAME AGE SEX 1 钱衡 23 男 2 刘丽 22 女 3 张友 22 男 C C# CNAME T# c1 C 语言 王华 c2 数据库原理 李红 c3 编译原理 李红 SC S# C# SCORE 1 c1 83 2 c2 85 3 c3 92 2 c3 89 S C SC （6）检索没有选修C2课程的学生姓名。 ∏ SNAME （S）－ ∏ SNAME （ ð C#=’C2’ （S  ∞  SC）） SELECT   sname   FROM   S      WHERE   s#   NOT  IN     ( SELECT    s#   FROM   SC   WHERE   c#='C2'); 关系代数操作实例   4.3.3 关系代数操作实例"
+      },
+      {
+        "slide": 8,
+        "text": "S# SNAME AGE SEX 1 钱衡 23 男 2 刘丽 22 女 3 张友 22 男 C C# CNAME T# c1 C 语言 王华 c2 数据库原理 李红 c3 编译原理 李红 SC S# C# SCORE 1 c1 83 2 c2 85 3 c3 92 2 c3 89 S C SC （7）检索选修了全部课程的学生姓名。 ∏ SNAME （S  ∞ （ ∏ S#，C# （SC） ÷∏ C# （C）） ） SELECT    sname   FROM   S     WHERE   NOT  EXISTS   ( SELECT   c#   FROM   C         WHERE    NOT  EXISTS  ( SELECT   c#   FROM  SC             WHERE   s.s#=sc.s#  AND sc.c#=c.c#)); 关系代数操作实例   4.3.3 关系代数操作实例"
+      },
+      {
+        "slide": 9,
+        "text": "【例4-1 5 】 有如下3个关系 ， 用元组关系演算表达式实现下列每个查询语句。 S# SNAME AGE SEX 1 钱衡 23 男 2 刘丽 22 女 3 张友 22 男 C C# CNAME T# c1 C 语言 王华 c2 数据结构 李红 c3 编译原理 李红 SC S# C# SCORE 1 c1 83 2 c2 85 3 c3 92 2 c3 89 S C SC （1）检索学习课程号为C2课程的学生学号与成绩。 关系 运算"
+      },
+      {
+        "slide": 10,
+        "text": "【例4-1 5 】 有如下3个关系 ， 用元组关系演算表达式实现下列每个查询语句。 S# SNAME AGE SEX 1 钱衡 23 男 2 刘丽 22 女 3 张友 22 男 C SC S C SC （2）检索学习课程号为C2课程的学生学号与姓名。 C# CNAME T# c1 C 语言 王华 c2 数据结构 李红 c3 编译原理 李红 S# C# SCORE 1 c1 83 2 c2 85 3 c3 92 2 c3 89 关系 运算"
+      },
+      {
+        "slide": 11,
+        "text": "【例4-1 5 】 有如下3个关系 ， 用元组关系演算表达式实现下列每个查询语句。 S# SNAME AGE SEX 1 钱衡 23 男 2 刘丽 22 女 3 张友 22 男 C SC S C SC （3）检索选修数据结构课程的学生的学号与姓名。 C# CNAME T# c1 C 语言 王华 c2 数据结构  李红 c3 编译原理 李红 S# C# SCORE 1 c1 83 2 c2 85 3 c3 92 2 c3 89 关系 运算"
+      },
+      {
+        "slide": 12,
+        "text": "【例4-1 5 】 有如下3个关系 ， 用元组关系演算表达式实现下列每个查询语句。 S# SNAME AGE SEX 1 钱衡 23 男 2 刘丽 22 女 3 张友 22 男 C SC S C SC （4）检索选修课程号为C2或C4的学生学号。 C# CNAME T# c1 C 语言 王华 c2 数据结构  李红 c4 编译原理 李红 S# C# SCORE 1 c1 83 2 c2 85 3 c4 92 2 c4 89 关系 运算"
+      },
+      {
+        "slide": 13,
+        "text": "【例4-1 5 】 有如下3个关系 ， 用元组关系演算表达式实现下列每个查询语句。 S# SNAME AGE SEX 1 钱衡 23 男 2 刘丽 22 女 3 张友 22 男 C SC S C SC （5）检索至少选修课程号为C2和C4的学生学号。 C# CNAME T# c1 C 语言 王华 c2 数据结构  李红 c4 编译原理 李红 S# C# SCORE 1 c1 83 2 c2 85 3 c4 92 2 c4 89 关系 运算"
+      },
+      {
+        "slide": 14,
+        "text": "【例4-1 5 】 有如下3个关系 ， 用元组关系演算表达式实现下列每个查询语句。 S# SNAME AGE SEX 1 钱衡 23 男 2 刘丽 22 女 3 张友 22 男 C SC S C SC （6）检索学习全部课程的学生姓名。 C# CNAME T# c1 C 语言 王华 c2 数据结构  李红 c3 编译原理 李红 S# C# SCORE 1 c1 83 2 c2 85 3 c3 92 2 c3 89 关系 运算"
+      },
+      {
+        "slide": 15,
+        "text": ""
+      },
+      {
+        "slide": 16,
+        "text": "答案"
+      },
+      {
+        "slide": 17,
+        "text": ""
+      }
+    ]
+  }
+]

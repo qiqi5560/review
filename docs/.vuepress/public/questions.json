@@ -1,0 +1,4080 @@
+{
+  "flutter-4": {
+    "title": "异步编程",
+    "questions": [
+      {
+        "id": "flutter-4-1",
+        "question": "What is the primary purpose of asynchronous programming in Dart?",
+        "options": [
+          "To execute code sequentially",
+          "To perform time-consuming tasks without blocking the main thread",
+          "To compile code faster",
+          "To replace synchronous programming entirely Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“To perform time-consuming tasks without blocking the main thread”。Future 表示一个未来完成的值，async 标记异步函数，await 等待 Future，Stream 表示事件序列。Future.wait 用于等待多个 Future，async* 和 yield 用于异步生成器。"
+      },
+      {
+        "id": "flutter-4-2",
+        "question": "Which keyword is used to mark a function as asynchronous in Dart?",
+        "options": [
+          "await",
+          "async",
+          "future",
+          "sync Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“async”。Future 表示一个未来完成的值，async 标记异步函数，await 等待 Future，Stream 表示事件序列。Future.wait 用于等待多个 Future，async* 和 yield 用于异步生成器。"
+      },
+      {
+        "id": "flutter-4-3",
+        "question": "What does a Future<T> represent in Dart?",
+        "options": [
+          "A sequence of asynchronous events",
+          "A value or error that will be available at some future time",
+          "A synchronous function",
+          "A type of stream Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“A value or error that will be available at some future time”。Future 表示一个未来完成的值，async 标记异步函数，await 等待 Future，Stream 表示事件序列。Future.wait 用于等待多个 Future，async* 和 yield 用于异步生成器。"
+      },
+      {
+        "id": "flutter-4-4",
+        "question": "Which keyword is used to pause the execution of a function until a Future completes?",
+        "options": [
+          "async",
+          "yield",
+          "await",
+          "return Answer:"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“await”。Future 表示一个未来完成的值，async 标记异步函数，await 等待 Future，Stream 表示事件序列。Future.wait 用于等待多个 Future，async* 和 yield 用于异步生成器。"
+      },
+      {
+        "id": "flutter-4-5",
+        "question": "What is the return type of an async function in Dart?",
+        "options": [
+          "void",
+          "Future",
+          "Stream",
+          "int Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Future”。Future 表示一个未来完成的值，async 标记异步函数，await 等待 Future，Stream 表示事件序列。Future.wait 用于等待多个 Future，async* 和 yield 用于异步生成器。"
+      },
+      {
+        "id": "flutter-4-6",
+        "question": "Which method is used to handle errors when working with Future objects without async/await?",
+        "options": [
+          ".then()",
+          ".catchError()",
+          ".finally()",
+          ".onError() Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“.catchError()”。Future 表示一个未来完成的值，async 标记异步函数，await 等待 Future，Stream 表示事件序列。Future.wait 用于等待多个 Future，async* 和 yield 用于异步生成器。"
+      },
+      {
+        "id": "flutter-4-7",
+        "question": "What is a Stream in Dart?",
+        "options": [
+          "A single asynchronous value",
+          "A sequence of asynchronous or synchronous events",
+          "A synchronous function",
+          "A type of Future Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“A sequence of asynchronous or synchronous events”。Future 表示一个未来完成的值，async 标记异步函数，await 等待 Future，Stream 表示事件序列。Future.wait 用于等待多个 Future，async* 和 yield 用于异步生成器。"
+      },
+      {
+        "id": "flutter-4-8",
+        "question": "Which modifier is used to create an asynchronous generator in Dart?",
+        "options": [
+          "sync*",
+          "async*",
+          "yield*",
+          "stream* Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“async*”。Future 表示一个未来完成的值，async 标记异步函数，await 等待 Future，Stream 表示事件序列。Future.wait 用于等待多个 Future，async* 和 yield 用于异步生成器。"
+      },
+      {
+        "id": "flutter-4-9",
+        "question": "Which keyword is used to emit data onto a stream in a generator function?",
+        "options": [
+          "return",
+          "emit",
+          "yield",
+          "push Answer:"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“yield”。Future 表示一个未来完成的值，async 标记异步函数，await 等待 Future，Stream 表示事件序列。Future.wait 用于等待多个 Future，async* 和 yield 用于异步生成器。"
+      },
+      {
+        "id": "flutter-4-10",
+        "question": "What does Future.wait() do in Dart?",
+        "options": [
+          "Waits for a single Future to complete",
+          "Waits for a list of Futures to complete",
+          "Creates a new Future",
+          "Cancels a Future Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Waits for a list of Futures to complete”。Future 表示一个未来完成的值，async 标记异步函数，await 等待 Future，Stream 表示事件序列。Future.wait 用于等待多个 Future，async* 和 yield 用于异步生成器。"
+      },
+      {
+        "id": "flutter-4-11",
+        "question": "Which of the following is a named constructor of Future that creates a Future completing after a specified delay?",
+        "options": [
+          "Future.value()",
+          "Future.error()",
+          "Future.delayed()",
+          "Future.sync() Answer:"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“Future.delayed()”。Future 表示一个未来完成的值，async 标记异步函数，await 等待 Future，Stream 表示事件序列。Future.wait 用于等待多个 Future，async* 和 yield 用于异步生成器。"
+      },
+      {
+        "id": "flutter-4-12",
+        "question": "In the following code, what is the output? dart Future<String> fetchData() async { await Future.delayed(Duration(seconds: 2)); return \"Data fetched\"; } void main() async { print(\"Start\"); String result = await fetchData(); print(result); print(\"End\"); }",
+        "options": [
+          "Start, Data fetched, End",
+          "Start, End, Data fetched",
+          "Data fetched, Start, End",
+          "End, Start, Data fetched Answer:"
+        ],
+        "answer": 0,
+        "explanation": "本题考查本章核心概念。正确答案是“Start, Data fetched, End”。Future 表示一个未来完成的值，async 标记异步函数，await 等待 Future，Stream 表示事件序列。Future.wait 用于等待多个 Future，async* 和 yield 用于异步生成器。"
+      },
+      {
+        "id": "flutter-4-13",
+        "question": "What is the purpose of the then() method on a Future?",
+        "options": [
+          "To pause execution",
+          "To execute a callback when the Future completes successfully",
+          "To create a new Future",
+          "To cancel the Future Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“To execute a callback when the Future completes successfully”。Future 表示一个未来完成的值，async 标记异步函数，await 等待 Future，Stream 表示事件序列。Future.wait 用于等待多个 Future，async* 和 yield 用于异步生成器。"
+      },
+      {
+        "id": "flutter-4-14",
+        "question": "Which of the following is TRUE about synchronous programming?",
+        "options": [
+          "It allows tasks to run in the background",
+          "It executes operations one after another, blocking subsequent code",
+          "It always uses async and await",
+          "It is only used for network requests Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“It executes operations one after another, blocking subsequent code”。Future 表示一个未来完成的值，async 标记异步函数，await 等待 Future，Stream 表示事件序列。Future.wait 用于等待多个 Future，async* 和 yield 用于异步生成器。"
+      },
+      {
+        "id": "flutter-4-15",
+        "question": "What is the purpose of Stream.periodic() in Dart?",
+        "options": [
+          "To create a stream that emits a single value",
+          "To create a stream that emits events at regular intervals",
+          "To create a stream from an iterable",
+          "To create a stream that emits an error Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“To create a stream that emits events at regular intervals”。Future 表示一个未来完成的值，async 标记异步函数，await 等待 Future，Stream 表示事件序列。Future.wait 用于等待多个 Future，async* 和 yield 用于异步生成器。"
+      },
+      {
+        "id": "flutter-4-tf-1",
+        "question": "Future 表示未来某个时间可得到的值或错误。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-4-tf-2",
+        "question": "await 可以在同步函数中直接使用。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 1,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-4-tf-3",
+        "question": "Stream 可以发出一系列异步事件。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-4-tf-4",
+        "question": "Future.wait() 只等待一个 Future。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 1,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-4-tf-5",
+        "question": "REPEAT 循环一定至少执行一次。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      }
+    ],
+    "chapterNote": "Future 表示一个未来完成的值，async 标记异步函数，await 等待 Future，Stream 表示事件序列。Future.wait 用于等待多个 Future，async* 和 yield 用于异步生成器。"
+  },
+  "flutter-5": {
+    "title": "Flutter Widgets",
+    "questions": [
+      {
+        "id": "flutter-5-1",
+        "question": "What is the primary role of widgets in a Flutter application?",
+        "options": [
+          "To compile the app into native code",
+          "To serve as the building blocks for the UI and logic",
+          "To manage database connections",
+          "To handle network requests Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“To serve as the building blocks for the UI and logic”。Widget 是 Flutter UI 的基本单元。StatelessWidget 属性不可变，StatefulWidget 通过 State 和 setState 重建，initState 做初始化，dispose 做资源清理。"
+      },
+      {
+        "id": "flutter-5-2",
+        "question": "What is a Stateless Widget in Flutter?",
+        "options": [
+          "A widget that can change its state dynamically",
+          "A widget whose properties are immutable once built",
+          "A widget that only handles user input",
+          "A widget that requires setState() to function Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“A widget whose properties are immutable once built”。Widget 是 Flutter UI 的基本单元。StatelessWidget 属性不可变，StatefulWidget 通过 State 和 setState 重建，initState 做初始化，dispose 做资源清理。"
+      },
+      {
+        "id": "flutter-5-3",
+        "question": "Which of the following is TRUE about a Stateful Widget?",
+        "options": [
+          "It is immutable and cannot change after creation",
+          "It has a mutable state that can update in response to user interactions",
+          "It does not have a build method",
+          "It cannot use setState() Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“It has a mutable state that can update in response to user interactions”。Widget 是 Flutter UI 的基本单元。StatelessWidget 属性不可变，StatefulWidget 通过 State 和 setState 重建，initState 做初始化，dispose 做资源清理。"
+      },
+      {
+        "id": "flutter-5-4",
+        "question": "What is the purpose of the setState() method in a Stateful Widget?",
+        "options": [
+          "To initialize the state",
+          "To trigger a rebuild of the widget to reflect updated state",
+          "To dispose of resources",
+          "To create a new widget tree Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“To trigger a rebuild of the widget to reflect updated state”。Widget 是 Flutter UI 的基本单元。StatelessWidget 属性不可变，StatefulWidget 通过 State 和 setState 重建，initState 做初始化，dispose 做资源清理。"
+      },
+      {
+        "id": "flutter-5-5",
+        "question": "Which widget provides a basic material design layout structure with app bars, drawers, and floating action buttons?",
+        "options": [
+          "Container",
+          "Row",
+          "Scaffold",
+          "Text Answer:"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“Scaffold”。Widget 是 Flutter UI 的基本单元。StatelessWidget 属性不可变，StatefulWidget 通过 State 和 setState 重建，initState 做初始化，dispose 做资源清理。"
+      },
+      {
+        "id": "flutter-5-6",
+        "question": "What does the MaterialApp widget do in a Flutter app?",
+        "options": [
+          "It provides a basic layout structure",
+          "It sets up the app's theme and navigation",
+          "It arranges children vertically",
+          "It captures user input Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“It sets up the app's theme and navigation”。Widget 是 Flutter UI 的基本单元。StatelessWidget 属性不可变，StatefulWidget 通过 State 和 setState 重建，initState 做初始化，dispose 做资源清理。"
+      },
+      {
+        "id": "flutter-5-7",
+        "question": "Which widget is used to arrange children horizontally in Flutter?",
+        "options": [
+          "Column",
+          "Row",
+          "ListView",
+          "Scaffold Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Row”。Widget 是 Flutter UI 的基本单元。StatelessWidget 属性不可变，StatefulWidget 通过 State 和 setState 重建，initState 做初始化，dispose 做资源清理。"
+      },
+      {
+        "id": "flutter-5-8",
+        "question": "Which widget displays a scrollable list of items efficiently?",
+        "options": [
+          "GridView",
+          "ListView",
+          "Container",
+          "TextField Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“ListView”。Widget 是 Flutter UI 的基本单元。StatelessWidget 属性不可变，StatefulWidget 通过 State 和 setState 重建，initState 做初始化，dispose 做资源清理。"
+      },
+      {
+        "id": "flutter-5-9",
+        "question": "What is the purpose of the TextField widget?",
+        "options": [
+          "To display text",
+          "To capture user input",
+          "To arrange widgets horizontally",
+          "To provide a scrollable list Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“To capture user input”。Widget 是 Flutter UI 的基本单元。StatelessWidget 属性不可变，StatefulWidget 通过 State 和 setState 重建，initState 做初始化，dispose 做资源清理。"
+      },
+      {
+        "id": "flutter-5-10",
+        "question": "Which of the following is an example of a Stateless Widget?",
+        "options": [
+          "ElevatedButton",
+          "TextField",
+          "Text",
+          "FloatingActionButton Answer:"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“Text”。Widget 是 Flutter UI 的基本单元。StatelessWidget 属性不可变，StatefulWidget 通过 State 和 setState 重建，initState 做初始化，dispose 做资源清理。"
+      },
+      {
+        "id": "flutter-5-11",
+        "question": "In a Stateful Widget, which method is called only once during the widget's lifetime and is used for initial setup?",
+        "options": [
+          "build()",
+          "setState()",
+          "initState()",
+          "dispose() Answer:"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“initState()”。Widget 是 Flutter UI 的基本单元。StatelessWidget 属性不可变，StatefulWidget 通过 State 和 setState 重建，initState 做初始化，dispose 做资源清理。"
+      },
+      {
+        "id": "flutter-5-12",
+        "question": "What is the purpose of the dispose() method in a Stateful Widget?",
+        "options": [
+          "To initialize state variables",
+          "To rebuild the widget",
+          "To clean up resources and prevent memory leaks",
+          "To capture user input Answer:"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“To clean up resources and prevent memory leaks”。Widget 是 Flutter UI 的基本单元。StatelessWidget 属性不可变，StatefulWidget 通过 State 和 setState 重建，initState 做初始化，dispose 做资源清理。"
+      },
+      {
+        "id": "flutter-5-13",
+        "question": "Which widget combines painting, positioning, and sizing of its children and is often used for padding and margins?",
+        "options": [
+          "Row",
+          "Container",
+          "ListView",
+          "TextField Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Container”。Widget 是 Flutter UI 的基本单元。StatelessWidget 属性不可变，StatefulWidget 通过 State 和 setState 重建，initState 做初始化，dispose 做资源清理。"
+      },
+      {
+        "id": "flutter-5-14",
+        "question": "Which of the following is TRUE about the build() method in a Stateless Widget?",
+        "options": [
+          "It is called every time the user interacts with the widget",
+          "It is called only once initially, or if its parent/inherited widgets change",
+          "It is called only when setState() is invoked",
+          "It is never called Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“It is called only once initially, or if its parent/inherited widgets change”。Widget 是 Flutter UI 的基本单元。StatelessWidget 属性不可变，StatefulWidget 通过 State 和 setState 重建，initState 做初始化，dispose 做资源清理。"
+      },
+      {
+        "id": "flutter-5-15",
+        "question": "Which widget organizes items in a grid layout?",
+        "options": [
+          "ListView",
+          "GridView",
+          "Row",
+          "Column Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“GridView”。Widget 是 Flutter UI 的基本单元。StatelessWidget 属性不可变，StatefulWidget 通过 State 和 setState 重建，initState 做初始化，dispose 做资源清理。"
+      },
+      {
+        "id": "flutter-5-tf-1",
+        "question": "Widget 是 Flutter 用户界面和逻辑的基本构建块。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-5-tf-2",
+        "question": "StatelessWidget 的属性在构建后可以直接改变。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 1,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-5-tf-3",
+        "question": "setState() 会触发 StatefulWidget 重建。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-5-tf-4",
+        "question": "dispose() 用于清理资源。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-5-tf-5",
+        "question": "Row 会垂直排列子组件。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 1,
+        "explanation": "判断题答案根据章节概念整理。"
+      }
+    ],
+    "chapterNote": "Widget 是 Flutter UI 的基本单元。StatelessWidget 属性不可变，StatefulWidget 通过 State 和 setState 重建，initState 做初始化，dispose 做资源清理。"
+  },
+  "flutter-6": {
+    "title": "Flutter UI Fundamentals",
+    "questions": [
+      {
+        "id": "flutter-6-1",
+        "question": "Which class in Flutter is used to display graphical icons?",
+        "options": [
+          "Text",
+          "Icon",
+          "Image",
+          "Container Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Icon”。Icon、Expanded、Checkbox、AlertDialog、AspectRatio 等组件分别解决图标、弹性布局、布尔选择、弹窗和比例控制问题。Checkbox 的状态需要放在 StatefulWidget 中维护。"
+      },
+      {
+        "id": "flutter-6-2",
+        "question": "What is the primary purpose of the IconButton widget?",
+        "options": [
+          "To display a static icon",
+          "To create a clickable icon that responds to user taps",
+          "To arrange icons horizontally",
+          "To apply themes globally Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“To create a clickable icon that responds to user taps”。Icon、Expanded、Checkbox、AlertDialog、AspectRatio 等组件分别解决图标、弹性布局、布尔选择、弹窗和比例控制问题。Checkbox 的状态需要放在 StatefulWidget 中维护。"
+      },
+      {
+        "id": "flutter-6-3",
+        "question": "Which property of the Icon widget specifies the color of the icon?",
+        "options": [
+          "size",
+          "color",
+          "icon",
+          "semanticLabel Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“color”。Icon、Expanded、Checkbox、AlertDialog、AspectRatio 等组件分别解决图标、弹性布局、布尔选择、弹窗和比例控制问题。Checkbox 的状态需要放在 StatefulWidget 中维护。"
+      },
+      {
+        "id": "flutter-6-4",
+        "question": "What does the Expanded widget do in a Row or Column?",
+        "options": [
+          "It adds padding around a widget",
+          "It allows a child widget to fill the available space along the main axis",
+          "It displays a pop-up dialog",
+          "It creates a scrollable list Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“It allows a child widget to fill the available space along the main axis”。Icon、Expanded、Checkbox、AlertDialog、AspectRatio 等组件分别解决图标、弹性布局、布尔选择、弹窗和比例控制问题。Checkbox 的状态需要放在 StatefulWidget 中维护。"
+      },
+      {
+        "id": "flutter-6-5",
+        "question": "In the Expanded widget, what does a flex value of 2 mean compared to a flex value of 1?",
+        "options": [
+          "It takes half the space",
+          "It takes twice the space",
+          "It takes no space",
+          "It takes the same space Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“It takes twice the space”。Icon、Expanded、Checkbox、AlertDialog、AspectRatio 等组件分别解决图标、弹性布局、布尔选择、弹窗和比例控制问题。Checkbox 的状态需要放在 StatefulWidget 中维护。"
+      },
+      {
+        "id": "flutter-6-6",
+        "question": "Which widget is typically used to represent a boolean value (checked/unchecked) in forms?",
+        "options": [
+          "TextField",
+          "Checkbox",
+          "IconButton",
+          "CarouselSlider Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Checkbox”。Icon、Expanded、Checkbox、AlertDialog、AspectRatio 等组件分别解决图标、弹性布局、布尔选择、弹窗和比例控制问题。Checkbox 的状态需要放在 StatefulWidget 中维护。"
+      },
+      {
+        "id": "flutter-6-7",
+        "question": "Why should a Checkbox be used within a Stateful Widget?",
+        "options": [
+          "Because it maintains its own state automatically",
+          "Because it does not maintain its own state and requires setState() to update",
+          "Because it is a stateless widget",
+          "Because it cannot be used in forms Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Because it does not maintain its own state and requires setState() to update”。Icon、Expanded、Checkbox、AlertDialog、AspectRatio 等组件分别解决图标、弹性布局、布尔选择、弹窗和比例控制问题。Checkbox 的状态需要放在 StatefulWidget 中维护。"
+      },
+      {
+        "id": "flutter-6-8",
+        "question": "Which package is commonly used to create a carousel slider in Flutter?",
+        "options": [
+          "video_player",
+          "carousel_slider",
+          "flutter_slider",
+          "image_slider Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“carousel_slider”。Icon、Expanded、Checkbox、AlertDialog、AspectRatio 等组件分别解决图标、弹性布局、布尔选择、弹窗和比例控制问题。Checkbox 的状态需要放在 StatefulWidget 中维护。"
+      },
+      {
+        "id": "flutter-6-9",
+        "question": "Which property of CarouselOptions enables automatic scrolling of slides?",
+        "options": [
+          "height",
+          "autoPlay",
+          "enlargeCenterPage",
+          "viewportFraction Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“autoPlay”。Icon、Expanded、Checkbox、AlertDialog、AspectRatio 等组件分别解决图标、弹性布局、布尔选择、弹窗和比例控制问题。Checkbox 的状态需要放在 StatefulWidget 中维护。"
+      },
+      {
+        "id": "flutter-6-10",
+        "question": "Which widget is used to display a simple pop-up dialog with a title, content, and action buttons?",
+        "options": [
+          "Dialog",
+          "SimpleDialog",
+          "AlertDialog",
+          "PopupMenuButton Answer:"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“AlertDialog”。Icon、Expanded、Checkbox、AlertDialog、AspectRatio 等组件分别解决图标、弹性布局、布尔选择、弹窗和比例控制问题。Checkbox 的状态需要放在 StatefulWidget 中维护。"
+      },
+      {
+        "id": "flutter-6-11",
+        "question": "Which method is used to display an AlertDialog in Flutter?",
+        "options": [
+          "showDialog()",
+          "showAlert()",
+          "displayDialog()",
+          "openDialog() Answer:"
+        ],
+        "answer": 0,
+        "explanation": "本题考查本章核心概念。正确答案是“showDialog()”。Icon、Expanded、Checkbox、AlertDialog、AspectRatio 等组件分别解决图标、弹性布局、布尔选择、弹窗和比例控制问题。Checkbox 的状态需要放在 StatefulWidget 中维护。"
+      },
+      {
+        "id": "flutter-6-12",
+        "question": "Which type of dialog allows the user to choose from a list of options?",
+        "options": [
+          "AlertDialog",
+          "SimpleDialog",
+          "Dialog",
+          "PopupMenu Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“SimpleDialog”。Icon、Expanded、Checkbox、AlertDialog、AspectRatio 等组件分别解决图标、弹性布局、布尔选择、弹窗和比例控制问题。Checkbox 的状态需要放在 StatefulWidget 中维护。"
+      },
+      {
+        "id": "flutter-6-13",
+        "question": "Which plugin is used for video playback in Flutter?",
+        "options": [
+          "carousel_slider",
+          "video_player",
+          "media_player",
+          "flutter_video Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“video_player”。Icon、Expanded、Checkbox、AlertDialog、AspectRatio 等组件分别解决图标、弹性布局、布尔选择、弹窗和比例控制问题。Checkbox 的状态需要放在 StatefulWidget 中维护。"
+      },
+      {
+        "id": "flutter-6-14",
+        "question": "In the video_player plugin, which method is used to initialize the video controller?",
+        "options": [
+          "_controller.start()",
+          "_controller.initialize()",
+          "_controller.load()",
+          "_controller.setup() Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“_controller.initialize()”。Icon、Expanded、Checkbox、AlertDialog、AspectRatio 等组件分别解决图标、弹性布局、布尔选择、弹窗和比例控制问题。Checkbox 的状态需要放在 StatefulWidget 中维护。"
+      },
+      {
+        "id": "flutter-6-15",
+        "question": "Which widget is used to maintain the video's natural aspect ratio when displaying it?",
+        "options": [
+          "Container",
+          "AspectRatio",
+          "Expanded",
+          "SizedBox Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“AspectRatio”。Icon、Expanded、Checkbox、AlertDialog、AspectRatio 等组件分别解决图标、弹性布局、布尔选择、弹窗和比例控制问题。Checkbox 的状态需要放在 StatefulWidget 中维护。"
+      },
+      {
+        "id": "flutter-6-tf-1",
+        "question": "Icon widget 是无状态组件。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-6-tf-2",
+        "question": "Expanded 只能放在 Row、Column 或 Flex 中。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-6-tf-3",
+        "question": "Checkbox 会自动保存状态，不需要 setState()。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 1,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-6-tf-4",
+        "question": "AlertDialog 可以包含标题、内容和操作按钮。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-6-tf-5",
+        "question": "AspectRatio 可以帮助保持视频的自然宽高比。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      }
+    ],
+    "chapterNote": "Icon、Expanded、Checkbox、AlertDialog、AspectRatio 等组件分别解决图标、弹性布局、布尔选择、弹窗和比例控制问题。Checkbox 的状态需要放在 StatefulWidget 中维护。"
+  },
+  "flutter-7": {
+    "title": "导航、路由与状态管理",
+    "questions": [
+      {
+        "id": "flutter-7-1",
+        "question": "Which widget is responsible for managing navigation in a Flutter application?",
+        "options": [
+          "MaterialApp",
+          "Navigator",
+          "Scaffold",
+          "Provider Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Navigator”。Navigator 用栈管理页面。命名路由集中管理路径，pushNamed 进入页面，pop 返回页面，arguments 传递参数。Provider 用于把共享状态从导航逻辑中解耦。"
+      },
+      {
+        "id": "flutter-7-2",
+        "question": "The Navigator class manages routes using which data structure approach?",
+        "options": [
+          "First In, First Out (FIFO)",
+          "Last In, First Out (LIFO) — a stack",
+          "Random access",
+          "Circular buffer Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Last In, First Out (LIFO) — a stack”。Navigator 用栈管理页面。命名路由集中管理路径，pushNamed 进入页面，pop 返回页面，arguments 传递参数。Provider 用于把共享状态从导航逻辑中解耦。"
+      },
+      {
+        "id": "flutter-7-3",
+        "question": "What is the main advantage of using named routes in Flutter?",
+        "options": [
+          "They automatically generate all screens",
+          "They centralize route management and reduce hardcoded route names",
+          "They eliminate the need for MaterialApp",
+          "They improve app performance by caching routes Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“They centralize route management and reduce hardcoded route names”。Navigator 用栈管理页面。命名路由集中管理路径，pushNamed 进入页面，pop 返回页面，arguments 传递参数。Provider 用于把共享状态从导航逻辑中解耦。"
+      },
+      {
+        "id": "flutter-7-4",
+        "question": "Which method is used to navigate to a named route in Flutter?",
+        "options": [
+          "Navigator.push()",
+          "Navigator.pushNamed()",
+          "Navigator.pop()",
+          "Navigator.replace() Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Navigator.pushNamed()”。Navigator 用栈管理页面。命名路由集中管理路径，pushNamed 进入页面，pop 返回页面，arguments 传递参数。Provider 用于把共享状态从导航逻辑中解耦。"
+      },
+      {
+        "id": "flutter-7-5",
+        "question": "What does Navigator.pop(context) do?",
+        "options": [
+          "Pushes a new route onto the stack",
+          "Removes the current route from the stack, revealing the previous screen",
+          "Closes the entire application",
+          "Replaces the current route with a new one Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Removes the current route from the stack, revealing the previous screen”。Navigator 用栈管理页面。命名路由集中管理路径，pushNamed 进入页面，pop 返回页面，arguments 传递参数。Provider 用于把共享状态从导航逻辑中解耦。"
+      },
+      {
+        "id": "flutter-7-6",
+        "question": "Which property of MaterialApp is used to set the starting screen of the app?",
+        "options": [
+          "routes",
+          "initialRoute",
+          "home",
+          "onGenerateRoute Answer:"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“home”。Navigator 用栈管理页面。命名路由集中管理路径，pushNamed 进入页面，pop 返回页面，arguments 传递参数。Provider 用于把共享状态从导航逻辑中解耦。"
+      },
+      {
+        "id": "flutter-7-7",
+        "question": "Which property of MaterialApp allows you to define dynamic routing logic and handle arguments?",
+        "options": [
+          "routes",
+          "initialRoute",
+          "onGenerateRoute",
+          "home Answer:"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“onGenerateRoute”。Navigator 用栈管理页面。命名路由集中管理路径，pushNamed 进入页面，pop 返回页面，arguments 传递参数。Provider 用于把共享状态从导航逻辑中解耦。"
+      },
+      {
+        "id": "flutter-7-8",
+        "question": "How are arguments passed to a named route in Flutter?",
+        "options": [
+          "Using the params property",
+          "Using the arguments parameter in Navigator.pushNamed()",
+          "Using a global variable",
+          "Using Provider Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Using the arguments parameter in Navigator.pushNamed()”。Navigator 用栈管理页面。命名路由集中管理路径，pushNamed 进入页面，pop 返回页面，arguments 传递参数。Provider 用于把共享状态从导航逻辑中解耦。"
+      },
+      {
+        "id": "flutter-7-9",
+        "question": "In onGenerateRoute, how do you access the arguments passed to a route?",
+        "options": [
+          "settings.name",
+          "settings.arguments",
+          "settings.data",
+          "settings.params Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“settings.arguments”。Navigator 用栈管理页面。命名路由集中管理路径，pushNamed 进入页面，pop 返回页面，arguments 传递参数。Provider 用于把共享状态从导航逻辑中解耦。"
+      },
+      {
+        "id": "flutter-7-10",
+        "question": "What is the primary purpose of the routes.dart file in a Flutter project?",
+        "options": [
+          "To define the app's theme",
+          "To centralize route names and map them to screens",
+          "To handle API requests",
+          "To manage database connections Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“To centralize route names and map them to screens”。Navigator 用栈管理页面。命名路由集中管理路径，pushNamed 进入页面，pop 返回页面，arguments 传递参数。Provider 用于把共享状态从导航逻辑中解耦。"
+      },
+      {
+        "id": "flutter-7-11",
+        "question": "Which package is recommended for sharing data between widgets and routes in Flutter?",
+        "options": [
+          "http",
+          "provider",
+          "video_player",
+          "carousel_slider Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“provider”。Navigator 用栈管理页面。命名路由集中管理路径，pushNamed 进入页面，pop 返回页面，arguments 传递参数。Provider 用于把共享状态从导航逻辑中解耦。"
+      },
+      {
+        "id": "flutter-7-12",
+        "question": "What is the advantage of using Provider over Navigator for passing data between screens?",
+        "options": [
+          "Provider is faster to set up",
+          "Provider decouples navigation logic from data sharing and avoids boilerplate code",
+          "Provider automatically creates all screens",
+          "Provider eliminates the need for a Navigator Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Provider decouples navigation logic from data sharing and avoids boilerplate code”。Navigator 用栈管理页面。命名路由集中管理路径，pushNamed 进入页面，pop 返回页面，arguments 传递参数。Provider 用于把共享状态从导航逻辑中解耦。"
+      },
+      {
+        "id": "flutter-7-13",
+        "question": "In the Provider pattern, which widget is used to expose data to its children?",
+        "options": [
+          "Provider<T>",
+          "Navigator",
+          "Scaffold",
+          "MaterialApp Answer:"
+        ],
+        "answer": 0,
+        "explanation": "本题考查本章核心概念。正确答案是“Provider<T>”。Navigator 用栈管理页面。命名路由集中管理路径，pushNamed 进入页面，pop 返回页面，arguments 传递参数。Provider 用于把共享状态从导航逻辑中解耦。"
+      },
+      {
+        "id": "flutter-7-14",
+        "question": "What does the push method return when navigating with MaterialPageRoute?",
+        "options": [
+          "void",
+          "Future<T> that completes when pop is called",
+          "Stream<T>",
+          "int Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Future<T> that completes when pop is called”。Navigator 用栈管理页面。命名路由集中管理路径，pushNamed 进入页面，pop 返回页面，arguments 传递参数。Provider 用于把共享状态从导航逻辑中解耦。"
+      },
+      {
+        "id": "flutter-7-15",
+        "question": "Which of the following is a best practice for managing routes in large Flutter applications?",
+        "options": [
+          "Defining all routes directly inside main() only",
+          "Using string literals for route names everywhere",
+          "Creating a dedicated routes.dart file with route name constants and a route map",
+          "Avoiding named routes entirely Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Using string literals for route names everywhere”。Navigator 用栈管理页面。命名路由集中管理路径，pushNamed 进入页面，pop 返回页面，arguments 传递参数。Provider 用于把共享状态从导航逻辑中解耦。"
+      },
+      {
+        "id": "flutter-7-tf-1",
+        "question": "Navigator 使用栈管理路由。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-7-tf-2",
+        "question": "Navigator.pop() 会把新页面压入栈顶。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 1,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-7-tf-3",
+        "question": "命名路由可以集中管理路由名称。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-7-tf-4",
+        "question": "Provider 只能用于导航，不能共享数据。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 1,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-7-tf-5",
+        "question": "push() 返回一个在 pop() 时完成的 Future。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      }
+    ],
+    "chapterNote": "Navigator 用栈管理页面。命名路由集中管理路径，pushNamed 进入页面，pop 返回页面，arguments 传递参数。Provider 用于把共享状态从导航逻辑中解耦。"
+  },
+  "flutter-8": {
+    "title": "网络与 API 集成",
+    "questions": [
+      {
+        "id": "flutter-8-1",
+        "question": "Which package is commonly used in Flutter for making HTTP requests?",
+        "options": [
+          "dio",
+          "http",
+          "sqflite",
+          "shared_preferences Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“http”。http 负责请求，jsonDecode 和 jsonEncode 负责 JSON 转换，FutureBuilder 负责异步状态展示。API 调用应放在 initState 或独立服务层，避免在 build 中重复请求。"
+      },
+      {
+        "id": "flutter-8-2",
+        "question": "What does API stand for?",
+        "options": [
+          "Application Process Integration",
+          "Application Programming Interface",
+          "Automated Program Interface",
+          "Application Protocol Interchange Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Application Programming Interface”。http 负责请求，jsonDecode 和 jsonEncode 负责 JSON 转换，FutureBuilder 负责异步状态展示。API 调用应放在 initState 或独立服务层，避免在 build 中重复请求。"
+      },
+      {
+        "id": "flutter-8-3",
+        "question": "Which HTTP method is typically used to retrieve data from a server?",
+        "options": [
+          "POST",
+          "PUT",
+          "GET",
+          "DELETE Answer:"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“GET”。http 负责请求，jsonDecode 和 jsonEncode 负责 JSON 转换，FutureBuilder 负责异步状态展示。API 调用应放在 initState 或独立服务层，避免在 build 中重复请求。"
+      },
+      {
+        "id": "flutter-8-4",
+        "question": "What does a 200 OK status code indicate?",
+        "options": [
+          "The resource was not found",
+          "The request was successful",
+          "The server encountered an error",
+          "The request was unauthorized Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“The request was successful”。http 负责请求，jsonDecode 和 jsonEncode 负责 JSON 转换，FutureBuilder 负责异步状态展示。API 调用应放在 initState 或独立服务层，避免在 build 中重复请求。"
+      },
+      {
+        "id": "flutter-8-5",
+        "question": "Which HTTP status code indicates that the user is not authenticated?",
+        "options": [
+          "200",
+          "404",
+          "401",
+          "500 Answer:"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“401”。http 负责请求，jsonDecode 和 jsonEncode 负责 JSON 转换，FutureBuilder 负责异步状态展示。API 调用应放在 initState 或独立服务层，避免在 build 中重复请求。"
+      },
+      {
+        "id": "flutter-8-6",
+        "question": "What is the primary purpose of jsonDecode() in Dart?",
+        "options": [
+          "To convert a Dart object into a JSON string",
+          "To convert a JSON string into a Dart object",
+          "To parse HTML content",
+          "To encode binary data Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“To convert a JSON string into a Dart object”。http 负责请求，jsonDecode 和 jsonEncode 负责 JSON 转换，FutureBuilder 负责异步状态展示。API 调用应放在 initState 或独立服务层，避免在 build 中重复请求。"
+      },
+      {
+        "id": "flutter-8-7",
+        "question": "Which method is used to convert a Dart object into a JSON string?",
+        "options": [
+          "jsonDecode()",
+          "jsonEncode()",
+          "jsonParse()",
+          "jsonStringify() Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“jsonEncode()”。http 负责请求，jsonDecode 和 jsonEncode 负责 JSON 转换，FutureBuilder 负责异步状态展示。API 调用应放在 initState 或独立服务层，避免在 build 中重复请求。"
+      },
+      {
+        "id": "flutter-8-8",
+        "question": "Which widget is used to handle asynchronous data and display loading/error/success states in Flutter?",
+        "options": [
+          "FutureBuilder",
+          "StreamBuilder",
+          "Provider",
+          "Navigator Answer:"
+        ],
+        "answer": 0,
+        "explanation": "本题考查本章核心概念。正确答案是“FutureBuilder”。http 负责请求，jsonDecode 和 jsonEncode 负责 JSON 转换，FutureBuilder 负责异步状态展示。API 调用应放在 initState 或独立服务层，避免在 build 中重复请求。"
+      },
+      {
+        "id": "flutter-8-9",
+        "question": "What does snapshot.hasError indicate in a FutureBuilder?",
+        "options": [
+          "The data is being loaded",
+          "An exception occurred while executing the Future",
+          "The Future completed successfully",
+          "The widget is rebuilding Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“An exception occurred while executing the Future”。http 负责请求，jsonDecode 和 jsonEncode 负责 JSON 转换，FutureBuilder 负责异步状态展示。API 调用应放在 initState 或独立服务层，避免在 build 中重复请求。"
+      },
+      {
+        "id": "flutter-8-10",
+        "question": "Where should API calls be placed in a Stateful Widget to avoid repeated network requests?",
+        "options": [
+          "Inside the build() method",
+          "Inside initState()",
+          "Inside dispose()",
+          "Inside setState() Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Inside initState()”。http 负责请求，jsonDecode 和 jsonEncode 负责 JSON 转换，FutureBuilder 负责异步状态展示。API 调用应放在 initState 或独立服务层，避免在 build 中重复请求。"
+      },
+      {
+        "id": "flutter-8-11",
+        "question": "Which header is commonly used to send authentication credentials in an HTTP request?",
+        "options": [
+          "Content-Type",
+          "Authorization",
+          "Accept",
+          "User-Agent Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Authorization”。http 负责请求，jsonDecode 和 jsonEncode 负责 JSON 转换，FutureBuilder 负责异步状态展示。API 调用应放在 initState 或独立服务层，避免在 build 中重复请求。"
+      },
+      {
+        "id": "flutter-8-12",
+        "question": "What does the factory constructor Person.fromJson() do in a model class?",
+        "options": [
+          "Converts a Dart object into a JSON string",
+          "Converts a JSON map into a Person object",
+          "Validates the JSON string",
+          "Encodes the object for storage Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Converts a JSON map into a Person object”。http 负责请求，jsonDecode 和 jsonEncode 负责 JSON 转换，FutureBuilder 负责异步状态展示。API 调用应放在 initState 或独立服务层，避免在 build 中重复请求。"
+      },
+      {
+        "id": "flutter-8-13",
+        "question": "Which library is used for automatic JSON code generation in Flutter?",
+        "options": [
+          "http",
+          "json_serializable",
+          "provider",
+          "sqflite Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“json_serializable”。http 负责请求，jsonDecode 和 jsonEncode 负责 JSON 转换，FutureBuilder 负责异步状态展示。API 调用应放在 initState 或独立服务层，避免在 build 中重复请求。"
+      },
+      {
+        "id": "flutter-8-14",
+        "question": "Which command is used to run the code generator for json_serializable?",
+        "options": [
+          "flutter pub run build_runner build",
+          "flutter run generate",
+          "flutter pub get json",
+          "flutter build json Answer:"
+        ],
+        "answer": 0,
+        "explanation": "本题考查本章核心概念。正确答案是“flutter pub run build_runner build”。http 负责请求，jsonDecode 和 jsonEncode 负责 JSON 转换，FutureBuilder 负责异步状态展示。API 调用应放在 initState 或独立服务层，避免在 build 中重复请求。"
+      },
+      {
+        "id": "flutter-8-15",
+        "question": "What type does jsonDecode() return when parsing a JSON object?",
+        "options": [
+          "List<dynamic>",
+          "Map<String, dynamic>",
+          "String",
+          "int Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Map<String, dynamic>”。http 负责请求，jsonDecode 和 jsonEncode 负责 JSON 转换，FutureBuilder 负责异步状态展示。API 调用应放在 initState 或独立服务层，避免在 build 中重复请求。"
+      },
+      {
+        "id": "flutter-8-tf-1",
+        "question": "http 包支持 GET、POST、PUT 和 DELETE 请求。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-8-tf-2",
+        "question": "API 调用应该写在 build() 中以获得更好性能。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 1,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-8-tf-3",
+        "question": "jsonDecode() 会把 JSON 字符串转换为 Dart 对象。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-8-tf-4",
+        "question": "FutureBuilder 可以处理加载、错误和成功状态。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-8-tf-5",
+        "question": "jsonDecode() 解析 JSON 对象时通常返回 Map<String, dynamic>。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      }
+    ],
+    "chapterNote": "http 负责请求，jsonDecode 和 jsonEncode 负责 JSON 转换，FutureBuilder 负责异步状态展示。API 调用应放在 initState 或独立服务层，避免在 build 中重复请求。"
+  },
+  "flutter-9": {
+    "title": "数据持久化与本地存储",
+    "questions": [
+      {
+        "id": "flutter-9-1",
+        "question": "What is data persistence in Flutter?",
+        "options": [
+          "The ability to save information locally on the device so it remains available across app launches",
+          "The ability to fetch data from a remote server",
+          "The ability to compress images",
+          "The ability to manage navigation between screens Answer:"
+        ],
+        "answer": 0,
+        "explanation": "本题考查本章核心概念。正确答案是“The ability to save information locally on the device so it remains available across app launches”。shared_preferences 适合少量键值数据，sqflite 适合 SQLite 关系数据，path_provider 提供安全目录。shared_preferences 默认不加密，不适合保存高敏感信息。"
+      },
+      {
+        "id": "flutter-9-2",
+        "question": "Which package is used for key-value storage of small amounts of data in Flutter?",
+        "options": [
+          "sqflite",
+          "shared_preferences",
+          "path_provider",
+          "http Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“shared_preferences”。shared_preferences 适合少量键值数据，sqflite 适合 SQLite 关系数据，path_provider 提供安全目录。shared_preferences 默认不加密，不适合保存高敏感信息。"
+      },
+      {
+        "id": "flutter-9-3",
+        "question": "What type of data is shared_preferences best suited for?",
+        "options": [
+          "Large relational datasets with complex queries",
+          "Simple data types such as strings, integers, booleans, doubles, and lists of strings",
+          "Binary image data",
+          "Streaming video content Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Simple data types such as strings, integers, booleans, doubles, and lists of strings”。shared_preferences 适合少量键值数据，sqflite 适合 SQLite 关系数据，path_provider 提供安全目录。shared_preferences 默认不加密，不适合保存高敏感信息。"
+      },
+      {
+        "id": "flutter-9-4",
+        "question": "Which method is used to obtain an instance of SharedPreferences?",
+        "options": [
+          "SharedPreferences.create()",
+          "SharedPreferences.getInstance()",
+          "SharedPreferences.init()",
+          "SharedPreferences.open() Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“SharedPreferences.getInstance()”。shared_preferences 适合少量键值数据，sqflite 适合 SQLite 关系数据，path_provider 提供安全目录。shared_preferences 默认不加密，不适合保存高敏感信息。"
+      },
+      {
+        "id": "flutter-9-5",
+        "question": "Which of the following is a limitation of shared_preferences?",
+        "options": [
+          "It cannot store boolean values",
+          "It does not encrypt data by default, making it unsuitable for highly sensitive information",
+          "It requires a server connection",
+          "It cannot store strings Answer: B"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“It does not encrypt data by default, making it unsuitable for highly sensitive information”。shared_preferences 适合少量键值数据，sqflite 适合 SQLite 关系数据，path_provider 提供安全目录。shared_preferences 默认不加密，不适合保存高敏感信息。"
+      },
+      {
+        "id": "flutter-9-6",
+        "question": "On Android, the shared_preferences package uses which native mechanism?",
+        "options": [
+          "NUserDefaults",
+          "window.localStorage",
+          "Native SharedPreferences (XML file)",
+          "SQLite Answer:"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“Native SharedPreferences (XML file)”。shared_preferences 适合少量键值数据，sqflite 适合 SQLite 关系数据，path_provider 提供安全目录。shared_preferences 默认不加密，不适合保存高敏感信息。"
+      },
+      {
+        "id": "flutter-9-7",
+        "question": "On iOS, the shared_preferences package stores data using which mechanism?",
+        "options": [
+          "NUserDefaults (property list file)",
+          "Native SharedPreferences",
+          "SQLite",
+          "window.localStorage Answer:"
+        ],
+        "answer": 0,
+        "explanation": "本题考查本章核心概念。正确答案是“NUserDefaults (property list file)”。shared_preferences 适合少量键值数据，sqflite 适合 SQLite 关系数据，path_provider 提供安全目录。shared_preferences 默认不加密，不适合保存高敏感信息。"
+      },
+      {
+        "id": "flutter-9-8",
+        "question": "Which package is used to interact with SQLite databases in Flutter?",
+        "options": [
+          "shared_preferences",
+          "sqflite",
+          "path_provider",
+          "http Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“sqflite”。shared_preferences 适合少量键值数据，sqflite 适合 SQLite 关系数据，path_provider 提供安全目录。shared_preferences 默认不加密，不适合保存高敏感信息。"
+      },
+      {
+        "id": "flutter-9-9",
+        "question": "Why is the path_provider package used alongside sqflite?",
+        "options": [
+          "To encrypt the database",
+          "To find a safe, platform-specific directory path to store the database file",
+          "To query the database",
+          "To convert JSON to Dart objects Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“To find a safe, platform-specific directory path to store the database file”。shared_preferences 适合少量键值数据，sqflite 适合 SQLite 关系数据，path_provider 提供安全目录。shared_preferences 默认不加密，不适合保存高敏感信息。"
+      },
+      {
+        "id": "flutter-9-10",
+        "question": "What does SQLite stand for in the context of mobile databases?",
+        "options": [
+          "A server-based relational database",
+          "A lightweight, embedded, serverless relational database stored in a single file",
+          "A key-value store",
+          "A cloud database service Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“A lightweight, embedded, serverless relational database stored in a single file”。shared_preferences 适合少量键值数据，sqflite 适合 SQLite 关系数据，path_provider 提供安全目录。shared_preferences 默认不加密，不适合保存高敏感信息。"
+      },
+      {
+        "id": "flutter-9-11",
+        "question": "What does the onCreate callback in openDatabase() do?",
+        "options": [
+          "Inserts data into the database",
+          "Runs when the database is created for the first time, typically to create tables",
+          "Deletes the database",
+          "Closes the database connection Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Runs when the database is created for the first time, typically to create tables”。shared_preferences 适合少量键值数据，sqflite 适合 SQLite 关系数据，path_provider 提供安全目录。shared_preferences 默认不加密，不适合保存高敏感信息。"
+      },
+      {
+        "id": "flutter-9-12",
+        "question": "Which SQL statement is used to create a table in SQLite?",
+        "options": [
+          "INSERT TABLE",
+          "CREATE TABLE",
+          "ADD TABLE",
+          "MAKE TABLE Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“CREATE TABLE”。shared_preferences 适合少量键值数据，sqflite 适合 SQLite 关系数据，path_provider 提供安全目录。shared_preferences 默认不加密，不适合保存高敏感信息。"
+      },
+      {
+        "id": "flutter-9-13",
+        "question": "What does the conflictAlgorithm: ConflictAlgorithm.replace option do in db.insert()?",
+        "options": [
+          "It prevents any duplicate records",
+          "It overwrites an existing record if a new record with the same primary key is inserted",
+          "It deletes the entire table",
+          "It creates a backup of the database Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“It overwrites an existing record if a new record with the same primary key is inserted”。shared_preferences 适合少量键值数据，sqflite 适合 SQLite 关系数据，path_provider 提供安全目录。shared_preferences 默认不加密，不适合保存高敏感信息。"
+      },
+      {
+        "id": "flutter-9-14",
+        "question": "Which method is used to retrieve all records from a table in sqflite?",
+        "options": [
+          "db.select('notes')",
+          "db.query('notes')",
+          "db.fetch('notes')",
+          "db.read('notes') Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“db.query('notes')”。shared_preferences 适合少量键值数据，sqflite 适合 SQLite 关系数据，path_provider 提供安全目录。shared_preferences 默认不加密，不适合保存高敏感信息。"
+      },
+      {
+        "id": "flutter-9-15",
+        "question": "What is the purpose of the where and whereArgs parameters in db.update()?",
+        "options": [
+          "To specify which table to update",
+          "To identify which rows to update using a condition and arguments",
+          "To encrypt the data",
+          "To create a new table Answer:"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“To identify which rows to update using a condition and arguments”。shared_preferences 适合少量键值数据，sqflite 适合 SQLite 关系数据，path_provider 提供安全目录。shared_preferences 默认不加密，不适合保存高敏感信息。"
+      },
+      {
+        "id": "flutter-9-tf-1",
+        "question": "shared_preferences 适合保存大型复杂关系数据。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 1,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-9-tf-2",
+        "question": "shared_preferences 默认会加密数据。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 1,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-9-tf-3",
+        "question": "SQLite 是设备上的嵌入式、无服务器单文件数据库。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-9-tf-4",
+        "question": "path_provider 提供平台相关的安全目录路径。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-9-tf-5",
+        "question": "SQLite 满足 ACID 特性。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      }
+    ],
+    "chapterNote": "shared_preferences 适合少量键值数据，sqflite 适合 SQLite 关系数据，path_provider 提供安全目录。shared_preferences 默认不加密，不适合保存高敏感信息。"
+  },
+  "flutter-1": {
+    "title": "基础与 Flutter 概览",
+    "questions": [
+      {
+        "id": "flutter-1-1",
+        "question": "Flutter 主要用于什么？",
+        "options": [
+          "后端开发",
+          "游戏开发",
+          "跨平台应用开发",
+          "数据库管理"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“跨平台应用开发”。Flutter 使用 Widget 组合界面，Dart 提供 sound null safety、JIT 热重载和 AOT 发布编译。复习时要区分入口文件、pubspec.yaml、flutter doctor 与 Hot Reload 的职责。"
+      },
+      {
+        "id": "flutter-1-2",
+        "question": "Flutter 使用哪种编程语言？",
+        "options": [
+          "Kotlin",
+          "Java",
+          "Python",
+          "Dart"
+        ],
+        "answer": 3,
+        "explanation": "本题考查本章核心概念。正确答案是“Dart”。Flutter 使用 Widget 组合界面，Dart 提供 sound null safety、JIT 热重载和 AOT 发布编译。复习时要区分入口文件、pubspec.yaml、flutter doctor 与 Hot Reload 的职责。"
+      },
+      {
+        "id": "flutter-1-3",
+        "question": "Flutter 应用的主要入口是什么？",
+        "options": [
+          "build 方法",
+          "lib/main.dart 中的 main() 函数",
+          "pubspec.yaml 文件",
+          "AndroidManifest.xml 文件"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“lib/main.dart 中的 main() 函数”。Flutter 使用 Widget 组合界面，Dart 提供 sound null safety、JIT 热重载和 AOT 发布编译。复习时要区分入口文件、pubspec.yaml、flutter doctor 与 Hot Reload 的职责。"
+      },
+      {
+        "id": "flutter-1-4",
+        "question": "哪个命令会检查 Flutter 安装并报告缺失依赖？",
+        "options": [
+          "flutter create",
+          "flutter run",
+          "flutter doctor",
+          "flutter upgrade"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“flutter doctor”。Flutter 使用 Widget 组合界面，Dart 提供 sound null safety、JIT 热重载和 AOT 发布编译。复习时要区分入口文件、pubspec.yaml、flutter doctor 与 Hot Reload 的职责。"
+      },
+      {
+        "id": "flutter-1-5",
+        "question": "Flutter 项目中存放主要 Dart 源代码的文件夹是？",
+        "options": [
+          "android/",
+          "ios/",
+          "lib/",
+          "assets/"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“lib/”。Flutter 使用 Widget 组合界面，Dart 提供 sound null safety、JIT 热重载和 AOT 发布编译。复习时要区分入口文件、pubspec.yaml、flutter doctor 与 Hot Reload 的职责。"
+      },
+      {
+        "id": "flutter-1-6",
+        "question": "Hot Reload 的主要好处是什么？",
+        "options": [
+          "完全重启应用",
+          "自动安装 Flutter 更新",
+          "保留当前状态并立即反映代码变化",
+          "只在发布版生效"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“保留当前状态并立即反映代码变化”。Flutter 使用 Widget 组合界面，Dart 提供 sound null safety、JIT 热重载和 AOT 发布编译。复习时要区分入口文件、pubspec.yaml、flutter doctor 与 Hot Reload 的职责。"
+      },
+      {
+        "id": "flutter-1-7",
+        "question": "管理外部包、资源和字体的文件是？",
+        "options": [
+          "main.dart",
+          "pubspec.lock",
+          "pubspec.yaml",
+          ".gitignore"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“pubspec.yaml”。Flutter 使用 Widget 组合界面，Dart 提供 sound null safety、JIT 热重载和 AOT 发布编译。复习时要区分入口文件、pubspec.yaml、flutter doctor 与 Hot Reload 的职责。"
+      },
+      {
+        "id": "flutter-1-8",
+        "question": "Dart sound null safety 的主要优势是？",
+        "options": [
+          "让所有设备运行更快",
+          "在编译期减少空引用错误",
+          "变量默认可为 null",
+          "减小应用体积"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“在编译期减少空引用错误”。Flutter 使用 Widget 组合界面，Dart 提供 sound null safety、JIT 热重载和 AOT 发布编译。复习时要区分入口文件、pubspec.yaml、flutter doctor 与 Hot Reload 的职责。"
+      },
+      {
+        "id": "flutter-1-9",
+        "question": "Dart 支持哪两种编译方式？",
+        "options": [
+          "只支持解释执行",
+          "只支持 AOT",
+          "只支持 JIT",
+          "开发时用 JIT，发布时用 AOT"
+        ],
+        "answer": 3,
+        "explanation": "本题考查本章核心概念。正确答案是“开发时用 JIT，发布时用 AOT”。Flutter 使用 Widget 组合界面，Dart 提供 sound null safety、JIT 热重载和 AOT 发布编译。复习时要区分入口文件、pubspec.yaml、flutter doctor 与 Hot Reload 的职责。"
+      },
+      {
+        "id": "flutter-1-10",
+        "question": "Flutter 中一切皆 Widget 的含义是？",
+        "options": [
+          "Widget 只负责按钮和文字",
+          "布局、填充甚至应用本身都可组合成 Widget",
+          "Widget 创建后永远不能变化",
+          "Widget 越多应用一定越慢"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“布局、填充甚至应用本身都可组合成 Widget”。Flutter 使用 Widget 组合界面，Dart 提供 sound null safety、JIT 热重载和 AOT 发布编译。复习时要区分入口文件、pubspec.yaml、flutter doctor 与 Hot Reload 的职责。"
+      },
+      {
+        "id": "flutter-1-11",
+        "question": "下面 Dart 程序的输出是什么？",
+        "options": [
+          "Hello",
+          "Flutter!",
+          "Hello Flutter!",
+          "message Flutter!"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“Hello Flutter!”。Flutter 使用 Widget 组合界面，Dart 提供 sound null safety、JIT 热重载和 AOT 发布编译。复习时要区分入口文件、pubspec.yaml、flutter doctor 与 Hot Reload 的职责。"
+      },
+      {
+        "id": "flutter-1-12",
+        "question": "Scaffold 示例的主要视觉结果是什么？",
+        "options": [
+          "标题为 Welcome! 的居中应用栏",
+          "标题为 My App 的应用栏，正文居中显示 Welcome!",
+          "没有应用栏且居中显示 My App",
+          "Scaffold 缺少参数所以报错"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“标题为 My App 的应用栏，正文居中显示 Welcome!”。Flutter 使用 Widget 组合界面，Dart 提供 sound null safety、JIT 热重载和 AOT 发布编译。复习时要区分入口文件、pubspec.yaml、flutter doctor 与 Hot Reload 的职责。"
+      },
+      {
+        "id": "flutter-1-13",
+        "question": "异步函数 Future<void> fetchData() ______ { 中应填什么？",
+        "options": [
+          "defer",
+          "async",
+          "wait",
+          "future"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“async”。Flutter 使用 Widget 组合界面，Dart 提供 sound null safety、JIT 热重载和 AOT 发布编译。复习时要区分入口文件、pubspec.yaml、flutter doctor 与 Hot Reload 的职责。"
+      },
+      {
+        "id": "flutter-1-tf-1",
+        "question": "Flutter 可以用同一套代码构建移动端、Web 和桌面应用。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-1-tf-2",
+        "question": "Dart 是面向对象语言，但不支持 async/await。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 1,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-1-tf-3",
+        "question": "pubspec.lock 是手动添加项目依赖的主要文件。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 1,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-1-tf-4",
+        "question": "Flutter 的限制之一是它总能生成比原生应用更小的文件。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 1,
+        "explanation": "判断题答案根据章节概念整理。"
+      }
+    ],
+    "chapterNote": "Flutter 使用 Widget 组合界面，Dart 提供 sound null safety、JIT 热重载和 AOT 发布编译。复习时要区分入口文件、pubspec.yaml、flutter doctor 与 Hot Reload 的职责。"
+  },
+  "flutter-2": {
+    "title": "Dart 变量、类型与控制流",
+    "questions": [
+      {
+        "id": "flutter-2-1",
+        "question": "定义编译期常量应使用哪个关键字？",
+        "options": [
+          "final",
+          "var",
+          "const",
+          "dynamic"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“const”。Dart 默认不可空，const 在编译期确定，final 在运行时只赋值一次。重点掌握 ?, !, ??, is、~/、tryParse、命名参数和 do-while。"
+      },
+      {
+        "id": "flutter-2-2",
+        "question": "Dart 2.10 以后变量默认的可空性是？",
+        "options": [
+          "默认可空",
+          "默认不可空",
+          "默认 dynamic",
+          "取决于类型"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“默认不可空”。Dart 默认不可空，const 在编译期确定，final 在运行时只赋值一次。重点掌握 ?, !, ??, is、~/、tryParse、命名参数和 do-while。"
+      },
+      {
+        "id": "flutter-2-3",
+        "question": "Dart 中整除运算符是？",
+        "options": [
+          "/",
+          "%",
+          "~/",
+          "//"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“~/”。Dart 默认不可空，const 在编译期确定，final 在运行时只赋值一次。重点掌握 ?, !, ??, is、~/、tryParse、命名参数和 do-while。"
+      },
+      {
+        "id": "flutter-2-4",
+        "question": "10 % 3 的结果是？",
+        "options": [
+          "3.33",
+          "3",
+          "1",
+          "0"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“1”。Dart 默认不可空，const 在编译期确定，final 在运行时只赋值一次。重点掌握 ?, !, ??, is、~/、tryParse、命名参数和 do-while。"
+      },
+      {
+        "id": "flutter-2-5",
+        "question": "下面哪种不是合法的变量初始化方式？",
+        "options": [
+          "var name = \"John\"",
+          "String name = \"John\"",
+          "dynamic name = \"John\"",
+          "name := \"John\""
+        ],
+        "answer": 3,
+        "explanation": "本题考查本章核心概念。正确答案是“name := \"John\"”。Dart 默认不可空，const 在编译期确定，final 在运行时只赋值一次。重点掌握 ?, !, ??, is、~/、tryParse、命名参数和 do-while。"
+      },
+      {
+        "id": "flutter-2-6",
+        "question": "延迟初始化不可空变量使用哪个关键字？",
+        "options": [
+          "delay",
+          "late",
+          "lazy",
+          "defer"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“late”。Dart 默认不可空，const 在编译期确定，final 在运行时只赋值一次。重点掌握 ?, !, ??, is、~/、tryParse、命名参数和 do-while。"
+      },
+      {
+        "id": "flutter-2-7",
+        "question": "final 与 const 的主要区别是？",
+        "options": [
+          "final 只用于数字",
+          "final 运行时赋值，const 编译时确定",
+          "const 可以重新赋值",
+          "两者完全相同"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“final 运行时赋值，const 编译时确定”。Dart 默认不可空，const 在编译期确定，final 在运行时只赋值一次。重点掌握 ?, !, ??, is、~/、tryParse、命名参数和 do-while。"
+      },
+      {
+        "id": "flutter-2-8",
+        "question": "检查对象是否为某类型使用哪个运算符？",
+        "options": [
+          "as",
+          "is",
+          "typeof",
+          "instanceof"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“is”。Dart 默认不可空，const 在编译期确定，final 在运行时只赋值一次。重点掌握 ?, !, ??, is、~/、tryParse、命名参数和 do-while。"
+      },
+      {
+        "id": "flutter-2-9",
+        "question": "?? 运算符的作用是？",
+        "options": [
+          "判断相等",
+          "左值非 null 返回左值，否则返回右值",
+          "转换成不可空类型",
+          "执行逻辑或"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“左值非 null 返回左值，否则返回右值”。Dart 默认不可空，const 在编译期确定，final 在运行时只赋值一次。重点掌握 ?, !, ??, is、~/、tryParse、命名参数和 do-while。"
+      },
+      {
+        "id": "flutter-2-10",
+        "question": "可空整数 age 的正确声明是？",
+        "options": [
+          "nullable int age",
+          "int? age",
+          "int age?",
+          "var age = null"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“int? age”。Dart 默认不可空，const 在编译期确定，final 在运行时只赋值一次。重点掌握 ?, !, ??, is、~/、tryParse、命名参数和 do-while。"
+      },
+      {
+        "id": "flutter-2-11",
+        "question": "箭头函数检查偶数的正确写法是？",
+        "options": [
+          "bool checkEven(int v) { => v % 2 == 0; }",
+          "bool checkEven(int v) => v % 2 == 0;",
+          "bool checkEven(int v) -> v % 2 == 0;",
+          "bool checkEven(int v) : v % 2 == 0;"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“bool checkEven(int v) => v % 2 == 0;”。Dart 默认不可空，const 在编译期确定，final 在运行时只赋值一次。重点掌握 ?, !, ??, is、~/、tryParse、命名参数和 do-while。"
+      },
+      {
+        "id": "flutter-2-12",
+        "question": "至少执行一次的循环是？",
+        "options": [
+          "for",
+          "while",
+          "do-while",
+          "for-in"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“do-while”。Dart 默认不可空，const 在编译期确定，final 在运行时只赋值一次。重点掌握 ?, !, ??, is、~/、tryParse、命名参数和 do-while。"
+      },
+      {
+        "id": "flutter-2-13",
+        "question": "匿名函数赋值后的类型是？",
+        "options": [
+          "void",
+          "Function",
+          "dynamic",
+          "Object"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Function”。Dart 默认不可空，const 在编译期确定，final 在运行时只赋值一次。重点掌握 ?, !, ??, is、~/、tryParse、命名参数和 do-while。"
+      },
+      {
+        "id": "flutter-2-14",
+        "question": "安全地把字符串转数字并在失败时返回 null 的方法是？",
+        "options": [
+          "parse()",
+          "toInt()",
+          "tryParse()",
+          "convert()"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“tryParse()”。Dart 默认不可空，const 在编译期确定，final 在运行时只赋值一次。重点掌握 ?, !, ??, is、~/、tryParse、命名参数和 do-while。"
+      },
+      {
+        "id": "flutter-2-15",
+        "question": "bang 运算符 ! 的作用是？",
+        "options": [
+          "检查是否为 null",
+          "断言非 null，若为 null 会抛异常",
+          "否定布尔值",
+          "让变量可空"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“断言非 null，若为 null 会抛异常”。Dart 默认不可空，const 在编译期确定，final 在运行时只赋值一次。重点掌握 ?, !, ??, is、~/、tryParse、命名参数和 do-while。"
+      },
+      {
+        "id": "flutter-2-tf-1",
+        "question": "var 可以让编译器根据赋值推断变量类型。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-2-tf-2",
+        "question": "final 变量初始化后可以再次赋值。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 1,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-2-tf-3",
+        "question": "Dart 中可以使用 + 拼接字符串。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-2-tf-4",
+        "question": "switch 的 default 分支必须存在并且必须放在最后。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 1,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-2-tf-5",
+        "question": "Dart 中函数是对象，可以作为参数传递。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      }
+    ],
+    "chapterNote": "Dart 默认不可空，const 在编译期确定，final 在运行时只赋值一次。重点掌握 ?, !, ??, is、~/、tryParse、命名参数和 do-while。"
+  },
+  "flutter-3": {
+    "title": "Dart 类、集合与异常",
+    "questions": [
+      {
+        "id": "flutter-3-1",
+        "question": "Dart 中的 class 是什么？",
+        "options": [
+          "返回对象的函数",
+          "创建对象的蓝图",
+          "内置数据类型",
+          "循环关键字"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“创建对象的蓝图”。Dart 类支持命名构造函数、extends 继承和 with 混入。List 可重复且有序，Set 保证唯一，Map 保存键值对，where、map、fold、reduce 用于集合处理。"
+      },
+      {
+        "id": "flutter-3-2",
+        "question": "创建类实例时可使用的关键字是？",
+        "options": [
+          "create",
+          "new",
+          "object",
+          "instance"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“new”。Dart 类支持命名构造函数、extends 继承和 with 混入。List 可重复且有序，Set 保证唯一，Map 保存键值对，where、map、fold、reduce 用于集合处理。"
+      },
+      {
+        "id": "flutter-3-3",
+        "question": "类中定义的字段也称为？",
+        "options": [
+          "函数",
+          "方法",
+          "实例变量",
+          "静态变量"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“实例变量”。Dart 类支持命名构造函数、extends 继承和 with 混入。List 可重复且有序，Set 保证唯一，Map 保存键值对，where、map、fold、reduce 用于集合处理。"
+      },
+      {
+        "id": "flutter-3-4",
+        "question": "允许同一个类拥有多个不同名称构造函数的是？",
+        "options": [
+          "默认构造函数",
+          "参数化构造函数",
+          "命名构造函数",
+          "复制构造函数"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“命名构造函数”。Dart 类支持命名构造函数、extends 继承和 with 混入。List 可重复且有序，Set 保证唯一，Map 保存键值对，where、map、fold、reduce 用于集合处理。"
+      },
+      {
+        "id": "flutter-3-5",
+        "question": "Dart 实现继承使用哪个关键字？",
+        "options": [
+          "implements",
+          "with",
+          "extends",
+          "inherits"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“extends”。Dart 类支持命名构造函数、extends 继承和 with 混入。List 可重复且有序，Set 保证唯一，Map 保存键值对，where、map、fold、reduce 用于集合处理。"
+      },
+      {
+        "id": "flutter-3-6",
+        "question": "Dart 用什么特性弥补类不能多继承？",
+        "options": [
+          "接口",
+          "Mixin",
+          "抽象类",
+          "多态"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“Mixin”。Dart 类支持命名构造函数、extends 继承和 with 混入。List 可重复且有序，Set 保证唯一，Map 保存键值对，where、map、fold、reduce 用于集合处理。"
+      },
+      {
+        "id": "flutter-3-7",
+        "question": "给类应用 Mixin 使用哪个关键字？",
+        "options": [
+          "extends",
+          "implements",
+          "with",
+          "mixin"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“with”。Dart 类支持命名构造函数、extends 继承和 with 混入。List 可重复且有序，Set 保证唯一，Map 保存键值对，where、map、fold、reduce 用于集合处理。"
+      },
+      {
+        "id": "flutter-3-8",
+        "question": "super 关键字指向什么？",
+        "options": [
+          "当前类实例",
+          "父类",
+          "静态方法",
+          "main 函数"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“父类”。Dart 类支持命名构造函数、extends 继承和 with 混入。List 可重复且有序，Set 保证唯一，Map 保存键值对，where、map、fold、reduce 用于集合处理。"
+      },
+      {
+        "id": "flutter-3-9",
+        "question": "Set 的主要特征是？",
+        "options": [
+          "有序且有索引",
+          "键值对",
+          "元素唯一",
+          "允许重复"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“元素唯一”。Dart 类支持命名构造函数、extends 继承和 with 混入。List 可重复且有序，Set 保证唯一，Map 保存键值对，where、map、fold、reduce 用于集合处理。"
+      },
+      {
+        "id": "flutter-3-10",
+        "question": "保存键值对应使用哪种集合？",
+        "options": [
+          "List",
+          "Set",
+          "Map",
+          "Array"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“Map”。Dart 类支持命名构造函数、extends 继承和 with 混入。List 可重复且有序，Set 保证唯一，Map 保存键值对，where、map、fold、reduce 用于集合处理。"
+      },
+      {
+        "id": "flutter-3-11",
+        "question": "按条件筛选集合元素使用哪个方法？",
+        "options": [
+          "map()",
+          "where()",
+          "reduce()",
+          "forEach()"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“where()”。Dart 类支持命名构造函数、extends 继承和 with 混入。List 可重复且有序，Set 保证唯一，Map 保存键值对，where、map、fold、reduce 用于集合处理。"
+      },
+      {
+        "id": "flutter-3-12",
+        "question": "fold() 的作用是？",
+        "options": [
+          "转换每个元素",
+          "按布尔条件筛选",
+          "用初始值聚合成一个结果",
+          "遍历但不返回值"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“用初始值聚合成一个结果”。Dart 类支持命名构造函数、extends 继承和 with 混入。List 可重复且有序，Set 保证唯一，Map 保存键值对，where、map、fold、reduce 用于集合处理。"
+      },
+      {
+        "id": "flutter-3-13",
+        "question": "List<int>.generate(3, (int i) => i * i) 的结果是？",
+        "options": [
+          "[1, 4, 9]",
+          "[0, 1, 4]",
+          "[0, 1, 2]",
+          "[1, 2, 3]"
+        ],
+        "answer": 1,
+        "explanation": "本题考查本章核心概念。正确答案是“[0, 1, 4]”。Dart 类支持命名构造函数、extends 继承和 with 混入。List 可重复且有序，Set 保证唯一，Map 保存键值对，where、map、fold、reduce 用于集合处理。"
+      },
+      {
+        "id": "flutter-3-14",
+        "question": "保证无论是否异常都会执行的代码块是？",
+        "options": [
+          "try",
+          "catch",
+          "finally",
+          "on"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“finally”。Dart 类支持命名构造函数、extends 继承和 with 混入。List 可重复且有序，Set 保证唯一，Map 保存键值对，where、map、fold、reduce 用于集合处理。"
+      },
+      {
+        "id": "flutter-3-15",
+        "question": "解析无效整数时通常抛出什么异常？",
+        "options": [
+          "RangeError",
+          "ArgumentError",
+          "FormatException",
+          "IntegerDivisionByZeroException"
+        ],
+        "answer": 2,
+        "explanation": "本题考查本章核心概念。正确答案是“FormatException”。Dart 类支持命名构造函数、extends 继承和 with 混入。List 可重复且有序，Set 保证唯一，Map 保存键值对，where、map、fold、reduce 用于集合处理。"
+      },
+      {
+        "id": "flutter-3-tf-1",
+        "question": "Dart 中同名类可以有多个参数不同的构造函数。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 1,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-3-tf-2",
+        "question": "static 方法可以直接访问实例变量。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 1,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-3-tf-3",
+        "question": "Set 会自动删除重复元素。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 0,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-3-tf-4",
+        "question": "map() 会原地修改原始 List。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 1,
+        "explanation": "判断题答案根据章节概念整理。"
+      },
+      {
+        "id": "flutter-3-tf-5",
+        "question": "子类可以直接访问父类的私有字段。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "answer": 1,
+        "explanation": "判断题答案根据章节概念整理。"
+      }
+    ],
+    "chapterNote": "Dart 类支持命名构造函数、extends 继承和 with 混入。List 可重复且有序，Set 保证唯一，Map 保存键值对，where、map、fold、reduce 用于集合处理。"
+  },
+  "springboot": {
+    "title": "SpringBoot 练习题（含答案与解析）",
+    "questions": [
+      {
+        "id": "springboot-1",
+        "question": "@SpringBootApplication 注解等价于下列哪组注解的组合？",
+        "options": [
+          "@Configuration + @EnableAutoConfiguration + @ComponentScan",
+          "@Controller + @ResponseBody + @RequestMapping",
+          "@Service + @Transactional + @Repository",
+          "@RestController + @EnableWebMvc + @ComponentScan"
+        ],
+        "answer": 0,
+        "explanation": "@SpringBootApplication 是组合注解，由 @SpringBootConfiguration（其元注解为 @Configuration）、@EnableAutoConfiguration 与 @ComponentScan 三部分组成，分别提供配置类声 明、自动配置启用与组件扫描。B 是 Spring MVC 控制器的组合方式，C 是业务层注解的堆叠，D 多出 了 @EnableWebMvc，该注解会接管 Spring MVC 配置并关闭部分自动配置。"
+      },
+      {
+        "id": "springboot-2",
+        "question": "Spring Boot 起步依赖（starter）的主要作用是？",
+        "options": [
+          "把一类功能所需的依赖聚合为一个坐标，并触发对应的自动配置",
+          "自动生成业务层与数据访问层代码",
+          "取代 Maven 的依赖管理机制",
+          "提供数据库连接池的具体实现"
+        ],
+        "answer": 0,
+        "explanation": "starter 本身通常是空 jar，只通过传递依赖引入一组版本协调的组件，例如 spring-boot- starter-web 引入 Spring MVC、内嵌 Tomcat 与 Jackson，随后由自动配置按类路径条件装配 Bean。它不生成业务代码，不替代 Maven，也不限定连接池实现。"
+      },
+      {
+        "id": "springboot-3",
+        "question": "Spring Boot 3 中，自动配置类的清单文件位于？",
+        "options": [
+          "META-INF/spring.factories",
+          "WEB-INF/web.xml",
+          "META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports",
+          "META-INF/services/java.sql.Driver"
+        ],
+        "answer": 2,
+        "explanation": "从 Spring Boot 2.7 起，自动配置类改由 AutoConfiguration.imports 文件登记，3.x 不再通 过 spring.factories 的 EnableAutoConfiguration 键加载。spring.factories 仍用于其他扩展点， web.xml 属于传统 Servlet 部署描述符，META-INF/services 是 Java SPI 机制的位置。"
+      },
+      {
+        "id": "springboot-4",
+        "question": "Spring Boot 3 默认内嵌的 Web 服务器是？",
+        "options": [
+          "Jetty",
+          "Undertow",
+          "Netty",
+          "Tomcat"
+        ],
+        "answer": 3,
+        "explanation": "spring-boot-starter-web 默认引入 spring-boot-starter-tomcat，应用以可执行 jar 方式启动 时运行内嵌 Tomcat。Jetty 与 Undertow 需排除默认容器后显式引入，Netty 用于响应式栈。"
+      },
+      {
+        "id": "springboot-5",
+        "question": "Spring Boot 默认读取的配置文件是？",
+        "options": [
+          "applicationContext.xml",
+          "application.properties 或 application.yml",
+          "web.xml",
+          "context.properties"
+        ],
+        "answer": 1,
+        "explanation": "Spring Boot 在类路径根目录、config/ 子目录等默认位置加载 application.properties 与 application.yml。applicationContext.xml 是传统 Spring 的 XML 配置，web.xml 是 Servlet 容器 的部署描述符，均不参与 Spring Boot 的默认配置加载。"
+      },
+      {
+        "id": "springboot-6",
+        "question": "用于激活指定配置文件的属性是？",
+        "options": [
+          "spring.profile",
+          "server.profile",
+          "spring.profiles.active",
+          "spring.config.profile"
+        ],
+        "answer": 2,
+        "explanation": "spring.profiles.active 指定当前激活的 profile，Spring Boot 据此加载 application- {profile}.properties 或 application-{profile}.yml。该属性可通过配置文件、命令行参数或环境变 量给出。"
+      },
+      {
+        "id": "springboot-7",
+        "question": "修改应用的上下文路径，应配置哪个属性？",
+        "options": [
+          "server.port",
+          "spring.mvc.path",
+          "server.context",
+          "server.servlet.context-path"
+        ],
+        "answer": 3,
+        "explanation": "server.servlet.context-path 设置 Servlet 上下文路径，所有请求 URL 都需带上该前缀。 server.port 用于修改端口，spring.mvc.path 与 server.context 不是有效属性。"
+      },
+      {
+        "id": "springboot-8",
+        "question": "从 YAML 语法角度看，下列说法正确的是？",
+        "options": [
+          "使用缩进表示层级关系，缩进只能使用空格，键名区分大小写",
+          "使用 Tab 缩进表示层级关系",
+          "键名不区分大小写",
+          "不支持数组与嵌套结构"
+        ],
+        "answer": 0,
+        "explanation": "YAML 以缩进表达层级，缩进必须使用空格，使用 Tab 会导致解析失败；YAML 语法层键名区分大 小写。Spring Boot 的配置属性绑定是宽松的，会在绑定阶段忽略大小写与分隔符差异，但这属于绑定 规则，不是 YAML 语法本身。YAML 支持列表与嵌套映射，例如 - 开头的序列项。"
+      },
+      {
+        "id": "springboot-9",
+        "question": "@RestController 的含义是？ -- 2 of 35 --",
+        "options": [
+          "仅声明一个 Spring Bean，与 Web 请求处理无关",
+          "只能返回 JSON，不能返回字符串",
+          "@Controller 与 @ResponseBody 的组合，方法返回值直接写入响应体",
+          "与 @RequestMapping 等价，用于声明请求路径"
+        ],
+        "answer": 2,
+        "explanation": "@RestController 由 @Controller 与 @ResponseBody 组合而成，类中所有处理方法都按响应体方 式输出，返回值经消息转换器写入响应，既可以是 JSON，也可以是字符串。它不声明请求路径，路径仍 由 @RequestMapping 及其派生注解指定。"
+      },
+      {
+        "id": "springboot-10",
+        "question": "将 URL 路径中的 {id} 绑定到方法参数，应使用哪个注解？",
+        "options": [
+          "@RequestParam",
+          "@RequestBody",
+          "@RequestHeader",
+          "@PathVariable"
+        ],
+        "answer": 3,
+        "explanation": "@PathVariable 提取 URI 模板变量，要求方法参数名与模板中的变量名一致，或在注解中显式写 出名称。@RequestParam 取查询参数或表单参数，@RequestBody 取请求体，@RequestHeader 取请求头。"
+      },
+      {
+        "id": "springboot-11",
+        "question": "接收查询字符串中的 page 参数，应使用哪个注解？",
+        "options": [
+          "@RequestParam",
+          "@PathVariable",
+          "@RequestBody",
+          "@ModelAttribute"
+        ],
+        "answer": 0,
+        "explanation": "@RequestParam 用于获取查询参数与表单字段，可通过 required=false 与 defaultValue 控制缺 省行为。@PathVariable 对应路径变量，@RequestBody 对应请求体，@ModelAttribute 用于表单对象绑 定。"
+      },
+      {
+        "id": "springboot-12",
+        "question": "接收 JSON 请求体并反序列化为 Java 对象，应使用哪个注解？",
+        "options": [
+          "@RequestParam",
+          "@RequestBody",
+          "@ModelAttribute",
+          "@RequestPart"
+        ],
+        "answer": 1,
+        "explanation": "@RequestBody 借助 HttpMessageConverter 读取请求体，配合 Jackson 将 JSON 反序列化为对 象。@RequestParam 与 @ModelAttribute 处理表单或查询参数，@RequestPart 用于 multipart/form- data 中的部分内容。"
+      },
+      {
+        "id": "springboot-13",
+        "question": "读取请求头 X-Token 的值，应使用哪个写法？",
+        "options": [
+          "@RequestParam(\"X-Token\")",
+          "@CookieValue(\"X-Token\")",
+          "@PathVariable(\"X-Token\")",
+          "@RequestHeader(\"X-Token\") -- 3 of 35 --"
+        ],
+        "answer": 3,
+        "explanation": "@RequestHeader 按名称读取请求头，名称与参数名不一致时需在注解中显式给出。@RequestParam 读取查询参数，@CookieValue 读取 Cookie，@PathVariable 读取路径变量。"
+      },
+      {
+        "id": "springboot-14",
+        "question": "POST 请求成功创建资源后，返回的状态码应为？",
+        "options": [
+          "201",
+          "200",
+          "204",
+          "302"
+        ],
+        "answer": 0,
+        "explanation": "201 Created 表示请求已被处理并创建了新资源，通常配合 Location 响应头给出新资源地址。 200 表示一般成功，204 表示成功但无响应体，302 表示重定向。"
+      },
+      {
+        "id": "springboot-15",
+        "question": "HTTP 状态码 404 表示？",
+        "options": [
+          "请求语法错误",
+          "服务器找不到请求的资源",
+          "请求未认证",
+          "服务器内部错误"
+        ],
+        "answer": 1,
+        "explanation": "404 Not Found 表示服务器能够处理请求，但目标资源不存在。400 对应请求语法或参数错误， 401 对应未认证，500 对应服务器内部错误。"
+      },
+      {
+        "id": "springboot-16",
+        "question": "HTTP 状态码 405 表示？",
+        "options": [
+          "请求超时",
+          "资源已被删除",
+          "请求方法不被目标资源允许",
+          "网关错误"
+        ],
+        "answer": 2,
+        "explanation": "405 Method Not Allowed 表示资源存在，但不支持请求所用的方法，例如对只声明了 @GetMapping 的路径发起 POST。响应通常会带 Allow 头列出可用方法。"
+      },
+      {
+        "id": "springboot-17",
+        "question": "接收文件上传表单字段，方法参数应使用哪种类型？",
+        "options": [
+          "MultipartFile",
+          "File",
+          "InputStream",
+          "byte[]"
+        ],
+        "answer": 0,
+        "explanation": "Spring MVC 将 multipart/form-data 中的文件部分封装为 MultipartFile，通过 getOriginalFilename()、getBytes()、transferTo() 等方法访问内容。Java 的 File 表示磁盘路径， 无法直接承接上传内容。"
+      },
+      {
+        "id": "springboot-18",
+        "question": "下列哪个目录不是 Spring Boot 默认的静态资源位置？ -- 4 of 35 --",
+        "options": [
+          "classpath:/static/",
+          "classpath:/public/",
+          "classpath:/templates/",
+          "classpath:/resources/"
+        ],
+        "answer": 2,
+        "explanation": "默认静态资源位置为 classpath:/static/、classpath:/public/、classpath:/resources/ 与 classpath:/META-INF/resources/。templates/ 存放视图模板，由模板引擎解析，不作为静态资源直接 对外暴露。"
+      },
+      {
+        "id": "springboot-19",
+        "question": "跨域（CORS）问题产生的根本原因是？",
+        "options": [
+          "前后端使用了不同的编程语言",
+          "浏览器的同源策略限制了跨协议、跨域名、跨端口请求的响应读取",
+          "服务端未启用 HTTPS",
+          "请求缺少 User-Agent 头"
+        ],
+        "answer": 1,
+        "explanation": "同源策略要求协议、域名、端口完全一致，任一不同即构成跨域，浏览器会阻止页面读取响应。这 是浏览器侧的安全机制，与编程语言、HTTPS、User-Agent 无关。前后端分离部署时，前端开发服务器 与后端的端口通常不同，需要服务端开启 CORS。"
+      },
+      {
+        "id": "springboot-20",
+        "question": "配置全局 CORS 规则，需要实现 WebMvcConfigurer 的哪个方法？",
+        "options": [
+          "addInterceptors",
+          "addResourceHandlers",
+          "configureViewResolvers",
+          "addCorsMappings"
+        ],
+        "answer": 3,
+        "explanation": "addCorsMappings(CorsRegistry registry) 用于注册全局跨域规则，可配置允许的源、方法、请 求头与预检缓存时间。其余三个方法分别用于注册拦截器、静态资源映射与视图解析器。"
+      },
+      {
+        "id": "springboot-21",
+        "question": "实现全局统一的 JSON 异常响应，最合适的注解组合是？",
+        "options": [
+          "@Controller + @ResponseBody",
+          "@RestControllerAdvice + @ExceptionHandler",
+          "@Service + @Transactional",
+          "@Configuration + @Bean"
+        ],
+        "answer": 1,
+        "explanation": "@RestControllerAdvice 声明全局异常处理组件，其方法返回值自动写入响应体； @ExceptionHandler 指定该方法捕获的异常类型。两者配合可按异常类型返回不同的状态码与提示信息。"
+      },
+      {
+        "id": "springboot-22",
+        "question": "自定义业务异常类通常继承哪个类？",
+        "options": [
+          "Error",
+          "IOException",
+          "Throwable",
+          "RuntimeException -- 5 of 35 --"
+        ],
+        "answer": 3,
+        "explanation": "业务异常一般继承 RuntimeException，属于非受检异常，Service 层可直接抛出，无需在方法签 名中声明，由全局异常处理器统一捕获。Error 表示 JVM 层面的严重错误，不应作为业务异常使用； IOException 是受检异常，与业务规则无关。"
+      },
+      {
+        "id": "springboot-23",
+        "question": "只在某个 Controller 内生效的异常处理方法，需要在该类中声明哪个注解？",
+        "options": [
+          "@ExceptionHandler",
+          "@ControllerAdvice",
+          "@ResponseStatus",
+          "@InitBinder"
+        ],
+        "answer": 0,
+        "explanation": "在控制器类内部声明带 @ExceptionHandler 的方法，其作用范围限于该控制器；配合 @ControllerAdvice 或 @RestControllerAdvice 时作用范围扩展为全局。@ResponseStatus 用于指定响 应状态码，@InitBinder 用于注册参数绑定规则。"
+      },
+      {
+        "id": "springboot-24",
+        "question": "Spring Boot 默认使用的日志门面与实现分别是？",
+        "options": [
+          "JCL 与 Log4j2",
+          "Log4j2 与 JUL",
+          "SLF4J 与 Logback",
+          "JUL 与 Logback"
+        ],
+        "answer": 2,
+        "explanation": "Spring Boot 默认以 SLF4J 作为门面、Logback 作为实现，开发者通过 logging.level.* 等配 置调整输出。Log4j2 需要排除 Logback 后另行引入。"
+      },
+      {
+        "id": "springboot-25",
+        "question": "日志级别按严重程度从低到高排列，正确的是？",
+        "options": [
+          "INFO < DEBUG < WARN < ERROR",
+          "WARN < ERROR < DEBUG < INFO",
+          "DEBUG < INFO < WARN < ERROR",
+          "ERROR < WARN < INFO < DEBUG"
+        ],
+        "answer": 2,
+        "explanation": "常用级别由低到高为 TRACE、DEBUG、INFO、WARN、ERROR。设置某级别后只输出不低于该级别的 日志，例如设为 WARN 时不再输出 DEBUG 与 INFO。"
+      },
+      {
+        "id": "springboot-26",
+        "question": "将日志输出到指定文件，应配置哪个属性？",
+        "options": [
+          "logging.file.name",
+          "logging.path.out",
+          "server.log",
+          "spring.log.file"
+        ],
+        "answer": 0,
+        "explanation": "logging.file.name 指定日志文件名或完整路径；只指定名称时写入当前工作目录，指定路径时写 入对应位置。logging.file.path 用于指定目录，logging.path.out、server.log、spring.log.file 均 不是有效属性。 -- 6 of 35 --"
+      },
+      {
+        "id": "springboot-27",
+        "question": "在 Thymeleaf 中输出动态文本，应使用哪个属性？",
+        "options": [
+          "th:value",
+          "th:action",
+          "th:src",
+          "th:text"
+        ],
+        "answer": 3,
+        "explanation": "th:text 用表达式结果替换元素体文本，并对 HTML 特殊字符做转义；需要输出未经转义的 HTML 片段时使用 th:utext。th:value 设置表单控件值，th:action 与 th:src 分别设置表单提交地址与资源 地址。"
+      },
+      {
+        "id": "springboot-28",
+        "question": "在 Thymeleaf 中遍历集合，应使用哪个属性？",
+        "options": [
+          "th:if",
+          "th:each",
+          "th:with",
+          "th:switch"
+        ],
+        "answer": 1,
+        "explanation": "th:each 遍历集合或数组，语法为 th:each=\"item : ${items}\"，还可通过 iterStat 获取序号、 是否为第一条等状态。th:with 声明局部变量，th:if 与 th:switch 用于条件判断。"
+      },
+      {
+        "id": "springboot-29",
+        "question": "在 Thymeleaf 中按条件渲染元素，应使用哪个属性？",
+        "options": [
+          "th:each",
+          "th:text",
+          "th:href",
+          "th:if"
+        ],
+        "answer": 3,
+        "explanation": "th:if 依据表达式结果决定元素是否渲染，条件不成立时元素不会出现在输出中；th:unless 为其 反向判断。th:each 用于循环，th:text 输出文本，th:href 设置链接地址。"
+      },
+      {
+        "id": "springboot-30",
+        "question": "在 Thymeleaf 中生成带上下文路径的链接，应使用哪种表达式？",
+        "options": [
+          "${...}",
+          "@{...}",
+          "*{...}",
+          "#{...}"
+        ],
+        "answer": 1,
+        "explanation": "@{...} 是链接表达式，会自动补上应用的上下文路径并支持参数拼接，例如 @{/courses/{id}(id=${c.id})}。${...} 是变量表达式，*{...} 是选择表达式，#{...} 是消息表达 式，用于国际化文本。"
+      },
+      {
+        "id": "springboot-31",
+        "question": "在 Thymeleaf 表单中，将输入项与后端对象的属性绑定，应使用哪个属性？",
+        "options": [
+          "th:field",
+          "th:value",
+          "th:text -- 7 of 35 --",
+          "th:object"
+        ],
+        "answer": 0,
+        "explanation": "在表单上先用 th:object 声明绑定对象，再用 th:field 绑定具体字段，Thymeleaf 会据此生成 name、id 与 value，并在回显与校验错误时自动填充。th:value 只设置值，不建立绑定关系。"
+      },
+      {
+        "id": "springboot-32",
+        "question": "定义可复用的模板片段，应使用哪个属性？",
+        "options": [
+          "th:block",
+          "th:replace",
+          "th:fragment",
+          "th:include"
+        ],
+        "answer": 2,
+        "explanation": "th:fragment 在模板中声明片段并命名，其他模板通过 th:insert 或 th:replace 引用该片段。 th:block 是仅用于组织属性的容器标签，th:include 在新版本中已被 th:insert 取代。"
+      },
+      {
+        "id": "springboot-33",
+        "question": "关于 JPA、Hibernate 与 Spring Data JPA 三者的关系，正确的是？",
+        "options": [
+          "JPA 是持久化规范，Hibernate 是其实现，Spring Data JPA 在 JPA 之上做仓储封装",
+          "三者相互独立，没有层次关系",
+          "Hibernate 是规范，JPA 是其实现",
+          "Spring Data JPA 取代了数据库，无须配置数据源"
+        ],
+        "answer": 0,
+        "explanation": "JPA 定义 ORM 的编程接口，Hibernate 实现该规范，Spring Data JPA 在 JPA 之上提供 JpaRepository、方法名派生查询等仓储抽象。三者是规范、实现、封装的关系，数据源仍然必须配置。"
+      },
+      {
+        "id": "springboot-34",
+        "question": "@Entity 标注的实体类必须满足哪项要求？",
+        "options": [
+          "必须声明为 final 类",
+          "必须实现 Serializable 接口",
+          "必须继承 JpaRepository",
+          "必须提供默认无参构造方法"
+        ],
+        "answer": 3,
+        "explanation": "JPA 提供者需要通过无参构造方法实例化实体，再通过反射填充属性，因此实体类必须保留可访问 的无参构造方法，通常声明为 public 或 protected。实体类不能是 final，也不要求实现 Serializable 或继承仓储接口。"
+      },
+      {
+        "id": "springboot-35",
+        "question": "标注实体主键字段，应使用哪个注解？",
+        "options": [
+          "@Column",
+          "@Table",
+          "@Id",
+          "@Transient"
+        ],
+        "answer": 2,
+        "explanation": "@Id 标注主键属性，常与 @GeneratedValue 配合指定生成策略。@Column 映射普通字段，@Table 指定表名，@Transient 声明不参与持久化的字段。 -- 8 of 35 --"
+      },
+      {
+        "id": "springboot-36",
+        "question": "指定实体类映射的表名，应使用哪个注解？",
+        "options": [
+          "@Column",
+          "@Table(name = \"...\")",
+          "@Entity",
+          "@JoinColumn"
+        ],
+        "answer": 1,
+        "explanation": "@Table 的 name 属性指定表名，schema 可指定模式；缺省时表名由实体类名按命名策略推导。 @Entity 只声明实体，@Column 映射列，@JoinColumn 映射外键列。"
+      },
+      {
+        "id": "springboot-37",
+        "question": "两个实体之间是多对多关系，JPA 中正确的映射方式是？",
+        "options": [
+          "双方各用 @OneToOne",
+          "双方各用 @ManyToMany，并由其中一方用 @JoinTable 指定中间表",
+          "单方使用 @OneToMany 即可表达多对多",
+          "多对多关系无法用 JPA 映射"
+        ],
+        "answer": 1,
+        "explanation": "多对多关系在两个实体上分别标注 @ManyToMany，由一方通过 @JoinTable 声明中间表及两个外键 列；另一方以 mappedBy 声明由对方维护关联。@OneToOne 与 @OneToMany 分别表达一对一与一对多。"
+      },
+      {
+        "id": "springboot-38",
+        "question": "JpaRepository<Student, Long> 中两个泛型参数分别表示？",
+        "options": [
+          "表名与列名",
+          "数据库名与表名",
+          "实体类型与主键类型",
+          "页码与每页条数"
+        ],
+        "answer": 2,
+        "explanation": "第一个泛型参数是仓储管理的实体类型，第二个是实体主键的类型，框架据此确定操作的表与主键 处理方式，并提供 save、findById、findAll 等基础方法。"
+      },
+      {
+        "id": "springboot-39",
+        "question": "Repository 中 findByUsername(String username) 的执行依据是？",
+        "options": [
+          "按方法名解析出查询字段与条件，自动生成查询语句",
+          "按方法参数顺序拼接 SQL",
+          "必须在方法上写 @Query 才能执行",
+          "只能查询 username 为空的数据"
+        ],
+        "answer": 0,
+        "explanation": "Spring Data JPA 支持方法名派生查询，解析 findBy 后的属性名与条件关键字生成查询，字段 名必须与实体属性名一致。复杂查询可用 @Query 显式书写 JPQL 或原生 SQL，但不是派生查询的必要 条件。"
+      },
+      {
+        "id": "springboot-40",
+        "question": "使用 @Query 定义 update 语句，还需要补充哪个注解才能执行更新？",
+        "options": [
+          "@Update",
+          "@Commit",
+          "仅 @Transactional 即可",
+          "@Modifying -- 9 of 35 --"
+        ],
+        "answer": 3,
+        "explanation": "@Query 默认按查询处理，执行 update 或 delete 时必须加 @Modifying，告知框架该语句修改 数据并需要清空一级缓存；同时该操作应在事务中执行。@Update 与 @Commit 不是 Spring Data JPA 的注解。"
+      },
+      {
+        "id": "springboot-41",
+        "question": "Spring Data JPA 中传递分页参数使用哪种类型？",
+        "options": [
+          "startPage",
+          "RowBounds",
+          "Pageable 或 PageRequest",
+          "Limit"
+        ],
+        "answer": 2,
+        "explanation": "Pageable 抽象页码、每页条数与排序，PageRequest.of(page, size, sort) 是其常用实现，仓储 方法返回 Page<T> 时可获得总记录数与总页数。startPage 属于 PageHelper，RowBounds 属于 MyBatis。"
+      },
+      {
+        "id": "springboot-42",
+        "question": "关于 MyBatis 中 #{} 与 ${} 的区别，正确的是？",
+        "options": [
+          "二者完全等价，可以互换",
+          "${} 使用预编译占位，#{} 直接拼接字符串",
+          "#{} 只能用于整型参数",
+          "#{} 使用预编译占位，能防止 SQL 注入；${} 直接拼接字符串，存在注入风险"
+        ],
+        "answer": 3,
+        "explanation": "#{} 生成 PreparedStatement 的 ? 占位符，参数值不参与 SQL 文本拼接；${} 将值直接写入 SQL 文本，仅适用于动态表名、排序字段等无法参数化的位置，且取值必须受控。"
+      },
+      {
+        "id": "springboot-43",
+        "question": "Mapper XML 中 namespace 应写什么？",
+        "options": [
+          "数据库表名",
+          "Mapper 接口的全限定名",
+          "接口所在包的包名",
+          "任意字符串"
+        ],
+        "answer": 1,
+        "explanation": "namespace 必须等于 Mapper 接口的全限定名，MyBatis 据此把 XML 中的语句与接口方法绑 定；语句 id 与接口方法名一致，参数类型与返回类型也需匹配。"
+      },
+      {
+        "id": "springboot-44",
+        "question": "让 Mapper 接口被注册为可注入的 Bean，正确的做法是？",
+        "options": [
+          "在接口上标注 @Mapper，或在配置类上使用 @MapperScan",
+          "在接口上标注 @Repository 即可",
+          "在接口上标注 @Component",
+          "让接口继承 SqlSessionDaoSupport"
+        ],
+        "answer": 0,
+        "explanation": "MyBatis 通过 @Mapper 标注单个接口，或通过 @MapperScan 指定包路径批量注册 Mapper 代 理。@Repository 与 @Component 只能注册普通 Bean，接口没有实现类时无法完成注入。"
+      },
+      {
+        "id": "springboot-45",
+        "question": "PageHelper 的正确用法是？ -- 10 of 35 --",
+        "options": [
+          "查询完成后再调用 startPage",
+          "手工查出全部数据后用循环截取",
+          "只能配合 Spring Data JPA 使用",
+          "先调用 startPage，随后紧跟的第一条 MyBatis 查询自动分页"
+        ],
+        "answer": 3,
+        "explanation": "PageHelper.startPage(pageNum, pageSize) 把分页参数放入 ThreadLocal，拦截器对紧随其后 的第一条查询追加 LIMIT 并生成总数查询，因此 startPage 与查询之间不能插入其他查询。它是 MyBatis 生态的插件，与 JPA 无关。"
+      },
+      {
+        "id": "springboot-46",
+        "question": "MyBatis 动态 SQL 中遍历集合应使用哪个标签？",
+        "options": [
+          "<foreach>",
+          "<if>",
+          "<choose>",
+          "<where>"
+        ],
+        "answer": 0,
+        "explanation": "<foreach> 遍历集合或数组，常用于构造 IN 条件与批量插入，collection、item、open、 separator、close 控制拼接形式。<if> 做单条件判断，<choose> 实现多分支，<where> 处理条件前 缀。"
+      },
+      {
+        "id": "springboot-47",
+        "question": "查询结果列名与实体属性名不一致时，应使用哪个配置？",
+        "options": [
+          "resultType",
+          "parameterType",
+          "resultMap",
+          "jdbcType"
+        ],
+        "answer": 2,
+        "explanation": "resultMap 显式建立列与属性的映射关系，可处理下划线命名与驼峰属性不一致、关联对象与集合 嵌套等场景。resultType 按名称自动映射，名称不一致时对应属性为 null；parameterType 与 jdbcType 描述输入参数。"
+      },
+      {
+        "id": "springboot-48",
+        "question": "MyBatis 中 ${} 的适用场景是？",
+        "options": [
+          "任意参数位置均可使用",
+          "动态表名、排序字段等无法参数化的位置，且取值受控",
+          "接收用户输入的条件值",
+          "仅限整型参数"
+        ],
+        "answer": 1,
+        "explanation": "表名、列名与 ORDER BY 字段不能使用预编译占位符，只能拼接，此时用 ${}，并必须对取值做白 名单校验。用户输入的条件值一律使用 #{}，否则会形成 SQL 注入入口。"
+      },
+      {
+        "id": "springboot-49",
+        "question": "声明 JMS 消息监听端点，应使用哪个注解？",
+        "options": [
+          "@JmsListener",
+          "@EnableJms",
+          "@RabbitListener",
+          "@KafkaListener -- 11 of 35 --"
+        ],
+        "answer": 0,
+        "explanation": "@JmsListener 标注在方法上，声明该方法为指定 destination 的监听端点，容器启动后为其建 立监听；destination 指定目的地，队列或主题由监听容器工厂的 pubSubDomain 决定。@EnableJms 用 于启用 JMS 注解支持，Spring Boot 自动配置已包含。"
+      },
+      {
+        "id": "springboot-50",
+        "question": "发送 JMS 消息的核心模板类是？",
+        "options": [
+          "JmsListener",
+          "ConnectionFactory",
+          "JmsTemplate",
+          "MessageListener"
+        ],
+        "answer": 2,
+        "explanation": "JmsTemplate 封装连接获取、会话创建、消息转换与发送流程，提供 convertAndSend、send 等方 法。ConnectionFactory 负责创建连接，MessageListener 用于接收消息。"
+      },
+      {
+        "id": "springboot-51",
+        "question": "使用 JMS 发布订阅模型，需要在监听容器工厂或模板上设置哪个属性？",
+        "options": [
+          "sessionTransacted = true",
+          "acknowledgeMode = AUTO",
+          "cacheConsumers = true",
+          "pubSubDomain = true"
+        ],
+        "answer": 3,
+        "explanation": "pubSubDomain 决定使用的是 Topic 还是 Queue，默认 false 表示点对点；设为 true 后，发 送与监听都按主题广播处理。sessionTransacted 与 acknowledgeMode 控制事务与确认方式，与消息域 无关。"
+      },
+      {
+        "id": "springboot-52",
+        "question": "关于 Queue 与 Topic 的差别，说法正确的是？",
+        "options": [
+          "两者完全相同，只是名称不同",
+          "Queue 中每条消息只被一个消费者消费；Topic 中每个订阅者各收到一份",
+          "Topic 只允许存在一个订阅者",
+          "Queue 是广播模型，Topic 是点对点模型"
+        ],
+        "answer": 1,
+        "explanation": "点对点模型中，队列中的一条消息由其中一个消费者取走；发布订阅模型中，主题把同一消息复制 给所有在线订阅者。D 把两种模型说反了。"
+      },
+      {
+        "id": "springboot-53",
+        "question": "只测试 Spring MVC 控制器等 Web 层组件，应使用哪个注解？",
+        "options": [
+          "@DataJpaTest",
+          "@WebMvcTest",
+          "@SpringBootTest",
+          "@JsonTest"
+        ],
+        "answer": 1,
+        "explanation": "@WebMvcTest 只加载 Web 层相关组件，包括控制器、过滤器、WebMvcConfigurer 与 MockMvc，不 会加载 Service 与 Repository。@DataJpaTest 面向 JPA 层，@SpringBootTest 加载完整上下文。"
+      },
+      {
+        "id": "springboot-54",
+        "question": "MockMvc 的作用是？ -- 12 of 35 --",
+        "options": [
+          "启动真实服务器并通过 HTTP 访问接口",
+          "在不启动服务器的情况下模拟 MVC 请求并校验响应",
+          "生成测试覆盖率报告",
+          "建立测试数据库连接"
+        ],
+        "answer": 1,
+        "explanation": "MockMvc 直接调用 DispatcherServlet，模拟请求进入 MVC 处理链，可通过 andExpect 校验状态 码、视图名、响应体与转发属性，无需监听端口，执行速度快。"
+      },
+      {
+        "id": "springboot-55",
+        "question": "@SpringBootTest 的默认行为是？",
+        "options": [
+          "只加载 Web 层组件",
+          "只加载 JPA 相关组件",
+          "加载完整的应用上下文",
+          "不加载任何 Bean"
+        ],
+        "answer": 2,
+        "explanation": "@SpringBootTest 通过 SpringBootContextLoader 启动完整应用上下文，默认不启动内嵌服务 器，需要真实端口时设置 webEnvironment = RANDOM_PORT 并配合 TestRestTemplate。"
+      },
+      {
+        "id": "springboot-56",
+        "question": "JWT 由哪三部分组成？",
+        "options": [
+          "用户名、密码、令牌",
+          "编号、名称、哈希",
+          "键、值、过期时间",
+          "头部、载荷、签名"
+        ],
+        "answer": 3,
+        "explanation": "JWT 由 header.payload.signature 三段以点号连接，头部声明算法与类型，载荷携带声明信息， 签名由前两段按密钥计算，用于校验完整性。载荷只做 Base64Url 编码，不加密，不能存放敏感信息。"
+      },
+      {
+        "id": "springboot-57",
+        "question": "关于 BCrypt 密码哈希，说法正确的是？",
+        "options": [
+          "是可逆加密，可还原明文",
+          "同一明文每次生成的密文完全相同",
+          "每次加密使用随机盐，密文不同，校验时使用 matches 比对",
+          "不需要盐值"
+        ],
+        "answer": 2,
+        "explanation": "BCrypt 将盐与代价因子写入结果字符串，同一明文每次加密结果不同，校验时由 BCryptPasswordEncoder.matches(raw, encoded) 提取盐并重算。它是单向哈希，不可逆。"
+      },
+      {
+        "id": "springboot-58",
+        "question": "在 Spring Security 6 中定义安全过滤器链，正确的做法是？",
+        "options": [
+          "继承 WebSecurityConfigurerAdapter 并重写 configure",
+          "声明 SecurityFilterChain 类型的 Bean",
+          "使用 @EnableGlobalMethodSecurity",
+          "在 web.xml 中配置过滤器"
+        ],
+        "answer": 1,
+        "explanation": "Spring Security 5.7 起以 SecurityFilterChain Bean 取代 WebSecurityConfigurerAdapter，6.x 已移除该适配器。方法级权限使用 @EnableMethodSecurity， @EnableGlobalMethodSecurity 已废弃。"
+      },
+      {
+        "id": "springboot-59",
+        "question": "将 Spring Boot 应用打包为可执行 jar，应使用？",
+        "options": [
+          "maven-jar-plugin 直接打包",
+          "maven-assembly-plugin",
+          "不需要任何插件",
+          "spring-boot-maven-plugin 的 repackage 目标"
+        ],
+        "answer": 3,
+        "explanation": "spring-boot-maven-plugin 的 repackage 会把应用类与依赖重新打包为可执行 jar，生成 BOOT- INF 目录与启动器，可直接用 java -jar 运行。maven-jar-plugin 生成的 jar 不含依赖，无法独立启 动。"
+      },
+      {
+        "id": "springboot-60",
+        "question": "关于 @Transactional 的默认回滚行为，正确的是？",
+        "options": [
+          "只在抛出 RuntimeException 或 Error 时回滚，受检异常默认不回滚",
+          "任何异常都回滚",
+          "任何异常都不回滚",
+          "只在手动调用回滚方法时回滚"
+        ],
+        "answer": 0,
+        "explanation": "默认规则是遇到非受检异常（RuntimeException 及其子类）与 Error 时回滚，受检异常不回滚； 需要在受检异常时回滚，可设置 rollbackFor。回滚由代理在方法抛出异常后触发，异常被方法内部捕获 时不会回滚。 二、代码解析题（第 61 至 86 题） @Controller public class CourseController { private final CourseService service; public CourseController(CourseService service) { this.service = service; } @GetMapping(\"/api/courses/{id}\") public Course findOne(@PathVariable Long id) { return service.findById(id); } }"
+      },
+      {
+        "id": "springboot-61",
+        "question": "阅读以上代码，当访问 /api/courses/1 时，返回 500，日志中出现 Could not resolve view with name '...'。请分析产生该现象的原因是（ ）。",
+        "options": [
+          "Course 类没有无参构造方法，Jackson 序列化失败",
+          "@Controller 标注的类，方法返回值默认交给 ViewResolver 按视图名解析，找不到对应视图",
+          "@PathVariable 没有指定参数名，路径变量绑定失败",
+          "请求路径没有匹配的映射，被容器默认错误页处理"
+        ],
+        "answer": 1,
+        "explanation": "@Controller 与 @RestController 的返回值处理方式不同，前者在没有 @ResponseBody 时走视图 解析流程，而不是把返回值写入响应体。此处返回的 Course 属于非简单对象，会被当作模型属性加入 Model，视图名由默认的 RequestToViewNameTranslator 从请求路径推导；该默认视图名没有对应模板， ViewResolver 解析失败，异常由 Spring 转换为 500 响应。修改方式有两种：把类改为 @RestController，或在方法上添加 @ResponseBody，让返回值经 HttpMessageConverter 写入响应体。 @GetMapping(\"/courses/{id}\") public Course findOne(@RequestParam Long id) { return service.findById(id); }"
+      },
+      {
+        "id": "springboot-62",
+        "question": "阅读以上代码，当请求 /courses/1 时，返回 400，提示缺少必需的请求参数 id。请判 断下列方法参数中，能使该请求正确绑定的是（ ）。",
+        "options": [
+          "public Course findOne(@PathVariable Long id)",
+          "public Course findOne(@RequestParam Long id)",
+          "public Course findOne(@RequestBody Long id)",
+          "public Course findOne(@ModelAttribute Long id)"
+        ],
+        "answer": 0,
+        "explanation": "路径变量位于 URI 模板 /courses/{id} 中，由 @PathVariable 从匹配结果里提取；查询参数位 于 ? 之后，由 @RequestParam 从查询字符串中读取。请求 /courses/1 没有查询字符串， @RequestParam 按必需参数处理并抛出 MissingServletRequestParameterException。@RequestBody 要 求请求体中有可反序列化的内容，@ModelAttribute 面向表单对象绑定，两者都不适用于单个路径片段。 public class EnrollForm { private Long studentId; private Long courseId; public EnrollForm(Long studentId, Long courseId) { this.studentId = studentId; this.courseId = courseId; } public Long getStudentId() { return studentId; } public Long getCourseId() { return courseId; } } @PostMapping(\"/api/enroll\") public String enroll(@RequestBody EnrollForm form) { return \"ok\"; }"
+      },
+      {
+        "id": "springboot-63",
+        "question": "阅读以上代码，当提交 JSON {\"studentId\":1,\"courseId\":2} 时，返回 400，异常信息为 cannot construct instance of EnrollForm (no Creators, like default constructor, exist)。请判 断下列修改中能解决该问题的是（ ）。",
+        "options": [
+          "在两个字段上添加 @JsonIgnore",
+          "把两个字段的访问修饰符改为 public",
+          "在控制器方法上添加 @ResponseBody",
+          "补充无参构造方法，并为两个字段提供 setter"
+        ],
+        "answer": 3,
+        "explanation": "Jackson 反序列化分两步，先调用可用的创建方式生成实例，再通过 setter 或字段写入属性 值。类中只有全参构造方法时，Jackson 找不到无参构造，抛 InvalidDefinitionException，Spring 将其转换为 400 响应。除补充无参构造外，也可以用 record 声明该类，或在全参构造方法上标注 @JsonCreator 并为每个参数标注 @JsonProperty。添加 @JsonIgnore 只会让字段被忽略，public 修饰 符与 @ResponseBody 都不改变实例化过程。"
+      },
+      {
+        "id": "springboot-64",
+        "question": "某应用需要在收到 POST /user/create 时读取 JSON 请求体，并返回 User created: {name}，请求体形如 {\"name\":\"张三\",\"email\":\"zhangsan@example.com\"}。请判断下列代码中，能 完成该功能的是（ ）。",
+        "options": [
+          "@SpringBootApplication @RestController public class UserController { @PostMapping(\"/user/create\") String createUser(@RequestBody Map<String, String> userData) { return \"User created: \" + userData.get(\"name\"); } // main 方法省略 }",
+          "@SpringBootApplication @RestController public class UserController { @PostMapping(\"/user/create\") String createUser(User user) { return \"User created: \" + user.getName(); } // main 方法省略 }",
+          "@SpringBootApplication @RestController public class UserController { @PostMapping(\"/user/create\") String createUser(@RequestParam User user) { return \"User created: \" + user.getName(); } // main 方法省略 }",
+          "@SpringBootApplication @RestController public class UserController { @RequestMapping(\"/user/create\") String createUser(String name, String email) { return \"User created: \" + name; } // main 方法省略 }"
+        ],
+        "answer": 0,
+        "explanation": "@RequestBody 把请求体交给 HttpMessageConverter 反序列化，Map<String, String> 可以直接 承接 JSON 的键值对，读取 name 即得到所需内容。B 的参数没有任何注解，复杂类型按表单对象或查 询参数绑定，JSON 请求体不会被读取，getName() 返回 null；C 的 @RequestParam 面向单值参数，不 支持复杂类型；D 的 @RequestMapping 不限定请求方法，两个参数同样按查询参数绑定，取不到请求体 中的值。"
+      },
+      {
+        "id": "springboot-65",
+        "question": "某应用需要读取请求头 X-API-Key，并返回 API Key: {key}。请判断下列代码中，能取到 该请求头值的是（ ）。",
+        "options": [
+          "@SpringBootApplication @RestController public class ApiController { @GetMapping(\"/api/info\") String getApiInfo(@RequestHeader String apiKey) { return \"API Key: \" + apiKey; } // main 方法省略 }",
+          "@SpringBootApplication @RestController public class ApiController { @GetMapping(\"/api/info\") String getApiInfo(@RequestHeader(\"X-API-Key\") String apiKey) { return \"API Key: \" + apiKey; } // main 方法省略 }",
+          "@SpringBootApplication @RestController public class ApiController { @GetMapping(\"/api/info\") String getApiInfo(HttpHeaders headers) { return \"API Key: \" + headers.get(\"apiKey\"); } // main 方法省略 }",
+          "@SpringBootApplication @RestController public class ApiController { @GetMapping(\"/api/info\") String getApiInfo(@RequestParam(\"apiKey\") String key) { return \"API Key: \" + key; } // main 方法省略 }"
+        ],
+        "answer": 1,
+        "explanation": "@RequestHeader 不写名称时按参数名推断请求头名，apiKey 与 X-API-Key 不是同一个头，必需 参数缺失时抛出 MissingRequestHeaderException，响应 400；写明 \"X-API-Key\" 后按名称取值，参数 -- 17 of 35 -- 名可以另起。C 的参数没有 @RequestHeader，HttpHeaders 不会被注入，而且键名应为 X-API-Key。D 的 @RequestParam 从查询字符串取值，请求头不在其取值范围内。"
+      },
+      {
+        "id": "springboot-66",
+        "question": "某应用需要接收以 multipart/form-data 提交的表单，其中包含文本字段 description 与 文件 file。请判断下列代码中，能同时取得两者的是（ ）。",
+        "options": [
+          "@SpringBootApplication @RestController public class UploadController { @PostMapping(\"/upload\") String handleUpload(@RequestParam String description, @RequestParam MultipartFile file) { return \"Uploaded: \" + description + \", File: \" + file.getOriginalFilename(); } // main 方法省略 }",
+          "@SpringBootApplication @RestController public class UploadController { @GetMapping(\"/upload\") String handleUpload(String description, MultipartFile file) { return \"Uploaded: \" + description + \", File: \" + file.getOriginalFilename(); } // main 方法省略 }",
+          "@SpringBootApplication @RestController public class UploadController { @PostMapping(\"/upload\") String handleUpload(@RequestBody UploadForm form) { return \"Uploaded: \" + form.getDescription() + \", File: \" + form.getFile().getOriginalFilename(); } // main 方法省略 }",
+          "@SpringBootApplication @RestController public class UploadController { @PostMapping(\"/upload\") String handleUpload(@RequestParam Map<String, String> params) { return \"Uploaded: \" + params.get(\"description\"); } // main 方法省略 }"
+        ],
+        "answer": 0,
+        "explanation": "multipart 请求由 MultipartResolver 拆成多个部分，文本字段与文件部分都通过 @RequestParam 绑定，文件参数的声明类型为 MultipartFile。C 的 @RequestBody 依赖消息转换器读取 整个请求体，multipart/form-data 没有对应的转换器，请求在进入方法之前就失败。D 的 Map<String, -- 18 of 35 -- String> 无法承接 MultipartFile 的文件内容，返回结果中也没有文件信息。B 使用 GET 映射，表单 提交会被拒绝。 @RestController public class EmployeeController { @Autowired EmployeeService employeeService; @GetMapping(\"/employee\") public List<Employee> getAllEmployee() { return employeeService.findAll(); } @PostMapping(\"/employee\") public void addOneEmployee(@RequestBody Employee employee) { employeeService.addEmployee(employee); } }"
+      },
+      {
+        "id": "springboot-67",
+        "question": "阅读以上代码，两个处理方法使用了同一路径 /employee。下列关于请求执行结果的说 法中，正确的是（ ）。",
+        "options": [
+          "路径相同导致映射冲突，查询员工无法执行，添加员工可以正常执行",
+          "路径相同导致映射冲突，添加员工无法执行，查询员工可以正常执行",
+          "路径相同导致映射冲突，查询与添加均无法正常执行",
+          "查询员工与添加员工均可以正常执行"
+        ],
+        "answer": 3,
+        "explanation": "请求映射的唯一性由路径与 HTTP 方法共同决定，GET /employee 与 POST /employee 是两个不同 的映射，容器启动时不会报冲突，两种请求分别进入对应的方法。只有路径与 HTTP 方法都相同时， RequestMappingHandlerMapping 才会在启动阶段抛出 Ambiguous mapping，应用无法启动。"
+      },
+      {
+        "id": "springboot-68",
+        "question": "某控制器需要在本类内处理 NumberFormatException，处理方法返回视图名 error_page， 并把异常信息写入 Model。请判断下列代码中，能定义该局部异常处理方法的是（ ）。",
+        "options": [
+          "@ExceptionHandler(NumberFormatException) public String exceptionHandler(Exception e, Model model) { model.addAttribute(\"msg\", \"Error Message:\" + e.getMessage()); return \"error_page\"; }",
+          "@ControllerAdvice(NumberFormatException.class) public String exceptionHandler(Exception e, Model model) { model.addAttribute(\"msg\", \"Error Message:\" + e.getMessage()); return \"error_page\"; }",
+          "@ExceptionHandler(NumberFormatException.class) public String exceptionHandler(Exception e, Model model) { model.addAttribute(\"msg\", \"Error Message:\" + e.getMessage()); return \"error_page\"; }",
+          "@ControllerAdvice(NumberFormatException) public String exceptionHandler(Exception e, Model model) { model.addAttribute(\"msg\", \"Error Message:\" + e.getMessage()); return \"error_page\"; } -- 19 of 35 --"
+        ],
+        "answer": 2,
+        "explanation": "@ExceptionHandler 的 value 属性类型为 Class<? extends Throwable>[]，必须写成 NumberFormatException.class，A 与 D 缺少 .class，无法通过编译。B 的 @ControllerAdvice 标注在 类上，用于声明全局处理范围，其属性限定包、注解或类型，不能指定要处理的异常，传入 Class 字面 量同样编译失败。局部处理方法写在控制器内部，只处理本类抛出的异常。"
+      },
+      {
+        "id": "springboot-69",
+        "question": "某项目需要在 pom.xml 中引入 Web 起步依赖，groupId 为 org.springframework.boot。 请判断下列依赖配置中，能正确引入的是（ ）。",
+        "options": [
+          "<dependency> <groupId>org.springframework.boot</groupId> <artifactId>springboot-starter-web</artifactId> </dependency>",
+          "<dependency> <groupId>org.springframework.boot</groupId> <artifactId>spring-boot-web-starter</artifactId> </dependency>",
+          "<dependency> <groupId>org.springframework.boot</groupId> <artifactId>springboot-web-starter</artifactId> </dependency>",
+          "<dependency> <groupId>org.springframework.boot</groupId> <artifactId>spring-boot-starter-web</artifactId> </dependency>"
+        ],
+        "answer": 3,
+        "explanation": "官方起步依赖的 artifactId 统一为 spring-boot-starter-<场景>，Web 场景即 spring-boot- starter-web，它传递引入 Spring MVC、内嵌 Tomcat 与 Jackson。另外三种写法不存在对应的构件， Maven 在依赖解析阶段报找不到 artifact。坐标中 spring-boot 带连字符，starter 位于场景名之 前，顺序颠倒或缺少连字符都无法解析。"
+      },
+      {
+        "id": "springboot-70",
+        "question": "某项目希望改用 Gson 处理 JSON，需要排除 spring-boot-starter-web 传递引入的 Jackson。请判断下列依赖配置中，能实现该目标的是（ ）。",
+        "options": [
+          "<dependency> <groupId>org.springframework.boot</groupId> <artifactId>spring-boot-starter-web</artifactId> <exclusion> <groupId>org.springframework.boot</groupId> <artifactId>spring-boot-starter-json</artifactId> </exclusion> </dependency> <dependency> <groupId>com.google.code.gson</groupId> <artifactId>gson</artifactId> </dependency>",
+          "<dependency> <groupId>org.springframework.boot</groupId> <artifactId>spring-boot-starter-web</artifactId> </dependency> <dependency> <groupId>com.google.code.gson</groupId> -- 20 of 35 -- <artifactId>gson</artifactId> </dependency>",
+          "<dependency> <groupId>org.springframework.boot</groupId> <artifactId>spring-boot-starter-web</artifactId> <exclusions> <exclusion> <groupId>org.springframework.boot</groupId> <artifactId>spring-boot-starter-json</artifactId> </exclusion> </exclusions> </dependency> <dependency> <groupId>com.google.code.gson</groupId> <artifactId>gson</artifactId> </dependency>",
+          "<dependency> <groupId>org.springframework.boot</groupId> <artifactId>spring-boot-starter-web</artifactId> </dependency>"
+        ],
+        "answer": 2,
+        "explanation": "<exclusion> 必须置于 <exclusions> 容器内，A 项直接把 <exclusion> 写在外层 <dependency> 下，不符合 POM 模型，Maven 解析配置时即报错。Jackson 由 spring-boot-starter-web 经 spring- boot-starter-json 传递引入，B 与 D 未排除，类路径上仍有 ObjectMapper， JacksonHttpMessageConvertersConfiguration 的条件成立，JSON 仍由 Jackson 处理。排除后引入 gson，GsonAutoConfiguration 与 GsonHttpMessageConverter 才会接管。 @Service public class EnrollService { private final EnrollMapper mapper; public EnrollService(EnrollMapper mapper) { this.mapper = mapper; } public void enroll(Long studentId, Long courseId) { check(studentId, courseId); saveRecord(studentId, courseId); } @Transactional public void saveRecord(Long studentId, Long courseId) { mapper.insertSelection(studentId, courseId); mapper.addCredit(studentId, 3); } }"
+      },
+      {
+        "id": "springboot-71",
+        "question": "阅读以上代码，当 addCredit 抛出异常时，insertSelection 写入的记录没有回滚。请判 断下列修改中能使事务生效的是（ ）。",
+        "options": [
+          "把 @Transactional 改为 @Transactional(propagation = Propagation.REQUIRES_NEW)，保留 this.saveRecord 的调用方式",
+          "在 enroll 方法上添加 @Async",
+          "把 saveRecord 移到另一个 Bean，由 EnrollService 注入后调用 -- 21 of 35 --",
+          "把 saveRecord 改为 private 方法"
+        ],
+        "answer": 2,
+        "explanation": "事务能力由 Spring 为目标对象生成的代理附加，只有从外部进入代理的调用才会开启事务。 enroll 内部通过 this.saveRecord(...) 调用，直接使用目标对象，注解不会被解析，两次数据库操作 都在无事务状态下执行。把方法移到另一个 Bean 后，调用经过注入的代理对象，事务拦截生效。传播级 别只在事务已经存在时决定新事务与挂起策略，无法让自调用进入代理；@Async 改变的是线程，不是代 理边界；改为 private 会进一步阻断代理拦截。 @Transactional public void enroll(Long studentId, Long courseId) { try { mapper.insertSelection(studentId, courseId); mapper.addCredit(studentId, 3); throw new IllegalStateException(\"学分更新失败\"); } catch (Exception e) { log.error(\"选课失败\", e); } }"
+      },
+      {
+        "id": "springboot-72",
+        "question": "阅读以上代码，方法内抛出的 IllegalStateException 已被 catch 块捕获，日志也打印 了异常，数据库中的写入却仍然提交。请判断下列做法中，能使该操作在异常发生时回滚的 是（ ）。",
+        "options": [
+          "把注解改为 @Transactional(readOnly = true)",
+          "在 catch 块记录日志后重新抛出异常，或调用 setRollbackOnly 标记当前事务",
+          "把 IllegalStateException 改为受检异常后再捕获",
+          "在注解上添加 noRollbackFor = Exception.class"
+        ],
+        "answer": 1,
+        "explanation": "回滚判定发生在事务代理层，依据是方法是否向外抛出 RuntimeException 或 Error。异常在方法 内部被吞掉后，代理看到的是正常返回，于是提交事务。需要保留日志时，记录后继续抛出即可，也可调 用 TransactionAspectSupport.currentTransactionStatus().setRollbackOnly() 显式标记。readOnly 只影响语句优化，noRollbackFor 的作用相反，会把异常排除在回滚规则之外。 @Service public class CourseService { private final CourseMapper mapper; public CourseService(CourseMapper mapper) { this.mapper = mapper; } public Course get(Long id) { return load(id); } @Cacheable(cacheNames = \"course\", key = \"#id\") public Course load(Long id) { return mapper.selectById(id); } }"
+      },
+      {
+        "id": "springboot-73",
+        "question": "阅读以上代码，已启用缓存，当多次调用 get 时仍然查询数据库。请判断下列修改中能 让缓存生效的是（ ）。 -- 22 of 35 --",
+        "options": [
+          "在 get 方法上标注 @Cacheable(cacheNames = \"course\", key = \"#id\")，去掉对 load 的内部调用",
+          "把 load 改为 private 方法",
+          "在 load 方法上追加 @Transactional",
+          "把 key = \"#id\" 改为 key = \"id\""
+        ],
+        "answer": 0,
+        "explanation": "缓存命中判断由 CacheInterceptor 完成，与事务拦截一样属于基于代理的 AOP 通知。get 内部 调用 load 不经过代理，注解不生效，每次请求都落到 mapper.selectById。把缓存注解放到被外部直接 调用的方法上是改动最小且边界清晰的做法；也可把 load 移入独立 Bean。private 方法无法被代理拦 截；追加事务注解不改变缓存行为；key = \"id\" 是字符串字面量而非 SpEL 表达式，会使所有记录共用 同一个键。 <select id=\"findByName\" resultType=\"com.example.entity.Course\"> SELECT id, name, credit FROM course WHERE name = '${name}' </select> List<Course> list = courseMapper.findByName(\"' OR '1'='1\");"
+      },
+      {
+        "id": "springboot-74",
+        "question": "阅读以上代码，当执行 courseMapper.findByName(\"' OR '1'='1\") 时，返回了整张表的数 据。请判断下列 WHERE 子句的写法中，既能按名称查询又能避免注入的是（ ）。",
+        "options": [
+          "WHERE name = '${name}'",
+          "WHERE name = '%${name}%'",
+          "WHERE name = #{name}",
+          "WHERE name LIKE '%#{name}%'"
+        ],
+        "answer": 2,
+        "explanation": "${} 在生成 SQL 之前做字符串替换，传入值会成为语句的一部分，拼接结果为 WHERE name = '' OR '1'='1'，条件恒为真。#{} 生成 ? 占位符并通过 PreparedStatement 绑定参数值，值不会被解析为 SQL 片段。D 项虽然使用了 #{}，但占位符写在引号内部，替换后得到 LIKE '%?%'；JDBC 会把引号内 的 ? 当作普通字符，SQL 实际没有可绑定的参数，MyBatis 设置参数时通常会抛 Parameter index out of range，而不是返回空结果。${} 只用于表名、列名、ORDER BY 字段等无法参数化的位置，且取值必 须来自白名单。 public PageInfo<Course> page(int pageNum, int pageSize) { PageHelper.startPage(pageNum, pageSize); Course first = mapper.findById(1L); List<Course> list = mapper.findAll(); return new PageInfo<>(list); }"
+      },
+      {
+        "id": "springboot-75",
+        "question": "阅读以上代码，当调用 page(1, 10) 时，返回结果中每页条数不对，总数等于全部记录 数，列表也是全量数据。请判断下列修改中能使分页正确作用于 findAll 的是（ ）。",
+        "options": [
+          "把 PageHelper.startPage 改为 PageHelper.offsetPage",
+          "在 mapper.findAll() 之后再次调用 PageHelper.startPage",
+          "把方法返回值改为 List<Course>",
+          "把 mapper.findById(1L) 的调用移到 startPage 之前，使 findAll 紧随 startPage"
+        ],
+        "answer": 3,
+        "explanation": "PageHelper 通过 ThreadLocal 传递分页参数，拦截器在紧随 startPage 之后的第一条查询上 取出参数并清除。当前 findById 抢先消耗了参数，被改写为带 LIMIT 的语句；findAll 未分页，返回 -- 23 of 35 -- 全量列表，PageInfo 再按列表长度计算总数。分页参数与目标查询之间不能插入任何其他查询。 offsetPage 只是换用偏移量计算页码，语义未变；在查询之后再次调用 startPage 不会回溯修改已执行 的语句；返回 List 会丢失分页元数据。 public interface CourseRepository extends JpaRepository<Course, Long> { List<Course> findByTeacherName(String teacherName); } @Entity public class Course { @Id private Long id; private String name; private Integer credit; }"
+      },
+      {
+        "id": "springboot-76",
+        "question": "阅读以上代码，应用启动失败，异常信息为 No property 'teacherName' found for type 'Course'。请判断下列修改中能通过启动校验的是（ ）。",
+        "options": [
+          "List<Course> findByName(String name);",
+          "List<Course> findByTeacher_Name(String name);",
+          "@Query(\"select c from Course c where c.teacherName = ?1\") List<Course> findByTeacherName(String name);",
+          "List<Course> findByCourseTeacherName(String name);"
+        ],
+        "answer": 0,
+        "explanation": "派生查询在容器启动阶段解析方法名，findBy 之后的每一段都必须是实体中存在的属性，Course 没有 teacherName，创建 Repository 代理时抛出 PropertyReferenceException，启动失败。B 与 D 只是换了下划线或前缀，解析出的属性路径仍然指向不存在的字段；C 的 @Query 语句同样引用了 c.teacherName，改为 HQL 后错误从方法名解析转移到查询编译阶段。确需按关联对象属性查询时，应先 在实体中建立 teacher 关联，再使用 findByTeacher_Name。 @Entity public class Course { @Id private Long id; private String name; @ManyToMany(fetch = FetchType.LAZY) private List<Student> students = new ArrayList<>(); } @GetMapping(\"/api/courses/{id}\") public Map<String, Object> detail(@PathVariable Long id) { Course course = repository.findById(id).orElseThrow(); return Map.of(\"name\", course.getName(), \"count\", course.getStudents().size()); }"
+      },
+      {
+        "id": "springboot-77",
+        "question": "配置中已设置 spring.jpa.open-in-view=false。 阅读以上代码，当访问 /api/courses/1 时，接口返回 500，异常信息为 LazyInitializationException: could not initialize proxy - no Session。请分析出现该异常的直 接原因是（ ）。 -- 24 of 35 --",
+        "options": [
+          "连接池中的连接被耗尽，无法执行集合查询",
+          "仓储方法返回后事务已提交、EntityManager 关闭，集合代理没有可用的 Session",
+          "@ManyToMany 缺少 @JoinTable，中间表未建立",
+          "实体类未实现 Serializable，无法写入响应"
+        ],
+        "answer": 1,
+        "explanation": "懒加载集合是一个未被初始化的代理对象，初始化需要持久化上下文，即一个处于打开状态的 Session。repository.findById 返回时事务已提交，EntityManager 随之关闭，代理失去初始化条件。 可行的修改是在 @Transactional 的 Service 方法内完成集合访问并返回 DTO，或在仓储方法上用 @EntityGraph、JPQL JOIN FETCH 预加载。@ManyToMany 未显式声明 @JoinTable 时，Hibernate 会按 默认命名生成中间表，不会因此报映射错误；本题异常与 @JoinTable 无关。 @Service public class CourseService { private final StudentService studentService; public CourseService(StudentService studentService) { this.studentService = studentService; } } @Service public class StudentService { private final CourseService courseService; public StudentService(CourseService courseService) { this.courseService = courseService; } }"
+      },
+      {
+        "id": "springboot-78",
+        "question": "阅读以上代码，应用启动失败，提示存在循环引用。请分析启动失败的直接原因是 （ ）。",
+        "options": [
+          "两个类都使用了 @Service，Bean 名称冲突",
+          "Spring Boot 3 不再支持构造器注入",
+          "构造器注入要求在创建实例前备齐全部参数，两个 Bean 互相等待，实例化无法推进",
+          "两个类都缺少无参构造方法，无法反射创建实例"
+        ],
+        "answer": 2,
+        "explanation": "构造器注入的实例创建必须等参数准备完成，CourseService 需要 StudentService， StudentService 又需要 CourseService，环上的两个 Bean 都无法先创建。Spring Boot 2.6 起默认 禁止循环引用，遇到该情况直接抛 BeanCurrentlyInCreationException。常见的修改是拆出第三个 Bean 承载共用逻辑，或改用事件机制解耦；@Lazy 可以延迟其中一个依赖的注入，属于临时方案。 @GetMapping(\"/api/courses\") public List<Course> list(@RequestParam int pageNum, @RequestParam int pageSize) { PageHelper.startPage(pageNum, pageSize); return courseMapper.findAll(); } -- 25 of 35 --"
+      },
+      {
+        "id": "springboot-79",
+        "question": "阅读以上代码，当调用 /api/courses?pageNum=1&pageSize=10 时，列表数据正确，前端拿 不到总记录数，分页组件无法计算总页数。请判断下列修改中能让前端拿到总数的是 （ ）。",
+        "options": [
+          "把返回值改为 List<Object>，在元素中追加一条总数记录",
+          "在 mapper.findAll() 之后调用 PageHelper.clearPage()",
+          "把返回值改为 PageInfo<Course>，用 new PageInfo<>(courseMapper.findAll()) 构造",
+          "把返回值改为 Map<String, Object>，返回 Map.of(\"content\", courseMapper.findAll())，不返回 总数"
+        ],
+        "answer": 2,
+        "explanation": "PageHelper 把总数与页码信息放在返回的 Page 对象中，PageHelper 的 Page 是 ArrayList 的子类。Jackson 序列化集合类型时按数组输出，只遍历元素，附加的 getTotal() 等属性不会进入 JSON，因此原方法声明为 List<Course> 会丢失分页元数据。PageInfo 是普通 POJO，包含 total、 pages、pageNum、pageSize、hasNextPage 等字段，适合直接作为接口响应。D 只把 content 放进 Map，没有返回 total，前端仍拿不到总数；返回自定义 DTO 时，需要从 Page 中读取 getTotal() 并 显式写入。 @Configuration public class WebConfig implements WebMvcConfigurer { public void addInterceptor(InterceptorRegistry registry) { registry.addInterceptor(new AuthInterceptor()) .addPathPatterns(\"/api/**\"); } }"
+      },
+      {
+        "id": "springboot-80",
+        "question": "阅读以上代码，代码编译通过，当请求 /api/** 下的路径时，却没有被 AuthInterceptor 拦截。请判断下列修改中能让拦截器生效的是（ ）。",
+        "options": [
+          "在 addInterceptor 方法上添加 @Bean",
+          "把参数类型 InterceptorRegistry 改为 WebMvcConfigurer",
+          "在 WebConfig 类上添加 @EnableWebMvc",
+          "把方法名改为 addInterceptors 并添加 @Override"
+        ],
+        "answer": 3,
+        "explanation": "WebMvcConfigurer 的回调方法名是 addInterceptors（复数）。当前方法名少一个字母，既不构 成重写，也没有编译错误，只是配置类中一个无人调用的普通方法，框架自然不会注册其中的拦截器。添 加 @Override 可以让编译器校验签名，把这类错误提前到编译期。@EnableWebMvc 会接管 Spring MVC 的配置并停用相关自动配置，@Bean 与方法是否被回调无关。 @Configuration public class CorsConfig implements WebMvcConfigurer { @Override public void addCorsMappings(CorsRegistry registry) { registry.addMapping(\"/**\") .allowedOrigins(\"*\") .allowCredentials(true) .allowedMethods(\"GET\", \"POST\", \"PUT\", \"DELETE\"); } } -- 26 of 35 --"
+      },
+      {
+        "id": "springboot-81",
+        "question": "阅读以上代码，当浏览器发起跨域请求时失败，异常信息为 When allowCredentials is true, allowedOrigins cannot contain the special value \"*\"。请判断下列修改中，既保留凭证 传递又能通过校验的是（ ）。",
+        "options": [
+          ".allowedOriginPatterns(\"*\").allowCredentials(true)",
+          ".allowedOrigins(\"*\").allowCredentials(true)",
+          ".allowedOrigins(\"http://localhost:5173\").allowCredentials(false)",
+          ".allowedOrigins(\"*\").allowCredentials(false)"
+        ],
+        "answer": 0,
+        "explanation": "允许携带 Cookie 或认证头时，响应头 Access-Control-Allow-Origin 必须是确定的值，浏览器 同样拒绝通配符与凭证的组合。allowedOriginPatterns 接受通配模式，框架在处理请求时按实际来源回 写具体值，因此可以同时开启凭证。C 与 D 关闭了凭证传递，不满足需求；B 与当前写法相同，仍在启 动或首次请求时失败。生产环境应列出确定的源。 @RestControllerAdvice public class GlobalExceptionHandler { @ExceptionHandler(BusinessException.class) public Map<String, String> handle(BusinessException e) { return Map.of(\"message\", e.getMessage()); } }"
+      },
+      {
+        "id": "springboot-82",
+        "question": "阅读以上代码，当业务校验抛出 BusinessException 时，HTTP 状态码仍为 200，前端 按成功分支处理。请分析状态码为 200 的原因是（ ）。",
+        "options": [
+          "BusinessException 未继承 RuntimeException，处理器没有被调用",
+          "@ExceptionHandler 方法的响应状态默认为 200，返回的 Map 只写入响应体",
+          "全局异常处理器需要 @Order 指定顺序，当前顺序靠后",
+          "@RestControllerAdvice 只对 @RestController 标注的类生效"
+        ],
+        "answer": 1,
+        "explanation": "异常处理方法沿用默认响应状态 200，方法返回值只经消息转换器写入响应体，状态码与响应体相 互独立。修改方式有两种：在方法上添加 @ResponseStatus(HttpStatus.BAD_REQUEST)，或把返回值改为 ResponseEntity<Map<String, String>> 并通过 status(...) 指定。前后端分离项目中前端一般先判断 状态码，状态码不正确会使错误分支失效。@RestControllerAdvice 对所有控制器生效，与 @Order 无 关。 @Component public class JwtFilter extends OncePerRequestFilter { @Override protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain) throws ServletException, IOException { String token = request.getHeader(\"Authorization\"); if (token == null || !jwtUtil.verify(token)) { response.setStatus(HttpServletResponse.SC_UNAUTHORIZED); return; } chain.doFilter(request, response); } } -- 27 of 35 --"
+      },
+      {
+        "id": "springboot-83",
+        "question": "阅读以上代码，当客户端请求登录接口 /api/auth/login 时，始终返回 401，无法获取 Token。请判断下列修改中能解决该问题的是（ ）。",
+        "options": [
+          "在登录方法上添加 @PreAuthorize(\"permitAll()\")",
+          "把过滤器改为实现 Filter 接口并注册为 @Bean",
+          "重写 shouldNotFilter 对登录、注册路径返回 true，或在安全配置中将该路径设为 permitAll 并 把过滤器挂到受保护路径",
+          "在 doFilterInternal 中捕获异常后继续调用 chain.doFilter"
+        ],
+        "answer": 2,
+        "explanation": "过滤器在进入 DispatcherServlet 之前执行，登录请求此时还没有 Token，被直接判定为未认证 并中断，控制器的注解与方法都不会被执行。跳过校验的路径必须在过滤器内部或安全过滤器链上声明。 @PreAuthorize 属于方法级授权，执行时机在过滤器之后，无法改变过滤结果；更换过滤器接口不影响其 对全部请求生效。 @Component public class SelectionNoticeConsumer { @JmsListener(destination = \"notice.queue\") public void onMessage(NoticeMessage message) { System.out.println(message.getTitle()); } } jmsTemplate.convertAndSend(\"notice.queue\", message.toJson());"
+      },
+      {
+        "id": "springboot-84",
+        "question": "阅读以上代码，发送成功后，监听方法未执行，日志中出现消息转换异常。请判断下列 修改中能使监听方法正常执行的是（ ）。",
+        "options": [
+          "把 @JmsListener 改为 @EventListener",
+          "发送端改为 jmsTemplate.convertAndSend(\"notice.queue\", message)，直接发送对象",
+          "在监听方法参数上添加 @Payload",
+          "把监听方法参数改为 String 并在方法内反序列化，或配置 MappingJackson2MessageConverter"
+        ],
+        "answer": 3,
+        "explanation": "JmsTemplate 默认使用 SimpleMessageConverter，转换 String 时生成 TextMessage。监听容器 拿到的是 TextMessage，而方法参数声明为 NoticeMessage，默认转换器找不到从 TextMessage 到该类 型的转换，抛 MessageConversionException。对接方式有两种：接收端按实际消息体裁声明为 String， 自行反序列化；或者在发送端与接收端统一配置 MappingJackson2MessageConverter，发送对象、接收对 象。直接发送对象而转换器未配置，会在发送阶段就失败。@EventListener 是应用内事件监听，与 JMS 目标地无关。 <a href=\"/courses\">课程列表</a> <form action=\"/courses\" method=\"post\"> <input type=\"text\" name=\"name\"> <button type=\"submit\">保存</button> </form>"
+      },
+      {
+        "id": "springboot-85",
+        "question": "应用配置了 server.servlet.context-path=/selecsys。 阅读以上代码，部署后点击链接与提交表单都返回 404。请判断下列修改中，在以后修改上 下文路径时仍然有效的是（ ）。",
+        "options": [
+          "th:href=\"@{/courses}\" 与 th:action=\"@{/courses}\" -- 28 of 35 --",
+          "href=\"/courses\" 与 action=\"/courses\"",
+          "href=\"@{/courses}\" 与 action=\"@{/courses}\"",
+          "href=\"/selecsys/courses\" 与 action=\"/selecsys/courses\""
+        ],
+        "answer": 0,
+        "explanation": "链接与表单地址写死为 /courses 时不含上下文路径，浏览器请求落到根路径，因此返回 404。 @{...} 由 Thymeleaf 结合当前请求的上下文路径生成最终地址，并支持路径变量与参数拼接，上下文 路径变更后无需再改模板。C 项缺少 th: 前缀，表达式不会被处理，而是原样输出；D 项把前缀写死， 修改上下文路径后立即失效。"
+      },
+      {
+        "id": "springboot-86",
+        "question": "Thymeleaf 允许在页面中定义可复用的模板片段。请判断下列代码中，能定义名为 menu 的片段的是（ ）。",
+        "options": [
+          "<div th:frag=\"menu\"> fragment content </div>",
+          "<div th:template-fragment=\"menu\"> fragment content </div>",
+          "<div th:fragment=\"menu\"> fragment content </div>",
+          "<div th:template=\"menu\"> fragment content </div>"
+        ],
+        "answer": 2,
+        "explanation": "Thymeleaf 3 用 th:fragment 定义片段，属性值即片段名，可附加参数；引用方通过 th:insert、th:replace 或 th:include 指定“模板名 :: 片段名”。th:frag、th:template- fragment、th:template 都不是 Thymeleaf 的属性，模板中不会生成对应片段，引用处解析失败。 三、填空题（第 87 至 101 题）"
+      }
+    ],
+    "chapterNote": "这份题库覆盖 Spring Boot 启动与自动配置、配置文件、MVC 参数绑定、HTTP 状态码、文件上传、CORS、异常处理、日志、Thymeleaf、JPA、MyBatis、测试、安全和事务。错题建议回到题目解析，先判断注解或框架默认行为，再选择代码方案。"
+  },
+  "data-mining": {
+    "title": "数据挖掘与数据分析测验",
+    "questions": [
+      {
+        "id": "data-mining-1",
+        "question": "A discovered KDD pattern is accurate on new data, but humans cannot interpret it. Which KDD criterion does it fail?",
+        "options": [
+          "Valid",
+          "Ultimately Ununderstandable",
+          "Novel",
+          "Non-trivial"
+        ],
+        "answer": 1,
+        "explanation": "本题考查KDD 流程、元数据、BI 工具与可视化设计。正确答案是“Ultimately Ununderstandable”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-2",
+        "question": "Which KDD stage uses normalization, aggregation, and discretization to prepare data for mining?",
+        "options": [
+          "Data Cleaning",
+          "Data Transformation",
+          "Data Selection",
+          "Pattern Evaluation"
+        ],
+        "answer": 1,
+        "explanation": "本题考查KDD 流程、元数据、BI 工具与可视化设计。正确答案是“Data Transformation”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-3",
+        "question": "Which type of metadata records administrative details like 'Last updated' and 'Data source'?",
+        "options": [
+          "Analytical Metadata",
+          "Business Metadata",
+          "Technical Metadata",
+          "Operational Metadata"
+        ],
+        "answer": 2,
+        "explanation": "本题考查KDD 流程、元数据、BI 工具与可视化设计。正确答案是“Technical Metadata”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-4",
+        "question": "Which BI tool uses DAX for advanced calculations and integrates with Azure?",
+        "options": [
+          "Sisense",
+          "Zoho Analytics",
+          "Microsoft Power BI",
+          "Tableau"
+        ],
+        "answer": 2,
+        "explanation": "本题考查KDD 流程、元数据、BI 工具与可视化设计。正确答案是“Microsoft Power BI”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-5",
+        "question": "Leaving empty areas between charts to reduce visual cluster follows which design rule?",
+        "options": [
+          "Consistency",
+          "Alignment",
+          "Contrast",
+          "White Space"
+        ],
+        "answer": 3,
+        "explanation": "本题考查KDD 流程、元数据、BI 工具与可视化设计。正确答案是“White Space”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-6",
+        "question": "The KDD process is strictly linear and does not allow returning to earlier stages.",
+        "options": [
+          "错",
+          "对"
+        ],
+        "answer": 0,
+        "explanation": "本题考查KDD 流程、元数据、BI 工具与可视化设计。正确答案是“错”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-7",
+        "question": "Analytical facts are qualitative attributes, while dimensions are measurable numerical values.",
+        "options": [
+          "错",
+          "对"
+        ],
+        "answer": 0,
+        "explanation": "本题考查KDD 流程、元数据、BI 工具与可视化设计。正确答案是“错”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-8",
+        "type": "text",
+        "question": "In graphic design, white space is also called ______ space.",
+        "answer": "negative",
+        "explanation": "本题考查KDD 流程、元数据、BI 工具与可视化设计。正确答案是“negative”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-9",
+        "type": "text",
+        "question": "In Python, ______ is a statistical visualization library built on top of Matplotlib.",
+        "answer": "seaborn",
+        "explanation": "本题考查KDD 流程、元数据、BI 工具与可视化设计。正确答案是“seaborn”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-10",
+        "question": "An analyst wants to build an interactive, web-based 3D dashboard where users can zoom and hover. They imported a library meant for static plots. Which library should replace matplotlib?",
+        "options": [
+          "Pandas",
+          "NumPy",
+          "Plotly",
+          "SciPy"
+        ],
+        "answer": 2,
+        "explanation": "本题考查Jupyter、Conda、NumPy 基础与向量化。正确答案是“Plotly”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-11",
+        "question": "An engineer needs to perform optimization, integration, and signal processing on NumPy arrays. Which line should be added at the top?",
+        "options": [
+          "import pandas as pd",
+          "import seaborn as sns",
+          "import scipy",
+          "import tensorflow as tf"
+        ],
+        "answer": 2,
+        "explanation": "本题考查Jupyter、Conda、NumPy 基础与向量化。正确答案是“import scipy”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-12",
+        "question": "Which Conda command deletes a virtual environment named ds_env along with all its packages?",
+        "options": [
+          "conda deactivate ds_env",
+          "conda remove --name ds_env --all",
+          "conda env list ds_env",
+          "conda deactivate ds_env"
+        ],
+        "answer": 1,
+        "explanation": "本题考查Jupyter、Conda、NumPy 基础与向量化。正确答案是“conda remove --name ds_env --all”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-13",
+        "question": "In Jupyter Notebook, what happens to variables stored in memory when you restart the kernel?",
+        "options": [
+          "They are saved to a .py file.",
+          "They are cleared from memory.",
+          "They move to a Markdown cell.",
+          "They remain available in all cells."
+        ],
+        "answer": 1,
+        "explanation": "本题考查Jupyter、Conda、NumPy 基础与向量化。正确答案是“They are cleared from memory.”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-14",
+        "question": "Why are NumPy arrays faster and more memory-efficient than Python lists?",
+        "options": [
+          "They only support one-dimensional data.",
+          "They store homogeneous data in contiguous memory.",
+          "They use explicit for loops for calculations.",
+          "They store heterogeneous data in separate objects."
+        ],
+        "answer": 1,
+        "explanation": "本题考查Jupyter、Conda、NumPy 基础与向量化。正确答案是“They store homogeneous data in contiguous memory.”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-15",
+        "question": "Which Pandas data structures are deprecated in modern versions of Pandas?",
+        "options": [
+          "Series and Panel",
+          "DataFrame and ndarray",
+          "Series and DataFrame",
+          "Panel and Panel 4D"
+        ],
+        "answer": 3,
+        "explanation": "本题考查Jupyter、Conda、NumPy 基础与向量化。正确答案是“Panel and Panel 4D”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-16",
+        "question": "An Excel worksheet has 2 title rows before the actual table starts. Which read_excel() parameter ignores them?",
+        "options": [
+          "skiprows=2",
+          "sheet_name=2",
+          "skipfooter=2",
+          "usecols=2"
+        ],
+        "answer": 0,
+        "explanation": "本题考查Jupyter、Conda、NumPy 基础与向量化。正确答案是“skiprows=2”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-17",
+        "question": "In Jupyter Notebook, pressing Ctrl + Enter executes the current cell and inserts a new cell below it.",
+        "options": [
+          "错",
+          "对"
+        ],
+        "answer": 0,
+        "explanation": "本题考查Jupyter、Conda、NumPy 基础与向量化。正确答案是“错”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-18",
+        "question": "The strides attribute of a NumPy array equals size multiplied by itemsize.",
+        "options": [
+          "错",
+          "对"
+        ],
+        "answer": 0,
+        "explanation": "本题考查Jupyter、Conda、NumPy 基础与向量化。正确答案是“错”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-19",
+        "type": "text",
+        "question": "Jupyter Notebook automatically saves notebooks in the ______ file format.",
+        "answer": "ipynb",
+        "explanation": "本题考查Jupyter、Conda、NumPy 基础与向量化。正确答案是“ipynb”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-20",
+        "type": "text",
+        "question": "Performing mathematical operations on an entire NumPy array at once without explicit loops is called ______.",
+        "answer": "vectorization",
+        "explanation": "本题考查Jupyter、Conda、NumPy 基础与向量化。正确答案是“vectorization”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-21",
+        "question": "A developer creates a 2D NumPy array using the int32 type (4 bytes per element) of shape 2×4 and inspects arr.ndim, arr.shape and arr.nbytes. What will be the output?",
+        "options": [
+          "(8,), 32",
+          "(2, 4), 32",
+          "(2, 4), 64",
+          "(4, 2), 32"
+        ],
+        "answer": 1,
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“(2, 4), 32”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-22",
+        "question": "A students.csv has 6 rows and 5 columns (studentid, name, age, department, marks). The code selects df.iloc[:, 1:3] and prints subset.shape and list(subset.columns). What will be the output?",
+        "options": [
+          "(6, 3) ['Name', 'Age']",
+          "(6, 3) ['StudentID', 'Name', 'Age']",
+          "(6, 2) ['Name', 'Age', 'Department']",
+          "(6, 2) ['Name', 'Age']"
+        ],
+        "answer": 3,
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“(6, 2) ['Name', 'Age']”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-23",
+        "question": "In the connection string sqlite:///college.db, what does /// indicate?",
+        "options": [
+          "The database uses Object-Relational Mapping.",
+          "The database is stored as a local file.",
+          "The database is read-only.",
+          "The database is hosted on a remote cloud server."
+        ],
+        "answer": 1,
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“The database is stored as a local file.”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-24",
+        "question": "What happens when create_engine(\"sqlite:///college.db\") runs if college.db does not exist yet?",
+        "options": [
+          "The program skips the connection step.",
+          "SQLAlchemy raises a FileNotFoundError.",
+          "SQLite automatically creates the database file.",
+          "Pandas creates a temporary CSV file instead."
+        ],
+        "answer": 2,
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“SQLite automatically creates the database file.”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-25",
+        "question": "Which SQLAlchemy approach is recommended for enterprise software development and object-oriented applications?",
+        "options": [
+          "Raw CSV Pipeline",
+          "Direct SQL Strings",
+          "Object-Relational Mapping (ORM)",
+          "SQLAlchemy Core"
+        ],
+        "answer": 2,
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“Object-Relational Mapping (ORM)”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-26",
+        "question": "What is the default value of the if_exists parameter in DataFrame.to_sql()?",
+        "options": [
+          "'fail'",
+          "'append'",
+          "'ignore'",
+          "'replace'"
+        ],
+        "answer": 0,
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“'fail'”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-27",
+        "question": "What does connection.execute(text(\"SELECT * FROM books\")).fetchall() return in SQLAlchemy?",
+        "options": [
+          "An iterable object of rows",
+          "A JSON dictionary",
+          "A Pandas DataFrame",
+          "A boolean value"
+        ],
+        "answer": 0,
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“An iterable object of rows”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-28",
+        "question": "In SQLAlchemy ORM, a Python class represents a single database record, while an object represents a database table.",
+        "options": [
+          "错",
+          "对"
+        ],
+        "answer": 0,
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“错”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-29",
+        "question": "By default, DataFrame.to_sql() sets index=True, which stores the DataFrame index as a column in the database table.",
+        "options": [
+          "错",
+          "对"
+        ],
+        "answer": 1,
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“对”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-30",
+        "type": "text",
+        "question": "In SQLAlchemy ORM, the ______ attribute inside a mapped class specifies the corresponding database table name.",
+        "answer": "__tablename__",
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“__tablename__”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-31",
+        "type": "text",
+        "question": "To execute a raw SQL string in SQLAlchemy, the query must be wrapped inside the ______() function.",
+        "answer": "text",
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“text”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-32",
+        "question": "A developer runs a script twice to migrate data into students.db. The first run succeeds, but the second run fails with the error \"table already exists\", even though only one to_sql call is used. Why?",
+        "options": [
+          "conn.close() closes the database; add engine.connect().",
+          "index=False is invalid; change it to index=True.",
+          "if_exists defaults to 'replace'; add if_exists='fail'.",
+          "if_exists defaults to 'fail'; add if_exists='append'."
+        ],
+        "answer": 3,
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“if_exists defaults to 'fail'; add if_exists='append'.”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-33",
+        "question": "The movies table initially has 5 rows with movieid 101—105. The code inserts a row with movieid 101, then deletes movieid = 101, then selects all rows and prints len(result.fetchall()). What will be the output?",
+        "options": [
+          "6",
+          "Error raised (movieid 101 violates the primary key constraint)",
+          "4",
+          "5"
+        ],
+        "answer": 1,
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“Error raised (movieid 101 violates the primary key constraint)”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-34",
+        "question": "Which sequence of activities correctly builds an Analytical Base Table (ABT)?",
+        "options": [
+          "Data Mining → Model Evaluation → Data Integration → ABT Creation",
+          "Data Transformation → Dashboard Development → Data Cleaning → ABT Creation",
+          "Data Visualization → Data Integration → Data Cleaning → ABT Creation",
+          "Data Cleaning → Data Integration → Data Transformation → ABT Creation"
+        ],
+        "answer": 3,
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“Data Cleaning → Data Integration → Data Transformation → ABT Creation”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-35",
+        "question": "Which parameter of drop_duplicates() controls whether to keep the 'first', 'last', or no duplicate record?",
+        "options": [
+          "inplace",
+          "subset",
+          "keep",
+          "how"
+        ],
+        "answer": 2,
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“keep”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-36",
+        "question": "What does df.dropna(axis='index', how='all') remove from a DataFrame?",
+        "options": [
+          "Rows where all values are missing",
+          "Rows that have at least one missing value",
+          "Columns that have at least one missing value",
+          "Columns where all values are missing"
+        ],
+        "answer": 0,
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“Rows where all values are missing”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-37",
+        "question": "Which how option in pd.merge() returns all records from both datasets, including unmatched records?",
+        "options": [
+          "right",
+          "left",
+          "outer",
+          "inner"
+        ],
+        "answer": 2,
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“outer”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-38",
+        "question": "In pd.melt(), which parameter specifies the column(s) that remain unchanged as identifiers?",
+        "options": [
+          "value_vars",
+          "value_name",
+          "id_vars",
+          "var_name"
+        ],
+        "answer": 2,
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“id_vars”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-39",
+        "question": "Calling df.fillna(0) modifies the original DataFrame by replacing missing values with zeros.",
+        "options": [
+          "错",
+          "对"
+        ],
+        "answer": 0,
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“错”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-40",
+        "question": "By default, DataFrame.join() performs a left join using the DataFrame row indexes.",
+        "options": [
+          "错",
+          "对"
+        ],
+        "answer": 1,
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“对”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-41",
+        "type": "text",
+        "question": "In pd.concat(), setting ______=True creates a new sequential index after combining DataFrames.",
+        "answer": "ignore_index",
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“ignore_index”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-42",
+        "type": "text",
+        "question": "In a pivoted table created by pivot(), the value ______ indicates that no transaction exists for a specific row and column combination.",
+        "answer": "NaN",
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“NaN”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-43",
+        "question": "A bank analyst wants the total deposit amount for each branch but runs pivot_table without specifying aggfunc, with three duplicate (Branch, TransactionType) pairs. What will be printed?",
+        "options": [
+          "2500.0",
+          "ValueError: Index contains duplicate entries",
+          "2150.0",
+          "4300.0"
+        ],
+        "answer": 1,
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“ValueError: Index contains duplicate entries”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-44",
+        "question": "An analyst unpivots a monthly branch dataset using pd.melt() with id_vars=\"Branch\", value_vars=[\"January\",\"February\",\"March\"]. What is the output of melt_df.shape and list(melt_df.columns)?",
+        "options": [
+          "(3, 3) ['Branch', 'Month', 'Amount']",
+          "(9, 3) ['Branch', 'Month', 'Amount']",
+          "(9, 4) ['Branch', 'January', 'February', 'March']",
+          "(3, 9) ['Branch', 'Month', 'Amount']"
+        ],
+        "answer": 1,
+        "explanation": "本题考查Pandas、SQLite、SQLAlchemy 与数据整形。正确答案是“(9, 3) ['Branch', 'Month', 'Amount']”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-45",
+        "question": "A data entry operator accidentally skips the Occupation field for a few random customers. Which type of missing data is this?",
+        "options": [
+          "MCAR",
+          "MAR",
+          "Univariate",
+          "MNAR"
+        ],
+        "answer": 0,
+        "explanation": "本题考查缺失值、异常值和数据清洗。正确答案是“MCAR”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-46",
+        "question": "Why is Quantile Imputation (such as using Q1) sometimes preferred over Mean Imputation?",
+        "options": [
+          "It works on categorical text columns.",
+          "It deletes all outlier rows automatically.",
+          "It is faster to compute than the mean.",
+          "It reduces the influence of extreme outliers in skewed data."
+        ],
+        "answer": 3,
+        "explanation": "本题考查缺失值、异常值和数据清洗。正确答案是“It reduces the influence of extreme outliers in skewed data.”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-47",
+        "question": "What is a key limitation of Popular Category Mode Selection when one category is overwhelmingly dominant?",
+        "options": [
+          "It may overrepresent the dominant category and alter the data distribution.",
+          "It cannot preserve existing categories.",
+          "It converts categorical data into numerical values.",
+          "It requires training a machine learning model."
+        ],
+        "answer": 0,
+        "explanation": "本题考查缺失值、异常值和数据清洗。正确答案是“It may overrepresent the dominant category and alter the data distribution.”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-48",
+        "question": "In a Box Plot, what does the horizontal line inside the rectangular box represent?",
+        "options": [
+          "The First Quartile (Q1)",
+          "The Median (Q2)",
+          "The Mean",
+          "The Third Quartile (Q3)"
+        ],
+        "answer": 1,
+        "explanation": "本题考查缺失值、异常值和数据清洗。正确答案是“The Median (Q2)”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-49",
+        "question": "How does Quantile-Based Outlier Detection differ from the IQR method?",
+        "options": [
+          "It can only be performed visually using Matplotlib.",
+          "It only detects multivariate outliers across multiple columns.",
+          "It uses the arithmetic mean instead of quartiles.",
+          "It compares values directly against selected percentiles (like 5th and 95th) instead of using 1.5 × IQR limits."
+        ],
+        "answer": 3,
+        "explanation": "本题考查缺失值、异常值和数据清洗。正确答案是“It compares values directly against selected percentiles (like 5th and 95th) instead of using 1.5 × IQR limits.”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-50",
+        "question": "Statistical outliers should always be removed automatically before performing any data analysis.",
+        "options": [
+          "错",
+          "对"
+        ],
+        "answer": 0,
+        "explanation": "本题考查缺失值、异常值和数据清洗。正确答案是“错”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-51",
+        "question": "Mode imputation is only suitable for categorical variables and cannot be used for discrete numerical variables.",
+        "options": [
+          "错",
+          "对"
+        ],
+        "answer": 0,
+        "explanation": "本题考查缺失值、异常值和数据清洗。正确答案是“错”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-52",
+        "type": "text",
+        "question": "Examining a single variable individually to understand its distribution and behaviour is known as ______ analysis.",
+        "answer": "univariate",
+        "explanation": "本题考查缺失值、异常值和数据清洗。正确答案是“univariate”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-53",
+        "type": "text",
+        "question": "In Pandas, the ______() function returns True for valid (available) values and False for missing values.",
+        "answer": "notnull",
+        "explanation": "本题考查缺失值、异常值和数据清洗。正确答案是“notnull”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-54",
+        "question": "A student fills missing CreditScore values with df[\"CreditScore\"].fillna(df[\"CreditScore\"].mode()), but the missing value in row 2 is not replaced. Why does this fail, and which replacement fixes it?",
+        "options": [
+          "mode() only works on strings; replace with fillna(df[\"CreditScore\"].mean()).",
+          "mode() returns a Series; replace with df[\"CreditScore\"].fillna(df[\"CreditScore\"].mode()[0]).",
+          "None is not recognized as missing; replace None with 0.",
+          "fillna() requires axis=1; replace with fillna(df[\"CreditScore\"].mode(), axis=1)."
+        ],
+        "answer": 1,
+        "explanation": "本题考查缺失值、异常值和数据清洗。正确答案是“mode() returns a Series; replace with df[\"CreditScore\"].fillna(df[\"CreditScore\"].mode()[0]).”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-55",
+        "question": "IQR 检测中 Q1 = 5000.0、Q3 = 15000.0，IQR = 10000，lower_limit = -10000，upper_limit = 30000，series = [1000, 50000, 5000, 8000, 15000]。What will be the output?",
+        "options": [
+          "[1000]",
+          "[50000]",
+          "[]",
+          "[1000, 15000]"
+        ],
+        "answer": 1,
+        "explanation": "本题考查缺失值、异常值和数据清洗。正确答案是“[50000]”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-56",
+        "question": "Which activity belongs to Inferential Statistics rather than Exploratory Data Analysis (EDA)?",
+        "options": [
+          "Calculating summary statistics",
+          "Testing hypotheses about a population",
+          "Creating data visualizations",
+          "Detecting missing values"
+        ],
+        "answer": 1,
+        "explanation": "本题考查EDA、描述统计、假设检验与统计推断。正确答案是“Testing hypotheses about a population”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-57",
+        "question": "Why is Standard Deviation generally preferred over Variance for interpreting data spread?",
+        "options": [
+          "It is unaffected by extreme outliers.",
+          "It is expressed in the same unit as the original data.",
+          "It is always larger than the variance.",
+          "It can be used on categorical variables."
+        ],
+        "answer": 1,
+        "explanation": "本题考查EDA、描述统计、假设检验与统计推断。正确答案是“It is expressed in the same unit as the original data.”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-58",
+        "question": "In a negatively skewed distribution, which relationship holds true?",
+        "options": [
+          "Median > Mean > Mode",
+          "Mean > Median > Mode",
+          "Mean < Median < Mode",
+          "Mean = Median = Mode"
+        ],
+        "answer": 2,
+        "explanation": "本题考查EDA、描述统计、假设检验与统计推断。正确答案是“Mean < Median < Mode”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-59",
+        "question": "How does lowering the Alpha Level (α) from 0.05 to 0.01 affect a hypothesis test?",
+        "options": [
+          "It allows a 5% chance of making an incorrect decision.",
+          "It requires stronger statistical evidence to reject the Null Hypothesis.",
+          "It increases the P-value automatically.",
+          "It makes it easier to reject the Null Hypothesis."
+        ],
+        "answer": 1,
+        "explanation": "本题考查EDA、描述统计、假设检验与统计推断。正确答案是“It requires stronger statistical evidence to reject the Null Hypothesis.”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-60",
+        "question": "What does a statistically significant result indicate?",
+        "options": [
+          "The Null Hypothesis must be accepted.",
+          "The observed difference is guaranteed to be very large.",
+          "The dataset has no outliers.",
+          "The observed difference is unlikely to have occurred by random chance alone."
+        ],
+        "answer": 3,
+        "explanation": "本题考查EDA、描述统计、假设检验与统计推断。正确答案是“The observed difference is unlikely to have occurred by random chance alone.”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-61",
+        "question": "A small variance indicates that observations are widely spread out from the mean.",
+        "options": [
+          "错",
+          "对"
+        ],
+        "answer": 0,
+        "explanation": "本题考查EDA、描述统计、假设检验与统计推断。正确答案是“错”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-62",
+        "question": "If the P-value is greater than the Alpha Level (α), we do not reject the Null Hypothesis (H₀).",
+        "options": [
+          "错",
+          "对"
+        ],
+        "answer": 1,
+        "explanation": "本题考查EDA、描述统计、假设检验与统计推断。正确答案是“对”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-63",
+        "type": "text",
+        "question": "The Normal Distribution is also commonly called the ______ Curve.",
+        "answer": "bell",
+        "explanation": "本题考查EDA、描述统计、假设检验与统计推断。正确答案是“bell”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-64",
+        "type": "text",
+        "question": "In Pandas, the ______() function creates a contingency table before running a Chi-Square Independence Test.",
+        "answer": "crosstab",
+        "explanation": "本题考查EDA、描述统计、假设检验与统计推断。正确答案是“crosstab”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-65",
+        "question": "A chi-square test script fails with \"ValueError: too many values to unpack\" at chi2, p_value = chi2_contingency(table). Why does this error occur, and how should the line be fixed?",
+        "options": [
+          "pd.crosstab() cannot be passed to chi2_contingency(); pass df directly instead.",
+          "chi2_contingency() only returns p_value; remove chi2.",
+          "chi2_contingency() requires alpha=0.05 as a second argument.",
+          "chi2_contingency() returns 4 values; replace with chi2, p_value, dof, expected = chi2_contingency(table)."
+        ],
+        "answer": 3,
+        "explanation": "本题考查EDA、描述统计、假设检验与统计推断。正确答案是“chi2_contingency() returns 4 values; replace with chi2, p_value, dof, expected = chi2_contingency(table).”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-66",
+        "question": "An independent sample t-test compares FinalExamScore of 3 male (72, 70, 78) and 3 female (88, 90, 92) students with α = 0.05. Output: t-statistic = -8.708, p-value = 0.003. What is the correct conclusion?",
+        "options": [
+          "The male average is lower than the female average, and we do not reject H0.",
+          "The test is invalid because Gender is a categorical column.",
+          "The male average is higher than the female average, and we reject H0.",
+          "The male average is lower than the female average, and we reject H0."
+        ],
+        "answer": 3,
+        "explanation": "本题考查EDA、描述统计、假设检验与统计推断。正确答案是“The male average is lower than the female average, and we reject H0.”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-67",
+        "question": "What is a key property of ordinal variables that separates them from continuous numerical variables?",
+        "options": [
+          "They cannot be mapped to numerical codes.",
+          "They cannot be arranged from lowest to highest.",
+          "The difference between consecutive categories is not necessarily equal.",
+          "They only contain two possible outcomes."
+        ],
+        "answer": 2,
+        "explanation": "本题考查变量类型、分箱、相关性和数据可视化。正确答案是“The difference between consecutive categories is not necessarily equal.”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-68",
+        "question": "Why do adjacent bars touch each other in a histogram?",
+        "options": [
+          "Because the area under the bars must equal 1.",
+          "Because histograms cannot display more than five bins.",
+          "Because the bars represent unordered categories.",
+          "Because the intervals on the horizontal axis are continuous."
+        ],
+        "answer": 3,
+        "explanation": "本题考查变量类型、分箱、相关性和数据可视化。正确答案是“Because the intervals on the horizontal axis are continuous.”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-69",
+        "question": "What is the total area under a complete Density Curve (KDE Curve)?",
+        "options": [
+          "Equal to the number of bins",
+          "100",
+          "0",
+          "1"
+        ],
+        "answer": 3,
+        "explanation": "本题考查变量类型、分箱、相关性和数据可视化。正确答案是“1”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-70",
+        "question": "Which variable type is also known as a nominal variable?",
+        "options": [
+          "Binary numerical variable",
+          "Ordered categorical variable",
+          "Unordered categorical variable",
+          "Continuous numerical variable"
+        ],
+        "answer": 2,
+        "explanation": "本题考查变量类型、分箱、相关性和数据可视化。正确答案是“Unordered categorical variable”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-71",
+        "question": "Why do analysts often use a density curve instead of relying only on a histogram?",
+        "options": [
+          "A density curve works only on unordered categorical variables.",
+          "A density curve shows exact frequency counts for each bin.",
+          "A density curve automatically converts numbers into categories.",
+          "A density curve is not affected by the choice of bin size."
+        ],
+        "answer": 3,
+        "explanation": "本题考查变量类型、分箱、相关性和数据可视化。正确答案是“A density curve is not affected by the choice of bin size.”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-72",
+        "question": "After ordinal mapping, the difference between 'Bachelor' (3) and 'Master' (4) is guaranteed to equal the difference between 'High School' (2) and 'Bachelor' (3).",
+        "options": [
+          "错",
+          "对"
+        ],
+        "answer": 0,
+        "explanation": "本题考查变量类型、分箱、相关性和数据可视化。正确答案是“错”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-73",
+        "question": "The cut() function converts a continuous numerical variable into an ordered categorical variable.",
+        "options": [
+          "错",
+          "对"
+        ],
+        "answer": 1,
+        "explanation": "本题考查变量类型、分箱、相关性和数据可视化。正确答案是“对”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-74",
+        "type": "text",
+        "question": "Grouping continuous numerical values into meaningful intervals is known as discretization or ______.",
+        "answer": "binning",
+        "explanation": "本题考查变量类型、分箱、相关性和数据可视化。正确答案是“binning”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-75",
+        "type": "text",
+        "question": "In Seaborn, the ______() function is used to plot a smooth density curve.",
+        "answer": "kdeplot",
+        "explanation": "本题考查变量类型、分箱、相关性和数据可视化。正确答案是“kdeplot”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-76",
+        "question": "MonthlyIncome ([18500, 24700, 45600, 61200]) is binned with bins = [0, 20000, 40000, 100000] and labels = [\"Low\", \"Medium\", \"High\", \"Very High\"], which raises a ValueError. Why, and how should it be fixed?",
+        "options": [
+          "bins creates 3 intervals, so labels must have 3 items (remove \"Very High\").",
+          "MonthlyIncome must be sorted before calling pd.cut().",
+          "bins must be a dictionary instead of a list.",
+          "pd.cut() does not accept a labels parameter."
+        ],
+        "answer": 0,
+        "explanation": "本题考查变量类型、分箱、相关性和数据可视化。正确答案是“bins creates 3 intervals, so labels must have 3 items (remove \"Very High\").”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-77",
+        "question": "An HR analyst calculates the percentage distribution of a binary Attrition column with 8 rows (2 \"Yes\"、6 \"No\") using value_counts(normalize=True) * 100. What will be the output?",
+        "options": [
+          "25.0 75.0",
+          "0.25 0.75",
+          "2 6",
+          "75.0 25.0"
+        ],
+        "answer": 0,
+        "explanation": "本题考查变量类型、分箱、相关性和数据可视化。正确答案是“25.0 75.0”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-78",
+        "question": "According to Pearson Correlation guidelines, what does a correlation coefficient of r = -0.82 indicate?",
+        "options": [
+          "Moderate Negative Relationship",
+          "Weak Negative Relationship",
+          "Perfect Negative Relationship",
+          "Strong Negative Relationship"
+        ],
+        "answer": 3,
+        "explanation": "本题考查变量类型、分箱、相关性和数据可视化。正确答案是“Strong Negative Relationship”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-79",
+        "question": "Why are all diagonal values in a correlation matrix always equal to 1.0?",
+        "options": [
+          "All variables in a DataFrame are positively related.",
+          "Every variable has a perfect correlation with itself.",
+          "The diagonal represents the total number of rows.",
+          "Pandas rounds all values on the diagonal up to 1."
+        ],
+        "answer": 1,
+        "explanation": "本题考查变量类型、分箱、相关性和数据可视化。正确答案是“Every variable has a perfect correlation with itself.”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-80",
+        "question": "Why is a box plot more informative than a bar chart when comparing salaries across departments?",
+        "options": [
+          "A box plot automatically removes all extreme salary values.",
+          "A box plot calculates the exact Pearson correlation between departments.",
+          "A bar chart cannot display categorical variables on the X-axis.",
+          "A box plot displays the centre, spread, variability, and outliers instead of just one summary value."
+        ],
+        "answer": 3,
+        "explanation": "本题考查变量类型、分箱、相关性和数据可视化。正确答案是“A box plot displays the centre, spread, variability, and outliers instead of just one summary value.”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-81",
+        "question": "In a Matplotlib bubble chart created with plt.scatter(), which two parameters represent additional variables using bubble size and colour?",
+        "options": [
+          "x and c",
+          "x and y",
+          "s and c",
+          "bins and alpha"
+        ],
+        "answer": 2,
+        "explanation": "本题考查变量类型、分箱、相关性和数据可视化。正确答案是“s and c”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-82",
+        "question": "In a Seaborn Pair Grid, what is displayed along the diagonal of the grid?",
+        "options": [
+          "The correlation coefficient of each pair",
+          "A grouped bar chart of categorical variables",
+          "The distribution of each individual numerical variable",
+          "A bubble chart of all variables combined"
+        ],
+        "answer": 2,
+        "explanation": "本题考查变量类型、分箱、相关性和数据可视化。正确答案是“The distribution of each individual numerical variable”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-83",
+        "question": "Every correlation between two variables represents a direct cause-and-effect relationship.",
+        "options": [
+          "错",
+          "对"
+        ],
+        "answer": 0,
+        "explanation": "本题考查变量类型、分箱、相关性和数据可视化。正确答案是“错”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-84",
+        "question": "A correlation matrix is always square and symmetrical.",
+        "options": [
+          "错",
+          "对"
+        ],
+        "answer": 1,
+        "explanation": "本题考查变量类型、分箱、相关性和数据可视化。正确答案是“对”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-85",
+        "type": "text",
+        "question": "A cross-tabulation is also known as a ______ table.",
+        "answer": "contingency",
+        "explanation": "本题考查变量类型、分箱、相关性和数据可视化。正确答案是“contingency”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-86",
+        "type": "text",
+        "question": "Dividing a dataset into meaningful groups based on one or more categorical variables is called data ______.",
+        "answer": "segmentation",
+        "explanation": "本题考查变量类型、分箱、相关性和数据可视化。正确答案是“segmentation”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-87",
+        "question": "A bubble chart where colour represents Department fails at c=df[\"Department\"]. Why does this fail, and how should the error line be fixed?",
+        "options": [
+          "colors must be a list instead of a dictionary.",
+          "plt.scatter() does not accept x and y keyword arguments.",
+          "Department names are not valid colour names; replace with c=df[\"Department\"].map(colors).",
+          "The s parameter cannot be multiplied by 12; change it to s=df[\"Age\"]."
+        ],
+        "answer": 2,
+        "explanation": "本题考查变量类型、分箱、相关性和数据可视化。正确答案是“Department names are not valid colour names; replace with c=df[\"Department\"].map(colors).”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      },
+      {
+        "id": "data-mining-88",
+        "question": "A script that draws two bar charts side by side with fig, ax = plt.subplots(1, 2) but raises an IndexError at ax=ax[2]. Why does this happen, and how should it be fixed?",
+        "options": [
+          "plt.subplots(1, 2) creates 2 axes indexed 0 and 1; change ax=ax[2] to ax=ax[1].",
+          "plt.subplots(1, 2) only creates 1 axis; remove ax=ax[2].",
+          "plt.tight_layout() must be called before plotting.",
+          "kind=\"bar\" is invalid for subplots; change it to kind=\"hist\"."
+        ],
+        "answer": 0,
+        "explanation": "本题考查变量类型、分箱、相关性和数据可视化。正确答案是“plt.subplots(1, 2) creates 2 axes indexed 0 and 1; change ax=ax[2] to ax=ax[1].”。先记住概念定义，再结合题干中的函数、参数或统计条件判断。"
+      }
+    ],
+    "chapterNote": "复习顺序建议从 KDD 和数据准备开始，再掌握 NumPy、Pandas、SQLAlchemy，最后复习缺失值、异常值、统计检验、变量类型、相关性和可视化。填空题要优先记住函数名和参数名。"
+  }
+}

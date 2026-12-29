@@ -1,0 +1,411 @@
+{
+  "ch2": [
+    {
+      "id": "ch2-1",
+      "heading": "2.1 聚合与分组",
+      "prompt": "常用聚合函数如下。 | 函数 | 作用 | 注意 | | --- | --- | --- | | COUNT() | 统计记录行数 | 包含列值为 NULL 的行 | | COUNT(列名) | 统计列的非空值 | NULL 不参与统计 | | SUM(列名) | 求和 | 数值列 | | AVG(列名) | 平均值 | 忽略 NULL | | MAX、MIN | 最大值、最小值 | 忽略 NULL |",
+      "answer": "SELECT deptno, COUNT(*) AS emp_count, AVG(sal) AS avg_sal\r\nFROM emp\r\nGROUP BY deptno\r\nHAVING COUNT(*) >= 2\r\nORDER BY avg_sal DESC;",
+      "explanation": "WHERE 在分组前过滤明细行，HAVING 在分组后过滤统计结果。题目出现“每个部门平均工资大于某值”时，应把平均工资条件写进 HAVING。"
+    },
+    {
+      "id": "ch2-2",
+      "heading": "2.2 例题 2-27：查询工资不低于 3000 的员工",
+      "prompt": "题目 查询工资大于等于 3000 的员工编号、姓名、工资、部门编号和部门地址，并按部门编号排序。",
+      "answer": "SELECT e.empno, e.ename, e.sal, e.deptno, d.loc\r\nFROM emp e\r\nINNER JOIN dept d ON e.deptno = d.deptno\r\nWHERE e.sal >= 3000\r\nORDER BY e.deptno;",
+      "explanation": "解析 emp 保存员工信息，dept 保存部门信息，两表通过 deptno 连接。工资是明细筛选条件，写在 WHERE。排序字段使用 e.deptno 可以避免同名列歧义。"
+    },
+    {
+      "id": "ch2-3",
+      "heading": "2.3 例题 2-30：左外连接保留没有员工的部门",
+      "prompt": "题目 显示 10 和 40 部门以及员工的相关信息，包含没有员工的部门。",
+      "answer": "SELECT d.loc, d.deptno AS dept_no, e.deptno AS emp_dept_no,\r\n       e.ename, e.empno\r\nFROM dept d\r\nLEFT OUTER JOIN emp e ON d.deptno = e.deptno\r\nWHERE d.deptno IN (10, 40);",
+      "explanation": "解析 左表是 dept，因此即使右表 emp 没有匹配员工，部门记录也会保留，员工列显示 NULL。如果把 dept 和 emp 的位置交换，结果的保留侧也会改变。"
+    },
+    {
+      "id": "ch2-4",
+      "heading": "2.4 例题 2-31：右外连接",
+      "prompt": "题目 用右外连接实现同类查询。",
+      "answer": "SELECT e.empno, e.ename, e.deptno AS emp_dept_no,\r\n       d.deptno AS dept_no, d.loc\r\nFROM emp e\r\nRIGHT OUTER JOIN dept d ON e.deptno = d.deptno\r\nWHERE d.deptno IN (10, 40);",
+      "explanation": "解析 右外连接保留右表 dept 的全部记录。考试时先看“哪张表必须全部保留”，再决定使用 LEFT JOIN 还是 RIGHT JOIN。"
+    },
+    {
+      "id": "ch2-5",
+      "heading": "2.5 例题 2-43：利用子查询批量插入",
+      "prompt": "题目 先清空 deptc，再把 dept 表中部门编号为 10、20、40 的记录插入 deptc。",
+      "answer": "TRUNCATE TABLE dept_c;\r\nINSERT INTO dept_c\r\nSELECT *\r\nFROM dept\r\nWHERE deptno IN (10, 20, 40);",
+      "explanation": "解析 INSERT INTO ... SELECT 要求查询结果的列数、顺序和数据类型与目标表匹配。TRUNCATE 用来快速清空整表，执行前要确认目标表。"
+    },
+    {
+      "id": "ch2-6",
+      "heading": "2.6 例题 2-45：用子查询更新",
+      "prompt": "题目 根据 dept 表更新 deptc 中部门 40 的部门名称。",
+      "answer": "UPDATE dept_c\r\nSET dname = (\r\n  SELECT dname FROM dept WHERE deptno = 40\r\n)\r\nWHERE deptno = 40;",
+      "explanation": "解析 外层 WHERE 限定要更新的行，子查询只负责取得新值。子查询必须返回单个值，否则会出现“子查询返回多行”的错误。"
+    },
+    {
+      "id": "ch2-7",
+      "heading": "2.7 例题 2-48：根据子查询删除",
+      "prompt": "题目 复制 emp 得到 empc，删除其中工作在 RESEARCH 部门的员工。",
+      "answer": "CREATE TABLE emp_c AS SELECT * FROM emp;\r\nDELETE FROM emp_c\r\nWHERE deptno = (\r\n  SELECT deptno FROM dept WHERE dname = 'RESEARCH'\r\n);",
+      "explanation": "解析 先通过部门名称查出部门编号，再按编号删除员工。DELETE 删除的是整行，不是行中的某个字段。省略 WHERE 会删除整张表的数据行。"
+    },
+    {
+      "id": "ch2-8",
+      "heading": "2.8 视图练习：按专业和课程统计成绩",
+      "prompt": "题目 有 xs(学号、姓名、性别、专业、出生日期、总学分) 和 cj(学号、课程号、成绩)，创建视图 aa，显示每个专业每门课程的最高分、最低分和平均分。",
+      "answer": "CREATE VIEW aa AS\r\nSELECT xs.major, cj.course_no,\r\n       MAX(cj.score) AS max_score,\r\n       MIN(cj.score) AS min_score,\r\n       AVG(cj.score) AS avg_score\r\nFROM xs\r\nJOIN cj ON xs.student_id = cj.student_id\r\nGROUP BY xs.major, cj.course_no;",
+      "explanation": "解析 视图保存查询定义，不直接保存一份独立的数据副本。聚合字段必须和 GROUP BY 的分组字段相配合。视图查询的子句中一般不要放无意义的 ORDER BY。"
+    },
+    {
+      "id": "ch2-9",
+      "heading": "2.9 综合练习 1：创建分类表和商品表",
+      "prompt": "2.9 综合练习 1：创建分类表和商品表",
+      "answer": "CREATE TABLE category (\r\n  cat_id INT PRIMARY KEY,\r\n  cat_name VARCHAR(20) NOT NULL,\r\n  desc_txt VARCHAR(50) DEFAULT NULL\r\n);\r\n\r\nCREATE TABLE product (\r\n  prod_id INT PRIMARY KEY,\r\n  prod_name VARCHAR(50) NOT NULL,\r\n  price DECIMAL(10,2) DEFAULT 0.00,\r\n  stock INT DEFAULT 0,\r\n  create_time DATE DEFAULT NULL,\r\n  cat_id INT,\r\n  CONSTRAINT fk_product_category\r\n    FOREIGN KEY (cat_id) REFERENCES category(cat_id)\r\n);",
+      "explanation": "解析 先建被引用的父表 category，再建子表 product。外键列和被引用的主键必须具有兼容的数据类型。主键保证唯一，NOT NULL 保证分类名称必须填写。"
+    },
+    {
+      "id": "ch2-10",
+      "heading": "2.10 综合练习 2：分类价格统计",
+      "prompt": "2.10 综合练习 2：分类价格统计",
+      "answer": "SELECT c.cat_id, c.cat_name,\r\n       MIN(p.price) AS min_price,\r\n       MAX(p.price) AS max_price\r\nFROM category c\r\nLEFT JOIN product p ON c.cat_id = p.cat_id\r\nWHERE c.cat_id <= 3\r\nGROUP BY c.cat_id, c.cat_name\r\nHAVING MIN(p.price) > 100;",
+      "explanation": "解析 先用 WHERE 筛选分类编号，再连接商品，分组后用 HAVING 筛选最低价。使用 LEFT JOIN 可以让没有商品的分类保留在中间结果中。"
+    },
+    {
+      "id": "ch2-11",
+      "heading": "2.11 综合练习 3：创建平均价格视图",
+      "prompt": "2.11 综合练习 3：创建平均价格视图",
+      "answer": "CREATE VIEW v_cat_avg AS\r\nSELECT c.cat_id, c.cat_name, AVG(p.price) AS avg_price\r\nFROM category c\r\nLEFT JOIN product p ON c.cat_id = p.cat_id\r\nGROUP BY c.cat_id, c.cat_name;",
+      "explanation": "解析 视图的列名来自 SELECT 列表。后续可以直接 SELECT FROM vcatavg，不必重复写连接和分组语句。"
+    }
+  ],
+  "ch3": [
+    {
+      "id": "ch3-1",
+      "heading": "3.1 例题 3-27：按部门编号返回部门名称",
+      "prompt": "3.1 例题 3-27：按部门编号返回部门名称",
+      "answer": "DELIMITER @@\r\nCREATE FUNCTION name_fn(dno DECIMAL(2))\r\nRETURNS VARCHAR(14)\r\nBEGIN\r\n  RETURN (\r\n    SELECT dname FROM dept WHERE deptno = dno\r\n  );\r\nEND @@\r\nDELIMITER ;\r\n\r\nSELECT name_fn(10);",
+      "explanation": "解析 函数必须声明 RETURNS，并使用 RETURN 返回值。MySQL 中使用 DELIMITER 暂时改变客户端识别语句结束符，结束后要恢复为 ;。删除函数使用 DROP FUNCTION namefn;，函数名后不要写括号。"
+    },
+    {
+      "id": "ch3-2",
+      "heading": "3.2 例题 3-29：求两个数的和",
+      "prompt": "3.2 例题 3-29：求两个数的和",
+      "answer": "DELIMITER @@\r\nCREATE FUNCTION sum_fn(a DECIMAL(5,2), b DECIMAL(5,2))\r\nRETURNS DECIMAL(5,2)\r\nBEGIN\r\n  DECLARE x, y DECIMAL(5,2);\r\n  SET x = a, y = b;\r\n  RETURN x + y;\r\nEND @@\r\nDELIMITER ;",
+      "explanation": "解析 局部变量使用 DECLARE，声明必须位于程序块前部。SET 给变量赋值，函数调用可以写成 SELECT sumfn(7, 3);。"
+    },
+    {
+      "id": "ch3-3",
+      "heading": "3.3 例题 3-30：返回两个数的最大值",
+      "prompt": "3.3 例题 3-30：返回两个数的最大值",
+      "answer": "DELIMITER @@\r\nCREATE FUNCTION max_fn(a INT, b INT)\r\nRETURNS INT\r\nBEGIN\r\n  IF a > b THEN\r\n    RETURN a;\r\n  ELSE\r\n    RETURN b;\r\n  END IF;\r\nEND @@\r\nDELIMITER ;",
+      "explanation": "解析 IF 结构以 END IF 结束。多分支时使用 ELSEIF，每个分支必须写 THEN。"
+    },
+    {
+      "id": "ch3-4",
+      "heading": "3.4 CASE 表达式例题（写法 1）",
+      "prompt": "3.4 CASE 表达式例题",
+      "answer": "SELECT ename AS 姓名,\r\n       CASE job\r\n         WHEN 'SALESMAN' THEN '销售员'\r\n         WHEN 'CLERK' THEN '职员'\r\n         ELSE '经理'\r\n       END AS 职务\r\nFROM emp\r\nLIMIT 3;",
+      "explanation": "解析 这种写法是表达式 CASE，CASE job 后比较的是 job 的具体值。另一种条件 CASE 直接写条件。"
+    },
+    {
+      "id": "ch3-5",
+      "heading": "3.4 CASE 表达式例题（写法 2）",
+      "prompt": "3.4 CASE 表达式例题",
+      "answer": "SELECT ename, sal,\r\n       CASE\r\n         WHEN sal BETWEEN 700 AND 1200 THEN '一级'\r\n         WHEN sal BETWEEN 1201 AND 1400 THEN '二级'\r\n         WHEN sal BETWEEN 1401 AND 2000 THEN '三级'\r\n         WHEN sal BETWEEN 2001 AND 3000 THEN '四级'\r\n         ELSE '五级'\r\n       END AS 工资等级\r\nFROM emp\r\nLIMIT 3;",
+      "explanation": "先确认题目要求的输出，再按代码结构逐句说明。"
+    },
+    {
+      "id": "ch3-6",
+      "heading": "3.5 循环求 1 到 n 的和（写法 1）",
+      "prompt": "LOOP 需要显式 LEAVE。",
+      "answer": "sum_loop: LOOP\r\n  SET total = total + n;\r\n  SET n = n - 1;\r\n  IF n <= 0 THEN\r\n    LEAVE sum_loop;\r\n  END IF;\r\nEND LOOP;",
+      "explanation": "WHILE 先判断条件。"
+    },
+    {
+      "id": "ch3-7",
+      "heading": "3.5 循环求 1 到 n 的和（写法 2）",
+      "prompt": "LOOP 需要显式 LEAVE。",
+      "answer": "WHILE n > 0 DO\r\n  SET total = total + n;\r\n  SET n = n - 1;\r\nEND WHILE;",
+      "explanation": "REPEAT 先执行后判断，至少执行一次。"
+    },
+    {
+      "id": "ch3-8",
+      "heading": "3.5 循环求 1 到 n 的和（写法 3）",
+      "prompt": "LOOP 需要显式 LEAVE。",
+      "answer": "REPEAT\r\n  SET total = total + n;\r\n  SET n = n - 1;\r\nUNTIL n <= 0\r\nEND REPEAT;",
+      "explanation": "先确认题目要求的输出，再按代码结构逐句说明。"
+    },
+    {
+      "id": "ch3-9",
+      "heading": "3.6 例题 3-37：无参数存储过程",
+      "prompt": "3.6 例题 3-37：无参数存储过程",
+      "answer": "DELIMITER @@\r\nCREATE PROCEDURE emp_p()\r\nBEGIN\r\n  SELECT ename, job\r\n  FROM emp\r\n  WHERE empno = 7369;\r\nEND @@\r\nDELIMITER ;\r\n\r\nCALL emp_p();",
+      "explanation": "解析 过程使用 CALL 执行，可以执行查询、插入、更新和删除，不要求像函数一样返回一个表达式值。"
+    },
+    {
+      "id": "ch3-10",
+      "heading": "3.7 例题 3-39：IN 参数插入部门",
+      "prompt": "3.7 例题 3-39：IN 参数插入部门",
+      "answer": "CREATE PROCEDURE dept_p1(\r\n  IN p_deptno DECIMAL(2,0),\r\n  IN p_dname VARCHAR(14),\r\n  IN p_loc VARCHAR(13)\r\n)\r\nBEGIN\r\n  INSERT INTO dept VALUES (p_deptno, p_dname, p_loc);\r\nEND;\r\n\r\nCALL dept_p1(50, 'HR', 'CHINA');",
+      "explanation": "解析 IN 参数由调用者传入，过程内部读取它们。插入数据时参数顺序要与表字段定义一致，生产代码更建议显式写列名。"
+    },
+    {
+      "id": "ch3-11",
+      "heading": "3.8 例题 3-40：OUT 参数返回部门信息",
+      "prompt": "3.8 例题 3-40：OUT 参数返回部门信息",
+      "answer": "CREATE PROCEDURE dept_p2(\r\n  IN i_no DECIMAL(2,0),\r\n  OUT o_name VARCHAR(14),\r\n  OUT o_loc VARCHAR(13)\r\n)\r\nBEGIN\r\n  SELECT dname, loc INTO o_name, o_loc\r\n  FROM dept\r\n  WHERE deptno = i_no;\r\nEND;",
+      "explanation": "解析 OUT 参数由过程写回。SELECT ... INTO 的列顺序必须和输出变量对应，调用者再读取输出变量。"
+    },
+    {
+      "id": "ch3-12",
+      "heading": "3.9 游标例题：读取 7788 员工",
+      "prompt": "3.9 游标例题：读取 7788 员工",
+      "answer": "DECLARE v_ename VARCHAR(14);\r\nDECLARE v_job VARCHAR(13);\r\nDECLARE done INT DEFAULT FALSE;\r\nDECLARE emp_cursor CURSOR FOR\r\n  SELECT ename, job FROM emp WHERE empno = 7788;\r\nDECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;\r\n\r\nOPEN emp_cursor;\r\nFETCH emp_cursor INTO v_ename, v_job;\r\nCLOSE emp_cursor;",
+      "explanation": "解析 游标适合逐行处理查询结果，顺序是声明游标、打开游标、FETCH 取值、关闭游标。处理多行时通常在循环中 FETCH，并用 NOT FOUND 处理读完情况。"
+    },
+    {
+      "id": "ch3-13",
+      "heading": "3.10 异常处理",
+      "prompt": "3.10 异常处理",
+      "answer": "DECLARE CONTINUE HANDLER FOR NOT FOUND\r\n  SET @info = 'NO_SUCH_TABLE';\r\n\r\nDECLARE EXIT HANDLER FOR SQLSTATE '42S02'\r\n  SET @info = 'NO_SUCH_TABLE';",
+      "explanation": "CONTINUE 处理错误后继续执行，EXIT 处理后退出当前 BEGIN...END 程序块。异常处理声明必须放在游标声明之后、普通 SQL 语句之前。"
+    },
+    {
+      "id": "ch3-14",
+      "heading": "3.11 例题 3-45：处理主键冲突",
+      "prompt": "3.11 例题 3-45：处理主键冲突",
+      "answer": "CREATE FUNCTION emp_ins_fun(no DECIMAL(4,0), name VARCHAR(14))\r\nRETURNS VARCHAR(20)\r\nBEGIN\r\n  DECLARE EXIT HANDLER FOR SQLSTATE '23000'\r\n    RETURN '违反完整性约束';\r\n  INSERT INTO emp(empno, ename) VALUES(no, name);\r\n  RETURN '插入成功';\r\nEND;",
+      "explanation": "解析 23000 常用于完整性约束异常，例如主键重复。通过 handler 可以把数据库异常转换为可读的返回值。"
+    }
+  ],
+  "ch4": [
+    {
+      "id": "ch4-1",
+      "heading": "4.2 例题 4-13（1）：查询选修 C2 的学生成绩",
+      "prompt": "4.2 例题 4-13（1）：查询选修 C2 的学生成绩",
+      "answer": "SELECT s#, score\r\nFROM SC\r\nWHERE c# = 'C2';",
+      "explanation": "关系代数 π S#, SCORE ( σ C#='C2' (SC) )。 解析 先选择课程号为 C2 的 SC 行，再投影学生编号和成绩。"
+    },
+    {
+      "id": "ch4-2",
+      "heading": "4.3 例题 4-13（2）：查询 C2 学生的学号和姓名",
+      "prompt": "4.3 例题 4-13（2）：查询 C2 学生的学号和姓名",
+      "answer": "SELECT s.s#, sname\r\nFROM S s\r\nJOIN SC sc ON s.s# = sc.s#\r\nWHERE sc.c# = 'C2';",
+      "explanation": "关系代数 π S#, SNAME ( σ C#='C2' (S ⋈ SC) )。 解析 需要姓名，必须把学生表和选课表连接起来。连接条件是相同的 S#。"
+    },
+    {
+      "id": "ch4-3",
+      "heading": "4.4 例题 4-13（3）：选修数据库原理的学生",
+      "prompt": "4.4 例题 4-13（3）：选修数据库原理的学生",
+      "answer": "SELECT s.s#, s.sname\r\nFROM S s\r\nJOIN SC sc ON s.s# = sc.s#\r\nJOIN C c ON sc.c# = c.c#\r\nWHERE c.cname = '数据库原理';",
+      "explanation": "解析 课程名称在 C 表中，学生姓名在 S 表中，SC 是两表之间的桥接关系。"
+    },
+    {
+      "id": "ch4-4",
+      "heading": "4.5 例题 4-13（4）：选修 C2 或 C3 的学生",
+      "prompt": "4.5 例题 4-13（4）：选修 C2 或 C3 的学生",
+      "answer": "SELECT DISTINCT s#\r\nFROM SC\r\nWHERE c# IN ('C2', 'C3');",
+      "explanation": "解析 “或”对应并集或 OR。加 DISTINCT 可去掉同一学生同时选修两门课产生的重复编号。"
+    },
+    {
+      "id": "ch4-5",
+      "heading": "4.6 例题 4-13（5）：同时选修 C2 和 C3 的学生",
+      "prompt": "4.6 例题 4-13（5）：同时选修 C2 和 C3 的学生",
+      "answer": "SELECT s1.s#\r\nFROM SC s1\r\nJOIN SC s2 ON s1.s# = s2.s#\r\nWHERE s1.c# = 'C2' AND s2.c# = 'C3';",
+      "explanation": "解析 这是同表连接。两份 SC 使用不同别名，连接条件要求学生编号相同，两个别名分别满足两门课程。"
+    },
+    {
+      "id": "ch4-6",
+      "heading": "4.7 例题 4-13（6）：没有选修 C2 的学生姓名",
+      "prompt": "4.7 例题 4-13（6）：没有选修 C2 的学生姓名",
+      "answer": "SELECT sname\r\nFROM S\r\nWHERE s# NOT IN (\r\n  SELECT s# FROM SC WHERE c# = 'C2'\r\n);",
+      "explanation": "解析 外层查询从学生表取姓名，子查询列出选修 C2 的学生，再用 NOT IN 排除。若子查询结果可能包含 NULL，更稳妥的写法是 NOT EXISTS。"
+    },
+    {
+      "id": "ch4-7",
+      "heading": "4.8 例题 4-13（7）：选修全部课程的学生姓名",
+      "prompt": "4.8 例题 4-13（7）：选修全部课程的学生姓名",
+      "answer": "SELECT s.sname\r\nFROM S s\r\nWHERE NOT EXISTS (\r\n  SELECT c.c#\r\n  FROM C c\r\n  WHERE NOT EXISTS (\r\n    SELECT sc.c#\r\n    FROM SC sc\r\n    WHERE sc.s# = s.s# AND sc.c# = c.c#\r\n  )\r\n);",
+      "explanation": "解析 双重 NOT EXISTS 表达“没有一门课程是该学生没有选的”，等价于关系代数中的除法运算。"
+    },
+    {
+      "id": "ch4-8",
+      "heading": "4.9 例题 4-15：元组关系演算（写法 1）",
+      "prompt": "本题关系仍为 S(S#, SNAME, AGE, SEX)、C(C#, CNAME, T#)、SC(S#, C#, SCORE)。元组关系演算用变量代表元组，通过谓词限定目标元组，再投影所需分量。 #### 4-15（1）：查询选修 C2 的学号和成绩",
+      "answer": "{ <s.S#, sc.SCORE> | S(s) ∧ SC(sc) ∧ s.S# = sc.S# ∧ sc.C# = 'C2' }",
+      "explanation": "解析 学生元组与选课元组通过学号连接，再限制课程号为 C2，结果输出学号和成绩。 #### 4-15（2）：查询选修 C2 学生的学号和姓名"
+    },
+    {
+      "id": "ch4-9",
+      "heading": "4.9 例题 4-15：元组关系演算（写法 2）",
+      "prompt": "本题关系仍为 S(S#, SNAME, AGE, SEX)、C(C#, CNAME, T#)、SC(S#, C#, SCORE)。元组关系演算用变量代表元组，通过谓词限定目标元组，再投影所需分量。 #### 4-15（1）：查询选修 C2 的学号和成绩",
+      "answer": "{ <s.S#, s.SNAME> | S(s) ∧ SC(sc) ∧ s.S# = sc.S# ∧ sc.C# = 'C2' }",
+      "explanation": "解析 姓名来自 S，课程号来自 SC，因此需要两个元组变量及学号相等条件。 #### 4-15（3）：查询选修数据结构课程学生的学号和姓名"
+    },
+    {
+      "id": "ch4-10",
+      "heading": "4.9 例题 4-15：元组关系演算（写法 3）",
+      "prompt": "本题关系仍为 S(S#, SNAME, AGE, SEX)、C(C#, CNAME, T#)、SC(S#, C#, SCORE)。元组关系演算用变量代表元组，通过谓词限定目标元组，再投影所需分量。 #### 4-15（1）：查询选修 C2 的学号和成绩",
+      "answer": "{ <s.S#, s.SNAME> | S(s) ∧ SC(sc) ∧ C(c) ∧ s.S# = sc.S# ∧ sc.C# = c.C# ∧ c.CNAME = '数据结构' }",
+      "explanation": "解析 通过 S# 连接学生和选课，通过 C# 连接选课和课程，再以课程名筛选。 #### 4-15（4）：查询选修 C2 或 C4 的学生学号"
+    },
+    {
+      "id": "ch4-11",
+      "heading": "4.9 例题 4-15：元组关系演算（写法 4）",
+      "prompt": "本题关系仍为 S(S#, SNAME, AGE, SEX)、C(C#, CNAME, T#)、SC(S#, C#, SCORE)。元组关系演算用变量代表元组，通过谓词限定目标元组，再投影所需分量。 #### 4-15（1）：查询选修 C2 的学号和成绩",
+      "answer": "{ <sc.S#> | SC(sc) ∧ (sc.C# = 'C2' ∨ sc.C# = 'C4') }",
+      "explanation": "解析 同一个选课元组满足 C2 或 C4 即可。若改成两条查询结果相并，也要处理重复学号。 #### 4-15（5）：查询至少同时选修 C2 和 C4 的学生学号"
+    },
+    {
+      "id": "ch4-12",
+      "heading": "4.9 例题 4-15：元组关系演算（写法 5）",
+      "prompt": "本题关系仍为 S(S#, SNAME, AGE, SEX)、C(C#, CNAME, T#)、SC(S#, C#, SCORE)。元组关系演算用变量代表元组，通过谓词限定目标元组，再投影所需分量。 #### 4-15（1）：查询选修 C2 的学号和成绩",
+      "answer": "{ <s.S#> | S(s) ∧ ∃sc1 ∃sc2 (SC(sc1) ∧ SC(sc2) ∧ sc1.S# = s.S# ∧ sc2.S# = s.S# ∧ sc1.C# = 'C2' ∧ sc2.C# = 'C4') }",
+      "explanation": "解析 使用两个选课元组变量分别见证两门课程，并要求它们属于同一个学生。这里表达的是同时满足两个条件。 #### 4-15（6）：查询选修全部课程的学生姓名"
+    },
+    {
+      "id": "ch4-13",
+      "heading": "4.9 例题 4-15：元组关系演算（写法 6）",
+      "prompt": "本题关系仍为 S(S#, SNAME, AGE, SEX)、C(C#, CNAME, T#)、SC(S#, C#, SCORE)。元组关系演算用变量代表元组，通过谓词限定目标元组，再投影所需分量。 #### 4-15（1）：查询选修 C2 的学号和成绩",
+      "answer": "{ <s.SNAME> | S(s) ∧ ∀c (C(c) → ∃sc (SC(sc) ∧ sc.S# = s.S# ∧ sc.C# = c.C#)) }",
+      "explanation": "解析 全称量词 ∀c 表示对每门课程都成立，存在对应 SC 记录才算选修。该表达与关系代数除法同义，也可改写为双重 NOT EXISTS。"
+    },
+    {
+      "id": "ch4-14",
+      "heading": "例题 4-15（1）元组演算：C2 学号与成绩",
+      "prompt": "查询选修 C2 学生的学号和成绩。",
+      "answer": "{ <s.S#, sc.SCORE> | S(s) ∧ SC(sc) ∧ s.S# = sc.S# ∧ sc.C# = 'C2' }",
+      "explanation": "两个元组通过学生编号关联，再筛选 C2 并投影学号和成绩。"
+    },
+    {
+      "id": "ch4-15",
+      "heading": "例题 4-15（2）元组演算：C2 学号与姓名",
+      "prompt": "查询选修 C2 学生的学号和姓名。",
+      "answer": "{ <s.S#, s.SNAME> | S(s) ∧ SC(sc) ∧ s.S# = sc.S# ∧ sc.C# = 'C2' }",
+      "explanation": "姓名来自学生关系，课程号来自选课关系，需要通过 S# 连接。"
+    },
+    {
+      "id": "ch4-16",
+      "heading": "例题 4-15（3）元组演算：选修数据结构的学生",
+      "prompt": "查询选修数据结构课程学生的学号和姓名。",
+      "answer": "{ <s.S#, s.SNAME> | S(s) ∧ SC(sc) ∧ C(c) ∧ s.S# = sc.S# ∧ sc.C# = c.C# ∧ c.CNAME = '数据结构' }",
+      "explanation": "学生、选课、课程依次连接，再按课程名称筛选。"
+    },
+    {
+      "id": "ch4-17",
+      "heading": "例题 4-15（4）元组演算：C2 或 C4",
+      "prompt": "查询选修 C2 或 C4 的学生学号。",
+      "answer": "{ <sc.S#> | SC(sc) ∧ (sc.C# = 'C2' ∨ sc.C# = 'C4') }",
+      "explanation": "析取表示至少满足一门课程。"
+    },
+    {
+      "id": "ch4-18",
+      "heading": "例题 4-15（5）元组演算：同时选修 C2 和 C4",
+      "prompt": "查询至少同时选修 C2 和 C4 的学生学号。",
+      "answer": "{ <s.S#> | S(s) ∧ ∃sc1 ∃sc2 (SC(sc1) ∧ SC(sc2) ∧ sc1.S# = s.S# ∧ sc2.S# = s.S# ∧ sc1.C# = 'C2' ∧ sc2.C# = 'C4') }",
+      "explanation": "两个存在量词分别表示一条 C2 选课和一条 C4 选课，并要求属于同一学生。"
+    },
+    {
+      "id": "ch4-19",
+      "heading": "例题 4-15（6）元组演算：选修全部课程",
+      "prompt": "查询选修了全部课程的学生姓名。",
+      "answer": "{ <s.SNAME> | S(s) ∧ ∀c (C(c) → ∃sc (SC(sc) ∧ sc.S# = s.S# ∧ sc.C# = c.C#)) }",
+      "explanation": "全称量词遍历课程，存在量词要求每门课都找到该学生的选课记录。"
+    }
+  ],
+  "ch8": [
+    {
+      "id": "ch8-1",
+      "heading": "8.3 强实体转换",
+      "prompt": "8.3 强实体转换",
+      "answer": "学生(学号, 姓名, 性别, 班级)",
+      "explanation": "强实体转换成一个关系，实体属性成为关系属性，实体码成为主键。"
+    },
+    {
+      "id": "ch8-weak",
+      "heading": "8.4 弱实体转换",
+      "prompt": "销售价格依赖零件存在，同一零件可按不同销售性质记录售价。写出关系模式、主键和外键。",
+      "answer": "零件(零件编号, 零件名称, ...)\n销售价格(零件编号, 销售性质, 售价)\n主键：销售价格(零件编号, 销售性质)\n外键：销售价格.零件编号 → 零件.零件编号",
+      "explanation": "弱实体关系必须保留强实体的主键作为外键，并与弱实体的部分标识共同形成联合主键。"
+    },
+    {
+      "id": "ch8-2",
+      "heading": "8.4 弱实体转换例题",
+      "prompt": "题目 “销售价格”依赖“零件”存在，一个零件可按不同销售性质记录价格。将该弱实体和标识关系转换为关系模式。",
+      "answer": "零件(零件编号, 零件名称, ...)\r\n销售价格(零件编号, 销售性质, 售价)\r\n主键：销售价格(零件编号, 销售性质)\r\n外键：销售价格.零件编号 → 零件.零件编号",
+      "explanation": "解析 弱实体本身没有足以脱离强实体独立标识的主键。关系模式必须保留强实体主键作为外键，并和弱实体的部分标识组成联合主键。"
+    },
+    {
+      "id": "ch8-3",
+      "heading": "8.5 一对一联系：学生与床位",
+      "prompt": "8.5 一对一联系：学生与床位",
+      "answer": "学生(学号, 姓名, 性别, 班级)\r\n床位(楼号, 寝室号, 床号)\r\n入住(学号, 楼号, 寝室号, 床号, 入住时间)",
+      "explanation": "另一种方案是把床位外键和入住时间加入学生关系。选择方案时要考虑联系是否可选、是否频繁查询以及空值数量。"
+    },
+    {
+      "id": "ch8-4",
+      "heading": "8.6 一对多联系：员工管理公寓",
+      "prompt": "n 端关系中加入 1 端实体的主键作为外键。",
+      "answer": "管理员(员工号, 姓名, 性别)\r\n公寓(楼号, 名称, 员工号)",
+      "explanation": "先确认题目要求的输出，再按代码结构逐句说明。"
+    },
+    {
+      "id": "ch8-5",
+      "heading": "8.7 多对多联系：学生借书",
+      "prompt": "多对多联系需要独立关系，双方主键组成联系关系的主键或主键的一部分。",
+      "answer": "学生(借书证号, 姓名, 系)\r\n图书(图书编号, 书名, 价格)\r\n借阅(借书证号, 图书编号, 借阅日期)",
+      "explanation": "先确认题目要求的输出，再按代码结构逐句说明。"
+    },
+    {
+      "id": "ch8-6",
+      "heading": "8.8 三元联系：进货",
+      "prompt": "商店、商品、仓库之间的进货是多对多对多联系。",
+      "answer": "商店(商店号, 商店名)\r\n商品(商品号, 商品名)\r\n仓库(仓库号, 仓库名, 地址)\r\n进货(商店号, 商品号, 仓库号, 数量, 日期)",
+      "explanation": "联系关系包含三个实体的主键和联系自身属性。"
+    }
+  ],
+  "ch9": [
+    {
+      "id": "ch9-1",
+      "heading": "9.2 例题 9-3：判断依赖是否冗余",
+      "prompt": "设 F={Z→A, B→X, AX→Y, ZB→Y}，判断 ZB→Y 是否冗余。 推导",
+      "answer": "Z → A，B → X\r\n由增广和合并可得 ZB → AX\r\nAX → Y\r\n由传递律可得 ZB → Y",
+      "explanation": "结论 ZB→Y 可以由其余依赖推出，因此是冗余依赖。"
+    },
+    {
+      "id": "ch9-2",
+      "heading": "9.5 例题 9-8：求所有候选键",
+      "prompt": "设 R(A,B,C,D,E,G)，F={AB→E, AC→G, AD→B, B→C, C→D}。 解题思路 先找从未出现在依赖右部的属性。必须出现在候选键中的属性包括 A。尝试加入 D，计算闭包：",
+      "answer": "(AD)+ = {A,D}\r\nAD → B，得到 B\r\nB → C，得到 C\r\nAB → E，得到 E\r\nAC → G，得到 G\r\n所以 (AD)+ = {A,B,C,D,E,G}=U",
+      "explanation": "AD 能决定全部属性，且 A 或 D 单独不能决定全部属性，因此 AD 是候选键。继续分别检查 AB 和 AC，两者闭包也都包含全部属性，且任一单属性子集都不能决定全部属性。因此本题所有候选键是 {AB}、{AC}、{AD}。"
+    },
+    {
+      "id": "ch9-3",
+      "heading": "9.6 例题 9-10：完全函数依赖与部分函数依赖",
+      "prompt": "在 students(sid,sname,dname,ddirector,cid,cname,cscore) 中：",
+      "answer": "(sid,cid) → cscore\r\n(sid,cid) → dname",
+      "explanation": "(sid,cid)→cscore 是完全函数依赖，因为删去 sid 或 cid 都不能决定成绩。(sid,cid)→dname 是部分函数依赖，因为 sid→dname 已经成立，决定因素只是联合键的一部分。"
+    },
+    {
+      "id": "ch9-4",
+      "heading": "9.9 规范化分解例题（写法 1）",
+      "prompt": "若 Students(Sid,Sname,Dname,Ddirector,Cid,Cname,Cscore) 的主键是 (Sid,Cid)，并且存在：",
+      "answer": "Sid → Sname, Dname\r\nDname → Ddirector\r\nCid → Cname\r\n(Sid,Cid) → Cscore",
+      "explanation": "可以分解为："
+    },
+    {
+      "id": "ch9-5",
+      "heading": "9.9 规范化分解例题（写法 2）",
+      "prompt": "若 Students(Sid,Sname,Dname,Ddirector,Cid,Cname,Cscore) 的主键是 (Sid,Cid)，并且存在：",
+      "answer": "Student(Sid, Sname, Dname, Ddirector)\r\nCourse(Cid, Cname)\r\nSC(Sid, Cid, Cscore)",
+      "explanation": "解析 学生属性由 Sid 决定，课程属性由 Cid 决定，成绩由联合键 (Sid,Cid) 决定。分解消除了部分依赖和传递依赖，同时通过外键保留关系。"
+    },
+    {
+      "id": "ch9-6",
+      "heading": "9.10 例题：求课程选课关系的候选键",
+      "prompt": "关系模式包含学号、课程号、成绩、课程名称、授课教师和教师职称，函数依赖为：",
+      "answer": "(学号, 课程号) → 成绩\r\n课程号 → 课程名称\r\n课程号 → 授课教师\r\n授课教师 → 教师职称",
+      "explanation": "从 (学号,课程号) 出发可以推出全部属性，因此它是候选键。课程号只决定课程信息，不能决定学号和成绩。由课程号到授课教师再到教师职称属于传递依赖，至少需要拆出课程关系、教师关系和选课成绩关系。 ## 复习时的做题顺序 1. SQL 题先画出表之间的连接路径，再决定 WHERE、GROUP BY、HAVING 的位置。 2. 存储程序题先辨认函数或过程，再检查参数方向、变量声明、循环结束条件和异常处理位置。 3. 关系代数题先区分选择和投影，再处理连接、差集或除法。 4. E-R 题先识别实体和联系的基数，再按 1:1、1:n、m:n 选择转换规则。 5. 函数依赖题先求闭包，再判断超键、候选键、部分依赖和传递依赖，最后做规范化分解。"
+    }
+  ]
+}
